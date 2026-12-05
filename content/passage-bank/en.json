@@ -1,0 +1,187 @@
+{
+  "language": "en",
+  "authenticity": "PracticeExercise",
+  "source": "Original text written for this application",
+  "items": [
+    {
+      "id": "en-pb-01",
+      "topic": "e-governance",
+      "difficulty": "standard",
+      "text": "Electronic governance has made many public services easier to obtain. Citizens can now apply for certificates, pay utility bills and check the status of their applications through online portals and common service centres. Earlier, the same work required several visits to government offices and long hours of waiting in queues. Online systems record every application and display the fees clearly, which reduces confusion and limits the role of middlemen. For the system to work well, however, government employees must be trained to use computers confidently, and citizens must be guided patiently when they face difficulty. Simple language, helpful staff and reliable internet connections are the foundations of successful electronic governance in any state."
+    },
+    {
+      "id": "en-pb-02",
+      "topic": "e-governance",
+      "difficulty": "advanced",
+      "text": "Transparency and accountability are among the most valuable outcomes of digital administration. When files move electronically, each officer's action is recorded with the date and time, making it easy to identify where a delay has occurred. Dashboards allow senior officials to monitor the progress of schemes district by district, while grievance portals give ordinary citizens a direct channel to raise complaints. Nevertheless, technology cannot replace a sincere attitude towards public service. A well-designed portal achieves little if the staff behind it ignore complaints or close them without proper action. Digital tools must therefore be supported by clear rules, regular reviews and a culture in which every public servant treats the citizen's request as a responsibility rather than a burden."
+    },
+    {
+      "id": "en-pb-03",
+      "topic": "Rajasthan geography",
+      "difficulty": "standard",
+      "text": "Rajasthan, the largest state of India by area, has a varied landscape. The Aravalli hills cross the state from the south-west to the north-east and divide it into two broad regions. The western part, covered largely by the Thar Desert, receives little rainfall and experiences extreme temperatures, very hot in summer and cold on winter nights. The eastern and south-eastern parts receive more rain and support better agriculture and forests. Mount Abu, the only hill station of the state, lies in the south-west and offers relief from the summer heat. Such geographical variety has shaped the food, clothing, houses and occupations of the people living in different parts of the state."
+    },
+    {
+      "id": "en-pb-04",
+      "topic": "Rajasthan geography",
+      "difficulty": "advanced",
+      "text": "Rivers and lakes have always been precious in the dry lands of Rajasthan. The Chambal, which flows through the south-eastern part of the state, carries water throughout the year and supports irrigation and hydroelectric projects. The Banas, Mahi and Luni are other well-known rivers, though several of the smaller streams flow only during and after the monsoon. Lakes such as Pichola and Fateh Sagar in Udaipur and Ana Sagar in Ajmer add to the beauty of their cities and attract visitors. Sambhar, a large salt lake, is an important source of common salt. Protecting rivers and lakes from pollution and encroachment is essential for both people and wildlife."
+    },
+    {
+      "id": "en-pb-05",
+      "topic": "culture",
+      "difficulty": "standard",
+      "text": "Folk music is an important part of Rajasthan's cultural identity. Communities of hereditary musicians, such as the Manganiyars and Langas of the western desert, have preserved songs of love, bravery and devotion for many generations. Their instruments, including the kamaicha, the sarangi, the dholak and the khartal, produce a distinctive and lively sound. Folk songs are sung at weddings, at the birth of a child, during harvest and at local fairs, linking music closely with everyday life. Today, many folk artists perform on national and international stages, yet they also need support at home through regular opportunities, fair payment and the training of young learners who will carry the tradition forward."
+    },
+    {
+      "id": "en-pb-06",
+      "topic": "culture",
+      "difficulty": "standard",
+      "text": "Fairs and festivals bring colour and energy to the life of rural Rajasthan. At large gatherings like the Pushkar fair, farmers trade camels and cattle, while visitors enjoy folk music, dances, competitions and handicraft stalls. Teej celebrates the arrival of the monsoon, and Gangaur is observed with great devotion by women who pray for the well-being of their families. Such occasions are not merely religious or commercial events; they strengthen social bonds, give artisans a market for their products and help preserve traditional knowledge. Visitors who attend rural fairs should respect local customs, keep the grounds clean and support local artisans by buying genuine handmade goods."
+    },
+    {
+      "id": "en-pb-07",
+      "topic": "economy",
+      "difficulty": "advanced",
+      "text": "Handicrafts provide employment to a large number of skilled artisans in Rajasthan. Jaipur is famous for blue pottery and gemstone work, Sanganer and Bagru for hand block printing, and many towns for tie-and-dye fabrics known as bandhej and leheriya. Stone carving, wooden toys, lac bangles and leather footwear are other well-known crafts. Most of these skills are passed down within families from one generation to the next. However, artisans often struggle to reach buyers directly and lose a large share of their earnings to intermediaries. Online marketplaces, government exhibitions and cooperative societies can help them obtain fair prices and introduce their products to customers across the country and abroad."
+    },
+    {
+      "id": "en-pb-08",
+      "topic": "economy",
+      "difficulty": "advanced",
+      "text": "Mineral resources contribute significantly to the economy of Rajasthan. The state is known for marble from Makrana, sandstone from several districts, and deposits of zinc, lead, copper, gypsum and limestone. Limestone supports the cement industry, while marble and sandstone are used in buildings across the country. Mining creates employment and earns revenue for the government, but it must be carried out responsibly. Uncontrolled digging can damage hills, lower groundwater levels and harm the health of workers through dust. Modern safety equipment, regular health check-ups for miners, proper refilling of abandoned pits and the planting of trees around mining areas can reduce these harmful effects considerably."
+    },
+    {
+      "id": "en-pb-09",
+      "topic": "environment",
+      "difficulty": "standard",
+      "text": "Air pollution has become a serious concern in many growing towns and cities. Smoke from vehicles, dust from construction sites, burning of waste and emissions from factories reduce the quality of the air we breathe. Children, elderly people and patients with breathing problems are the most affected. Every citizen can contribute to cleaner air by using public transport, sharing vehicles, maintaining engines properly and avoiding the burning of leaves and plastic. Local bodies should keep roads clean, cover construction material and promote green belts along highways. Planting and protecting trees is one of the simplest and most effective ways to improve air quality in our neighbourhoods."
+    },
+    {
+      "id": "en-pb-10",
+      "topic": "environment",
+      "difficulty": "advanced",
+      "text": "Rajasthan is home to a rich variety of wildlife despite its dry climate. Ranthambore National Park is well known for its tigers, while the Keoladeo National Park in Bharatpur attracts large numbers of migratory birds during winter. The Great Indian Bustard, a large and rare bird, survives in the grasslands of the Thar Desert and needs urgent protection. Communities such as the Bishnois have protected blackbucks, chinkaras and trees for centuries, following a strong tradition of respect for nature. Protecting wildlife requires the conservation of habitats, control of poaching and the cooperation of local people. Visitors to sanctuaries should follow the rules, avoid making noise and never feed or disturb animals."
+    },
+    {
+      "id": "en-pb-11",
+      "topic": "education",
+      "difficulty": "standard",
+      "text": "Educating girls is one of the most effective investments a society can make. An educated girl is more likely to marry at the right age, take better care of her own health and her family's health, and contribute to the household income. She also understands her rights and can make informed decisions. Many schemes support girls' education by providing free textbooks, uniforms, bicycles and scholarships. Yet distance from school, household responsibilities and social attitudes still keep some girls away from classrooms. Parents, teachers and local leaders must work together to ensure that every girl not only enrols in school but also completes her education with confidence and dignity."
+    },
+    {
+      "id": "en-pb-12",
+      "topic": "education",
+      "difficulty": "standard",
+      "text": "Skill development has become essential in a rapidly changing job market. Along with general education, young people need practical abilities such as computer operation, typing, accounting, repairing machines, tailoring or modern farming methods. Vocational training centres and industrial training institutes offer short courses that prepare learners for employment or self-employment. Employers increasingly value candidates who can communicate clearly, work in teams and learn new tools quickly. A young person who regularly practises a skill and keeps learning gains confidence and independence. Public libraries and online learning platforms also provide free or low-cost resources that can help anyone improve their knowledge at their own pace."
+    },
+    {
+      "id": "en-pb-13",
+      "topic": "health",
+      "difficulty": "advanced",
+      "text": "Preventive healthcare focuses on keeping people healthy rather than treating them only after they fall ill. Vaccination protects children from many dangerous diseases, while regular health check-ups help detect problems such as high blood pressure and diabetes at an early stage. Clean drinking water, proper sanitation and the habit of washing hands with soap prevent the spread of infections. Primary health centres and community health workers play a key role in spreading awareness in villages. When people understand that prevention is cheaper and easier than cure, they adopt healthier habits, and the burden on hospitals is reduced for the benefit of the entire community."
+    },
+    {
+      "id": "en-pb-14",
+      "topic": "health",
+      "difficulty": "standard",
+      "text": "Balanced nutrition is the foundation of good health at every stage of life. A balanced diet includes cereals for energy, pulses and milk for protein, and fruits and vegetables for vitamins and minerals. Millets such as bajra and jowar, which grow well in dry regions, are rich in fibre and nutrients and deserve a regular place in our meals. Pregnant women, young children and adolescent girls have special nutritional needs and must be given proper care. Anganwadi centres provide supplementary food and guidance to mothers and children in villages. Reducing the consumption of junk food, sugar and excess salt can prevent many lifestyle diseases."
+    },
+    {
+      "id": "en-pb-15",
+      "topic": "technology",
+      "difficulty": "advanced",
+      "text": "As more services move online, cyber security has become a concern for every citizen. Fraudsters use fake calls, messages and websites to trick people into revealing passwords, bank details or one-time passwords. Some offer attractive prizes, while others pretend to be bank officers or government officials. A few simple precautions can prevent most such frauds. Never share a PIN or OTP with anyone, avoid clicking on unknown links, and download applications only from official sources. Strong passwords should be used and changed from time to time. If a person becomes a victim of online fraud, the matter should be reported immediately to the bank and the cyber crime helpline."
+    },
+    {
+      "id": "en-pb-16",
+      "topic": "technology",
+      "difficulty": "standard",
+      "text": "Computers have changed the way government offices function. Letters, notices and reports that were once written by hand or prepared on typewriters are now created with word processing software, which allows quick corrections and neat formatting. Spreadsheets help clerks maintain records of salaries, budgets, stock and attendance, and perform calculations accurately within seconds. Electronic files can be searched easily and shared with other departments without delay. An employee who knows how to type accurately, format documents, prepare tables and use simple formulas is far more productive than one who depends on others. Regular practice and a willingness to learn new features are therefore valuable for every office worker."
+    },
+    {
+      "id": "en-pb-17",
+      "topic": "banking",
+      "difficulty": "standard",
+      "text": "Saving a part of one's income regularly is a habit that brings security and peace of mind. Unexpected expenses such as illness, repairs or loss of work can disturb a family's budget, and savings provide a cushion during difficult times. Keeping money in a bank or post office account is safer than storing cash at home, and it also earns interest. Recurring deposits allow people to save small amounts every month, while fixed deposits offer higher interest for longer periods. Before investing in any scheme, one should understand its terms carefully and avoid offers that promise unusually high returns within a short time."
+    },
+    {
+      "id": "en-pb-18",
+      "topic": "banking",
+      "difficulty": "standard",
+      "text": "Banking facilities have expanded steadily into rural areas, bringing formal financial services closer to people. Business correspondents, often known as bank mitras, visit villages with handheld devices and help residents open accounts, deposit cash and withdraw money. Pensions, scholarships and subsidies are credited directly to the accounts of beneficiaries, which reduces delays and prevents misuse. Farmers can obtain crop loans at reasonable rates of interest instead of borrowing from private moneylenders. However, many account holders still need guidance on using passbooks, debit cards and mobile banking. Financial literacy camps organised by banks and local institutions can help people use banking services with confidence and protect themselves from fraud."
+    },
+    {
+      "id": "en-pb-19",
+      "topic": "agriculture",
+      "difficulty": "standard",
+      "text": "Efficient irrigation is vital in a state where water is scarce. Drip irrigation delivers water drop by drop directly to the roots of plants through a network of pipes, while sprinkler systems spray water like light rain over the field. Both methods use much less water than traditional flood irrigation and reduce the growth of weeds. Fertilisers can also be supplied through the drip system, saving labour and cost. Farmers who adopt these methods often obtain better yields from the same amount of water. Subsidies and training programmes help small farmers install such systems, and their wider use can protect groundwater for future generations."
+    },
+    {
+      "id": "en-pb-20",
+      "topic": "agriculture",
+      "difficulty": "advanced",
+      "text": "Healthy soil is the most important asset of a farmer. Excessive use of chemical fertilisers and pesticides over many years can reduce the natural fertility of the soil and harm the useful organisms living in it. Testing the soil helps farmers understand which nutrients are lacking, so that they apply only the required quantity of fertiliser. Organic manure, compost and crop rotation improve the structure of the soil and its capacity to hold water. Growing pulses in rotation with cereals adds nitrogen naturally. Farmers who care for their soil reduce their costs, protect the environment and produce healthier food for consumers."
+    },
+    {
+      "id": "en-pb-21",
+      "topic": "water conservation",
+      "difficulty": "advanced",
+      "text": "The people of Rajasthan developed remarkable methods of water harvesting long before modern technology arrived. Step wells, known as baoris, were built with steps leading down to the water, and many of them are fine examples of architecture. Tankas, underground tanks with a narrow opening, collected rainwater from rooftops and courtyards. Johads, small earthen dams, stored runoff water and recharged wells in the surrounding area. Many of these structures have been neglected over time and filled with silt or waste. Restoring them with community participation can revive local water sources and reduce dependence on distant supply schemes."
+    },
+    {
+      "id": "en-pb-22",
+      "topic": "water conservation",
+      "difficulty": "standard",
+      "text": "Saving water at home is a simple yet powerful way to protect a scarce resource. A dripping tap can waste a surprising amount of water in a single day, so leaks should be repaired promptly. Using a bucket instead of a hose to wash vehicles, turning off the tap while brushing teeth and reusing water from washing vegetables to water plants are easy habits. Rooftop rainwater harvesting systems can store water during the monsoon or direct it to recharge groundwater. Children who learn to value water at an early age carry the habit into adulthood and influence their families and neighbours as well."
+    },
+    {
+      "id": "en-pb-23",
+      "topic": "tourism",
+      "difficulty": "standard",
+      "text": "Tourism is an important source of income and employment in Rajasthan. Majestic forts such as Chittorgarh, Kumbhalgarh, Amber and Mehrangarh, along with palaces, havelis and temples, attract visitors from India and abroad. Tourism supports hotels, guides, drivers, shopkeepers, artisans and folk performers. Heritage hotels created from old palaces and havelis offer visitors a glimpse of royal life while helping to maintain these historic buildings. To keep the sector growing, it is necessary to maintain clean surroundings, ensure the safety of tourists, improve transport facilities and train guides who can present history accurately and courteously to every visitor."
+    },
+    {
+      "id": "en-pb-24",
+      "topic": "tourism",
+      "difficulty": "standard",
+      "text": "Responsible tourism means travelling in a way that respects the environment, local culture and the interests of host communities. Tourists should avoid littering, use water carefully and stay on marked paths in forests and deserts. Buying handicrafts directly from artisans and eating at local establishments helps money reach the people of the area. Visitors should dress and behave respectfully at religious places and seek permission before photographing people. Local communities, in turn, can benefit by offering homestays, guided village walks and cultural programmes. When tourism is managed responsibly, it preserves natural and cultural heritage while providing lasting benefits to the region."
+    },
+    {
+      "id": "en-pb-25",
+      "topic": "women's empowerment",
+      "difficulty": "advanced",
+      "text": "Empowerment of women is essential for the balanced development of any society. When women have access to education, healthcare, employment and property, they can make decisions about their own lives and contribute fully to the economy. Reservation of seats for women in panchayats has brought many women into local leadership, where they have worked on issues such as drinking water, sanitation and schooling. Equal wages, safe workplaces and freedom from violence are basic rights that must be protected. Changing social attitudes is equally important, because real empowerment begins at home, when sons and daughters are treated with equal respect and given equal opportunities."
+    },
+    {
+      "id": "en-pb-26",
+      "topic": "women's empowerment",
+      "difficulty": "standard",
+      "text": "Self-help groups have given rural women a new sense of confidence and financial independence. A group usually consists of ten to twenty women from similar backgrounds who save a small amount every month and lend from the common fund to members in need. Regular meetings teach them to keep accounts, take collective decisions and speak with confidence. Once a group establishes a good record, it can obtain bank loans to start income-generating activities such as dairy, tailoring, papad making or handicrafts. Many members have used their earnings to educate their children and improve their homes, becoming role models for other women in their villages."
+    },
+    {
+      "id": "en-pb-27",
+      "topic": "civic duty",
+      "difficulty": "advanced",
+      "text": "Voting is both a right and a responsibility of every adult citizen in a democracy. By casting their votes, citizens choose representatives who make laws and policies affecting everyday life. When a large number of people stay away from the polls, the result may not reflect the true wishes of the community. Every eligible person should register as a voter, check that their name appears correctly on the electoral roll and vote without fear or temptation. Accepting money or gifts in exchange for votes weakens democracy. Young first-time voters, in particular, can set an example by participating enthusiastically and encouraging their families to do the same."
+    },
+    {
+      "id": "en-pb-28",
+      "topic": "civic duty",
+      "difficulty": "standard",
+      "text": "Road safety depends largely on the discipline of road users. Wearing a helmet while riding a two-wheeler and fastening the seat belt in a car can save lives in an accident. Drivers should obey speed limits, follow traffic signals and never drive after consuming alcohol or while using a mobile phone. Pedestrians should use zebra crossings and footpaths wherever available. Parents must ensure that children do not drive before they reach the legal age and obtain a licence. Helping accident victims by calling an ambulance or taking them to a hospital is a humane duty, and every citizen should be ready to offer such help."
+    },
+    {
+      "id": "en-pb-29",
+      "topic": "cooperative societies",
+      "difficulty": "advanced",
+      "text": "Cooperative societies work on the principle of mutual help and collective benefit. Members contribute capital, elect a managing committee and share profits according to their participation. In Rajasthan, dairy cooperatives collect milk from a large number of villages and provide producers with a reliable market and regular payments. Credit cooperatives offer loans to farmers at reasonable rates, and consumer cooperatives sell essential goods at fair prices. The success of a cooperative depends on honest management, regular audits and the active involvement of its members. When members attend meetings, question decisions and insist on transparency, the society remains strong and continues to serve the community effectively."
+    },
+    {
+      "id": "en-pb-30",
+      "topic": "sports",
+      "difficulty": "standard",
+      "text": "Regular participation in sports builds physical strength, mental alertness and good character. Games such as kabaddi, kho-kho, volleyball and football require little equipment and can be played in villages and towns alike. Through sports, young people learn discipline, teamwork, patience and respect for rules and opponents. Schools should allot time for physical education and maintain playgrounds, while local bodies can organise tournaments to discover talent. Talented players from modest backgrounds need support in the form of coaching, nutrition and scholarships. A nation that encourages sports at the grassroots level builds a healthier population and earns pride through achievements in national and international competitions."
+    }
+  ]
+}

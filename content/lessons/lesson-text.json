@@ -1,0 +1,2002 @@
+{
+  "lessons": [
+    {
+      "code": "word.select.text",
+      "track": "word",
+      "titleEn": "Selecting Text",
+      "titleHi": "टेक्स्ट का चयन (Select करना)",
+      "whatEn": "Selecting means highlighting the exact text you want to change. Every formatting command in Word works only on the selected text, so correct selection is the first step of every task.",
+      "whatHi": "चयन का अर्थ है उस टेक्स्ट को हाइलाइट करना जिसमें बदलाव करना है। Word का हर फॉर्मेटिंग कमांड केवल चयनित टेक्स्ट पर ही लागू होता है, इसलिए हर कार्य का पहला चरण सही चयन है।",
+      "ribbonEn": "Mouse drag or keyboard (Shift + arrow keys); HOME tab > Editing group > Select > Select All (Ctrl+A)",
+      "ribbonHi": "माउस से ड्रैग करें या कीबोर्ड (Shift + ऐरो कुंजियां); HOME टैब > Editing समूह > Select > Select All (Ctrl+A)",
+      "stepsEn": [
+        "Double-click a word to select that single word.",
+        "Triple-click inside a paragraph to select the whole paragraph.",
+        "To select any other part, click just before the first character and drag to the last character, or hold Shift and press the arrow keys.",
+        "Press Ctrl+A to select the entire document.",
+        "Click once anywhere outside the selection to cancel it."
+      ],
+      "stepsHi": [
+        "किसी एक शब्द को चुनने के लिए उस पर डबल-क्लिक करें।",
+        "पूरे पैराग्राफ को चुनने के लिए उसके अंदर तीन बार (ट्रिपल-क्लिक) क्लिक करें।",
+        "किसी अन्य भाग को चुनने के लिए पहले अक्षर से ठीक पहले क्लिक करके अंतिम अक्षर तक ड्रैग करें, या Shift दबाए रखकर ऐरो कुंजियां दबाएं।",
+        "पूरे डॉक्यूमेंट को चुनने के लिए Ctrl+A दबाएं।",
+        "चयन हटाने के लिए चयन के बाहर कहीं भी एक बार क्लिक करें।"
+      ],
+      "tipEn": "Ctrl+click selects a whole sentence. Double-clicking a word also selects the space after it, which is fine for formatting tasks such as bold or italic.",
+      "tipHi": "Ctrl दबाकर क्लिक करने से पूरा वाक्य चुना जाता है। किसी शब्द पर डबल-क्लिक करने से उसके बाद का स्पेस भी चुना जाता है, जो बोल्ड या इटैलिक जैसे कार्यों के लिए ठीक है।"
+    },
+    {
+      "code": "word.font.bold",
+      "track": "word",
+      "titleEn": "Bold",
+      "titleHi": "बोल्ड (गाढ़ा) करना",
+      "whatEn": "Bold makes the selected characters thicker and darker so that they stand out from the rest of the text.",
+      "whatHi": "बोल्ड करने से चयनित अक्षर मोटे और गहरे दिखते हैं, जिससे वे बाकी टेक्स्ट से अलग नज़र आते हैं।",
+      "ribbonEn": "HOME tab > Font group > Bold (B) button; shortcut Ctrl+B",
+      "ribbonHi": "HOME टैब > Font समूह > Bold (B) बटन; शॉर्टकट Ctrl+B",
+      "stepsEn": [
+        "Select the word or text that has to be made bold.",
+        "Click the Bold (B) button in the Font group of the HOME tab, or press Ctrl+B.",
+        "Check that the B button now appears highlighted (pressed).",
+        "Click anywhere else to deselect and confirm the result."
+      ],
+      "stepsHi": [
+        "जिस शब्द या टेक्स्ट को बोल्ड करना है उसे चुनें।",
+        "HOME टैब के Font समूह में Bold (B) बटन पर क्लिक करें, या Ctrl+B दबाएं।",
+        "जांचें कि B बटन अब हाइलाइट (दबा हुआ) दिख रहा है।",
+        "चयन हटाने के लिए कहीं और क्लिक करें और परिणाम की पुष्टि करें।"
+      ],
+      "tipEn": "Bold is a toggle: pressing Ctrl+B a second time removes it. If part of the selection was already bold, check the result before moving on.",
+      "tipHi": "बोल्ड एक टॉगल है: Ctrl+B दोबारा दबाने पर बोल्ड हट जाता है। यदि चयन का कुछ भाग पहले से बोल्ड था, तो आगे बढ़ने से पहले परिणाम जांच लें।"
+    },
+    {
+      "code": "word.font.italic",
+      "track": "word",
+      "titleEn": "Italic",
+      "titleHi": "इटैलिक (तिरछा) करना",
+      "whatEn": "Italic slants the selected characters to the right. It is commonly used for names of books, foreign words or for gentle emphasis.",
+      "whatHi": "इटैलिक करने से चयनित अक्षर दाईं ओर झुके (तिरछे) दिखते हैं। इसका उपयोग प्रायः पुस्तकों के नाम, विदेशी शब्दों या हल्के ज़ोर के लिए होता है।",
+      "ribbonEn": "HOME tab > Font group > Italic (I) button; shortcut Ctrl+I",
+      "ribbonHi": "HOME टैब > Font समूह > Italic (I) बटन; शॉर्टकट Ctrl+I",
+      "stepsEn": [
+        "Select the text that has to be made italic.",
+        "Click the Italic (I) button in the Font group of the HOME tab, or press Ctrl+I.",
+        "Check that the letters are now slanted and the I button is highlighted."
+      ],
+      "stepsHi": [
+        "जिस टेक्स्ट को इटैलिक करना है उसे चुनें।",
+        "HOME टैब के Font समूह में Italic (I) बटन पर क्लिक करें, या Ctrl+I दबाएं।",
+        "जांचें कि अक्षर अब तिरछे दिख रहे हैं और I बटन हाइलाइट है।"
+      ],
+      "tipEn": "Italic is also a toggle. Bold and italic can be applied together on the same word when the task asks for both.",
+      "tipHi": "इटैलिक भी एक टॉगल है। जब कार्य में दोनों मांगे गए हों तो एक ही शब्द पर बोल्ड और इटैलिक दोनों लगाए जा सकते हैं।"
+    },
+    {
+      "code": "word.font.underline",
+      "track": "word",
+      "titleEn": "Underline",
+      "titleHi": "अंडरलाइन (रेखांकन) करना",
+      "whatEn": "Underline draws a single line below the selected text, including the spaces between words.",
+      "whatHi": "अंडरलाइन चयनित टेक्स्ट के नीचे एक रेखा खींचता है, जिसमें शब्दों के बीच के स्पेस भी शामिल होते हैं।",
+      "ribbonEn": "HOME tab > Font group > Underline (U) button; shortcut Ctrl+U",
+      "ribbonHi": "HOME टैब > Font समूह > Underline (U) बटन; शॉर्टकट Ctrl+U",
+      "stepsEn": [
+        "Select the text to be underlined.",
+        "Click the Underline (U) button in the Font group, or press Ctrl+U.",
+        "Check that a single line appears below the text."
+      ],
+      "stepsHi": [
+        "जिस टेक्स्ट को अंडरलाइन करना है उसे चुनें।",
+        "Font समूह में Underline (U) बटन पर क्लिक करें, या Ctrl+U दबाएं।",
+        "जांचें कि टेक्स्ट के नीचे एक रेखा दिखाई दे रही है।"
+      ],
+      "tipEn": "The U button always applies a single underline. Other styles (double, dotted, thick) and underline color are in the small drop-down arrow next to it.",
+      "tipHi": "U बटन हमेशा सिंगल अंडरलाइन लगाता है। अन्य शैलियां (डबल, डॉटेड, मोटी) और अंडरलाइन का रंग उसके पास वाले छोटे ड्रॉप-डाउन तीर में मिलते हैं।"
+    },
+    {
+      "code": "word.font.doubleUnderline",
+      "track": "word",
+      "titleEn": "Double Underline",
+      "titleHi": "डबल अंडरलाइन",
+      "whatEn": "Double underline draws two parallel lines below the selected text. It is a separate underline style, not the same as pressing the U button twice.",
+      "whatHi": "डबल अंडरलाइन चयनित टेक्स्ट के नीचे दो समानांतर रेखाएं खींचता है। यह एक अलग अंडरलाइन शैली है, U बटन को दो बार दबाने से यह नहीं बनती।",
+      "ribbonEn": "HOME tab > Font group > arrow next to Underline (U) > Double underline; or Font dialog (Ctrl+D) > Underline style; shortcut Ctrl+Shift+D",
+      "ribbonHi": "HOME टैब > Font समूह > Underline (U) के पास का तीर > Double underline; या Font डायलॉग (Ctrl+D) > Underline style; शॉर्टकट Ctrl+Shift+D",
+      "stepsEn": [
+        "Select the text.",
+        "Click the small drop-down arrow just to the right of the Underline (U) button.",
+        "Choose the second line style, which shows two lines (tooltip: Double underline).",
+        "Check that two lines appear below the text."
+      ],
+      "stepsHi": [
+        "टेक्स्ट चुनें।",
+        "Underline (U) बटन के ठीक दाईं ओर वाले छोटे ड्रॉप-डाउन तीर पर क्लिक करें।",
+        "दूसरी रेखा शैली चुनें जिसमें दो रेखाएं दिखती हैं (टूलटिप: Double underline)।",
+        "जांचें कि टेक्स्ट के नीचे दो रेखाएं दिख रही हैं।"
+      ],
+      "tipEn": "Do not click the U button itself, because that gives a single underline. In the Font dialog you can also choose Double from the Underline style list.",
+      "tipHi": "सीधे U बटन पर क्लिक न करें, क्योंकि उससे सिंगल अंडरलाइन लगती है। Font डायलॉग में Underline style सूची से भी Double चुना जा सकता है।"
+    },
+    {
+      "code": "word.font.strike",
+      "track": "word",
+      "titleEn": "Strikethrough",
+      "titleHi": "स्ट्राइकथ्रू (काटना)",
+      "whatEn": "Strikethrough draws a single horizontal line through the middle of the selected text, as if it has been cut.",
+      "whatHi": "स्ट्राइकथ्रू चयनित टेक्स्ट के बीच से एक क्षैतिज रेखा खींचता है, मानो उसे काट दिया गया हो।",
+      "ribbonEn": "HOME tab > Font group > Strikethrough (abc) button; or Font dialog (Ctrl+D) > Effects > Strikethrough",
+      "ribbonHi": "HOME टैब > Font समूह > Strikethrough (abc) बटन; या Font डायलॉग (Ctrl+D) > Effects > Strikethrough",
+      "stepsEn": [
+        "Select the text.",
+        "Click the Strikethrough (abc) button in the Font group of the HOME tab.",
+        "Check that one line passes through the middle of the letters."
+      ],
+      "stepsHi": [
+        "टेक्स्ट चुनें।",
+        "HOME टैब के Font समूह में Strikethrough (abc) बटन पर क्लिक करें।",
+        "जांचें कि अक्षरों के बीच से एक रेखा गुज़र रही है।"
+      ],
+      "tipEn": "Strikethrough has no default keyboard shortcut in Word 2013, so use the abc button or the Font dialog.",
+      "tipHi": "Word 2013 में स्ट्राइकथ्रू का कोई डिफ़ॉल्ट शॉर्टकट नहीं है, इसलिए abc बटन या Font डायलॉग का उपयोग करें।"
+    },
+    {
+      "code": "word.font.doubleStrike",
+      "track": "word",
+      "titleEn": "Double Strikethrough",
+      "titleHi": "डबल स्ट्राइकथ्रू",
+      "whatEn": "Double strikethrough draws two horizontal lines through the selected text. It is available only in the Font dialog box.",
+      "whatHi": "डबल स्ट्राइकथ्रू चयनित टेक्स्ट के बीच से दो क्षैतिज रेखाएं खींचता है। यह विकल्प केवल Font डायलॉग बॉक्स में उपलब्ध है।",
+      "ribbonEn": "HOME tab > Font group > dialog box launcher (small arrow at bottom-right) or Ctrl+D > Font tab > Effects > Double strikethrough",
+      "ribbonHi": "HOME टैब > Font समूह > डायलॉग बॉक्स लॉन्चर (नीचे दाएं कोने का छोटा तीर) या Ctrl+D > Font टैब > Effects > Double strikethrough",
+      "stepsEn": [
+        "Select the text.",
+        "Open the Font dialog by clicking the small arrow at the bottom-right of the Font group, or press Ctrl+D.",
+        "On the Font tab, under Effects, tick Double strikethrough.",
+        "Click OK and check that two lines pass through the text."
+      ],
+      "stepsHi": [
+        "टेक्स्ट चुनें।",
+        "Font समूह के नीचे दाएं कोने के छोटे तीर पर क्लिक करके या Ctrl+D दबाकर Font डायलॉग खोलें।",
+        "Font टैब पर Effects के अंतर्गत Double strikethrough पर टिक लगाएं।",
+        "OK पर क्लिक करें और जांचें कि टेक्स्ट के बीच से दो रेखाएं गुज़र रही हैं।"
+      ],
+      "tipEn": "There is no ribbon button for double strikethrough. Ticking it automatically clears single Strikethrough, because only one of the two can be on.",
+      "tipHi": "डबल स्ट्राइकथ्रू के लिए रिबन पर कोई बटन नहीं है। इस पर टिक लगाने से सिंगल Strikethrough अपने आप हट जाता है, क्योंकि दोनों में से एक ही लग सकता है।"
+    },
+    {
+      "code": "word.font.size",
+      "track": "word",
+      "titleEn": "Font Size",
+      "titleHi": "फ़ॉन्ट साइज़ बदलना",
+      "whatEn": "Font size sets how large the characters appear, measured in points (pt). The default size in Word 2013 is 11 pt.",
+      "whatHi": "फ़ॉन्ट साइज़ यह तय करता है कि अक्षर कितने बड़े दिखेंगे; इसे पॉइंट (pt) में मापा जाता है। Word 2013 में डिफ़ॉल्ट साइज़ 11 pt होता है।",
+      "ribbonEn": "HOME tab > Font group > Font Size box; Grow Font / Shrink Font buttons (Ctrl+Shift+> and Ctrl+Shift+<)",
+      "ribbonHi": "HOME टैब > Font समूह > Font Size बॉक्स; Grow Font / Shrink Font बटन (Ctrl+Shift+> और Ctrl+Shift+<)",
+      "stepsEn": [
+        "Select the text.",
+        "Click inside the Font Size box in the Font group of the HOME tab.",
+        "Type the required size (for example 14) and press Enter, or pick it from the drop-down list.",
+        "Check the new size shown in the Font Size box."
+      ],
+      "stepsHi": [
+        "टेक्स्ट चुनें।",
+        "HOME टैब के Font समूह में Font Size बॉक्स के अंदर क्लिक करें।",
+        "आवश्यक साइज़ (जैसे 14) टाइप करके Enter दबाएं, या ड्रॉप-डाउन सूची से चुनें।",
+        "Font Size बॉक्स में दिख रहे नए साइज़ की जांच करें।"
+      ],
+      "tipEn": "Sizes that are not in the list (such as 13 or 15) can be typed directly into the box. Always press Enter after typing.",
+      "tipHi": "जो साइज़ सूची में नहीं हैं (जैसे 13 या 15) उन्हें सीधे बॉक्स में टाइप किया जा सकता है। टाइप करने के बाद Enter अवश्य दबाएं।"
+    },
+    {
+      "code": "word.font.color",
+      "track": "word",
+      "titleEn": "Font Color",
+      "titleHi": "फ़ॉन्ट का रंग बदलना",
+      "whatEn": "Font color changes the color of the letters themselves. The default color is Automatic (black).",
+      "whatHi": "फ़ॉन्ट कलर स्वयं अक्षरों का रंग बदलता है। डिफ़ॉल्ट रंग Automatic (काला) होता है।",
+      "ribbonEn": "HOME tab > Font group > Font Color button (letter A with a colored bar) > drop-down arrow",
+      "ribbonHi": "HOME टैब > Font समूह > Font Color बटन (रंगीन पट्टी वाला अक्षर A) > ड्रॉप-डाउन तीर",
+      "stepsEn": [
+        "Select the text.",
+        "Click the drop-down arrow next to the Font Color button.",
+        "Point to the color squares to read their names, then click the required color (for example Red under Standard Colors).",
+        "For a color not shown, click More Colors and choose it in the dialog."
+      ],
+      "stepsHi": [
+        "टेक्स्ट चुनें।",
+        "Font Color बटन के पास वाले ड्रॉप-डाउन तीर पर क्लिक करें।",
+        "रंगों के खानों पर माउस ले जाकर उनके नाम पढ़ें, फिर आवश्यक रंग पर क्लिक करें (जैसे Standard Colors में Red)।",
+        "जो रंग दिखाई न दे, उसके लिए More Colors पर क्लिक करके डायलॉग में चुनें।"
+      ],
+      "tipEn": "Hover over a color square to see its tooltip name, such as 'Red' or 'Blue, Accent 1', and pick exactly the one named in the question.",
+      "tipHi": "रंग के खाने पर माउस रखने से उसका नाम टूलटिप में दिखता है, जैसे 'Red' या 'Blue, Accent 1'; प्रश्न में दिया गया ठीक वही रंग चुनें।"
+    },
+    {
+      "code": "word.font.subscript",
+      "track": "word",
+      "titleEn": "Subscript",
+      "titleHi": "सबस्क्रिप्ट",
+      "whatEn": "Subscript makes the selected characters smaller and places them slightly below the normal line, as in H2O.",
+      "whatHi": "सबस्क्रिप्ट चयनित अक्षरों को छोटा करके सामान्य पंक्ति से थोड़ा नीचे कर देता है, जैसे H2O में 2।",
+      "ribbonEn": "HOME tab > Font group > Subscript (x2) button; shortcut Ctrl+=",
+      "ribbonHi": "HOME टैब > Font समूह > Subscript (x2) बटन; शॉर्टकट Ctrl+=",
+      "stepsEn": [
+        "Select only the character or characters that must go down (for example the 2 in H2O).",
+        "Click the Subscript (x2) button in the Font group, or press Ctrl+= (Ctrl and the equal sign).",
+        "Check that only the selected characters have moved below the line."
+      ],
+      "stepsHi": [
+        "केवल वह अक्षर या अक्षर चुनें जिन्हें नीचे करना है (जैसे H2O में 2)।",
+        "Font समूह में Subscript (x2) बटन पर क्लिक करें, या Ctrl+= (Ctrl और बराबर का चिह्न) दबाएं।",
+        "जांचें कि केवल चयनित अक्षर ही पंक्ति से नीचे गए हैं।"
+      ],
+      "tipEn": "Select only the character to be lowered, not the whole word. Subscript and superscript cannot be applied to the same character together.",
+      "tipHi": "पूरा शब्द नहीं, केवल वही अक्षर चुनें जिसे नीचे करना है। एक ही अक्षर पर सबस्क्रिप्ट और सुपरस्क्रिप्ट एक साथ नहीं लगते।"
+    },
+    {
+      "code": "word.font.superscript",
+      "track": "word",
+      "titleEn": "Superscript",
+      "titleHi": "सुपरस्क्रिप्ट",
+      "whatEn": "Superscript makes the selected characters smaller and raises them above the normal line, as in 10th or x2 (x squared).",
+      "whatHi": "सुपरस्क्रिप्ट चयनित अक्षरों को छोटा करके सामान्य पंक्ति से ऊपर उठा देता है, जैसे 10th में th या x2 (x का वर्ग) में 2।",
+      "ribbonEn": "HOME tab > Font group > Superscript (x with raised 2) button; shortcut Ctrl+Shift+=",
+      "ribbonHi": "HOME टैब > Font समूह > Superscript (ऊपर उठे 2 वाला x) बटन; शॉर्टकट Ctrl+Shift+=",
+      "stepsEn": [
+        "Select only the characters that must be raised (for example 'th' in 10th).",
+        "Click the Superscript button in the Font group, or press Ctrl+Shift+=.",
+        "Check that the selected characters now sit above the line."
+      ],
+      "stepsHi": [
+        "केवल वे अक्षर चुनें जिन्हें ऊपर उठाना है (जैसे 10th में 'th')।",
+        "Font समूह में Superscript बटन पर क्लिक करें, या Ctrl+Shift+= दबाएं।",
+        "जांचें कि चयनित अक्षर अब पंक्ति से ऊपर दिख रहे हैं।"
+      ],
+      "tipEn": "Pressing the same button or shortcut again turns superscript off. The Font dialog (Ctrl+D) also has a Superscript check box under Effects.",
+      "tipHi": "वही बटन या शॉर्टकट दोबारा दबाने पर सुपरस्क्रिप्ट हट जाता है। Font डायलॉग (Ctrl+D) में Effects के अंतर्गत भी Superscript चेक बॉक्स होता है।"
+    },
+    {
+      "code": "word.font.shadow",
+      "track": "word",
+      "titleEn": "Text Shadow",
+      "titleHi": "टेक्स्ट पर शैडो (छाया)",
+      "whatEn": "Shadow adds a soft shadow behind the letters so that the text looks raised. In Word 2013 it is one of the Text Effects.",
+      "whatHi": "शैडो अक्षरों के पीछे एक हल्की छाया जोड़ता है, जिससे टेक्स्ट उभरा हुआ दिखता है। Word 2013 में यह Text Effects का एक भाग है।",
+      "ribbonEn": "HOME tab > Font group > Text Effects and Typography button (A with blue glow) > Shadow; or Font dialog (Ctrl+D) > Text Effects... button > Text Effects > Shadow",
+      "ribbonHi": "HOME टैब > Font समूह > Text Effects and Typography बटन (नीली चमक वाला A) > Shadow; या Font डायलॉग (Ctrl+D) > Text Effects... बटन > Text Effects > Shadow",
+      "stepsEn": [
+        "Select the text.",
+        "Click the Text Effects and Typography button in the Font group of the HOME tab.",
+        "Point to Shadow and click a preset under Outer (for example Offset Diagonal Bottom Right).",
+        "To remove a shadow later, choose Shadow > No Shadow."
+      ],
+      "stepsHi": [
+        "टेक्स्ट चुनें।",
+        "HOME टैब के Font समूह में Text Effects and Typography बटन पर क्लिक करें।",
+        "Shadow पर माउस ले जाएं और Outer के अंतर्गत कोई प्रीसेट चुनें (जैसे Offset Diagonal Bottom Right)।",
+        "बाद में शैडो हटाने के लिए Shadow > No Shadow चुनें।"
+      ],
+      "tipEn": "The Word 2013 Font dialog has no simple Shadow check box under Effects; use the Text Effects and Typography button or the Text Effects... button at the bottom of the Font dialog.",
+      "tipHi": "Word 2013 के Font डायलॉग में Effects के अंतर्गत अलग से Shadow चेक बॉक्स नहीं है; Text Effects and Typography बटन या Font डायलॉग के नीचे वाले Text Effects... बटन का उपयोग करें।"
+    },
+    {
+      "code": "word.font.highlight",
+      "track": "word",
+      "titleEn": "Text Highlight Color",
+      "titleHi": "टेक्स्ट हाइलाइट कलर",
+      "whatEn": "Highlight colors the background behind the selected text, like a highlighter pen on paper. The default highlight color is Yellow.",
+      "whatHi": "हाइलाइट चयनित टेक्स्ट के पीछे की पृष्ठभूमि को रंग देता है, जैसे कागज़ पर हाइलाइटर पेन। डिफ़ॉल्ट हाइलाइट रंग Yellow (पीला) है।",
+      "ribbonEn": "HOME tab > Font group > Text Highlight Color button (ab with a marker pen) > drop-down arrow",
+      "ribbonHi": "HOME टैब > Font समूह > Text Highlight Color बटन (मार्कर पेन वाला ab) > ड्रॉप-डाउन तीर",
+      "stepsEn": [
+        "Select the text.",
+        "Click the drop-down arrow next to the Text Highlight Color button.",
+        "Click the required color (for example Bright Green).",
+        "To remove a highlight, select the text and choose No Color from the same list."
+      ],
+      "stepsHi": [
+        "टेक्स्ट चुनें।",
+        "Text Highlight Color बटन के पास वाले ड्रॉप-डाउन तीर पर क्लिक करें।",
+        "आवश्यक रंग पर क्लिक करें (जैसे Bright Green)।",
+        "हाइलाइट हटाने के लिए टेक्स्ट चुनकर उसी सूची से No Color चुनें।"
+      ],
+      "tipEn": "Highlight is different from Font Color: Font Color changes the letters, Highlight changes the background behind them.",
+      "tipHi": "हाइलाइट और फ़ॉन्ट कलर अलग हैं: Font Color अक्षरों का रंग बदलता है, जबकि Highlight उनके पीछे की पृष्ठभूमि का रंग बदलता है।"
+    },
+    {
+      "code": "word.font.clear",
+      "track": "word",
+      "titleEn": "Clear All Formatting",
+      "titleHi": "सभी फॉर्मेटिंग हटाना (Clear All Formatting)",
+      "whatEn": "Clear All Formatting removes the formatting applied to the selected text (bold, italic, size, color, effects and similar) and returns it to the plain Normal style.",
+      "whatHi": "Clear All Formatting चयनित टेक्स्ट पर लगाई गई फॉर्मेटिंग (बोल्ड, इटैलिक, साइज़, रंग, इफ़ेक्ट आदि) हटाकर उसे सामान्य Normal शैली में लौटा देता है।",
+      "ribbonEn": "HOME tab > Font group > Clear All Formatting button (letter A with an eraser); Ctrl+Space removes character formatting only",
+      "ribbonHi": "HOME टैब > Font समूह > Clear All Formatting बटन (रबर वाला अक्षर A); Ctrl+Space केवल अक्षर-स्तर की फॉर्मेटिंग हटाता है",
+      "stepsEn": [
+        "Select the text whose formatting must be removed.",
+        "Click the Clear All Formatting button in the Font group.",
+        "Check that the text now looks plain, in the default font and size."
+      ],
+      "stepsHi": [
+        "जिस टेक्स्ट की फॉर्मेटिंग हटानी है उसे चुनें।",
+        "Font समूह में Clear All Formatting बटन पर क्लिक करें।",
+        "जांचें कि टेक्स्ट अब सामान्य दिख रहा है, डिफ़ॉल्ट फ़ॉन्ट और साइज़ में।"
+      ],
+      "tipEn": "Clear All Formatting can also reset paragraph settings such as alignment, and it does not remove text highlighting; remove a highlight separately with Text Highlight Color > No Color.",
+      "tipHi": "Clear All Formatting पैराग्राफ की सेटिंग जैसे अलाइनमेंट को भी रीसेट कर सकता है, और यह हाइलाइट नहीं हटाता; हाइलाइट अलग से Text Highlight Color > No Color से हटाएं।"
+    },
+    {
+      "code": "word.para.align",
+      "track": "word",
+      "titleEn": "Paragraph Alignment",
+      "titleHi": "पैराग्राफ अलाइनमेंट",
+      "whatEn": "Alignment decides how the lines of a paragraph line up between the left and right margins: left, center, right or justified (both edges straight).",
+      "whatHi": "अलाइनमेंट यह तय करता है कि पैराग्राफ की पंक्तियां बाएं और दाएं मार्जिन के बीच कैसे व्यवस्थित होंगी: बाएं, बीच में, दाएं या जस्टिफ़ाई (दोनों किनारे सीधे)।",
+      "ribbonEn": "HOME tab > Paragraph group > Align Left (Ctrl+L), Center (Ctrl+E), Align Right (Ctrl+R), Justify (Ctrl+J)",
+      "ribbonHi": "HOME टैब > Paragraph समूह > Align Left (Ctrl+L), Center (Ctrl+E), Align Right (Ctrl+R), Justify (Ctrl+J)",
+      "stepsEn": [
+        "Click anywhere inside the paragraph, or select several paragraphs.",
+        "Click the required alignment button in the Paragraph group of the HOME tab, or use its shortcut.",
+        "Check that the lines have moved as expected; Justify makes both left and right edges straight."
+      ],
+      "stepsHi": [
+        "पैराग्राफ के अंदर कहीं भी क्लिक करें, या कई पैराग्राफ चुनें।",
+        "HOME टैब के Paragraph समूह में आवश्यक अलाइनमेंट बटन पर क्लिक करें, या उसका शॉर्टकट दबाएं।",
+        "जांचें कि पंक्तियां अपेक्षा अनुसार खिसक गई हैं; Justify से बायां और दायां दोनों किनारे सीधे हो जाते हैं।"
+      ],
+      "tipEn": "Alignment applies to the whole paragraph, so placing the cursor inside it is enough. Remember: E is for cEnter, J is for Justify.",
+      "tipHi": "अलाइनमेंट पूरे पैराग्राफ पर लागू होता है, इसलिए कर्सर को उसके अंदर रखना ही काफ़ी है। याद रखें: Ctrl+E सेंटर के लिए और Ctrl+J जस्टिफ़ाई के लिए है।"
+    },
+    {
+      "code": "word.para.firstLineIndent",
+      "track": "word",
+      "titleEn": "First Line Indent",
+      "titleHi": "फ़र्स्ट लाइन इंडेंट",
+      "whatEn": "A first line indent moves only the first line of a paragraph inward from the left margin, while the other lines stay at the margin.",
+      "whatHi": "फ़र्स्ट लाइन इंडेंट पैराग्राफ की केवल पहली पंक्ति को बाएं मार्जिन से अंदर की ओर खिसकाता है, जबकि बाकी पंक्तियां मार्जिन पर ही रहती हैं।",
+      "ribbonEn": "HOME tab > Paragraph group > dialog box launcher > Indents and Spacing tab > Indentation > Special: First line, By: (value); or the First Line Indent marker on the ruler",
+      "ribbonHi": "HOME टैब > Paragraph समूह > डायलॉग बॉक्स लॉन्चर > Indents and Spacing टैब > Indentation > Special: First line, By: (मान); या रूलर पर First Line Indent मार्कर",
+      "stepsEn": [
+        "Click inside the paragraph (or select the paragraphs).",
+        "Open the Paragraph dialog with the small arrow at the bottom-right of the Paragraph group.",
+        "On the Indents and Spacing tab, under Indentation, choose First line in the Special box.",
+        "Type the required value in the By box (for example 0.5 inch) and click OK."
+      ],
+      "stepsHi": [
+        "पैराग्राफ के अंदर क्लिक करें (या पैराग्राफ चुनें)।",
+        "Paragraph समूह के नीचे दाएं कोने के छोटे तीर से Paragraph डायलॉग खोलें।",
+        "Indents and Spacing टैब पर Indentation के अंतर्गत Special बॉक्स में First line चुनें।",
+        "By बॉक्स में आवश्यक मान टाइप करें (जैसे 0.5 inch) और OK पर क्लिक करें।"
+      ],
+      "tipEn": "Do not use spaces or the Tab key to indent the first line in a formatting task. If the question gives centimetres, you can type the value with its unit, for example 1 cm, and Word converts it.",
+      "tipHi": "फॉर्मेटिंग कार्य में पहली पंक्ति को खिसकाने के लिए स्पेस या Tab कुंजी का उपयोग न करें। यदि प्रश्न में सेंटीमीटर दिया हो तो मान को इकाई सहित टाइप करें, जैसे 1 cm, Word उसे स्वयं बदल देगा।"
+    },
+    {
+      "code": "word.para.leftIndent",
+      "track": "word",
+      "titleEn": "Left Indent",
+      "titleHi": "लेफ़्ट इंडेंट",
+      "whatEn": "Left indent moves every line of a paragraph inward from the left margin by the given distance.",
+      "whatHi": "लेफ़्ट इंडेंट पैराग्राफ की हर पंक्ति को बाएं मार्जिन से दी गई दूरी तक अंदर की ओर खिसकाता है।",
+      "ribbonEn": "PAGE LAYOUT tab > Paragraph group > Indent Left box; or Paragraph dialog > Indentation > Left; HOME tab > Paragraph group > Increase Indent moves in fixed steps",
+      "ribbonHi": "PAGE LAYOUT टैब > Paragraph समूह > Indent Left बॉक्स; या Paragraph डायलॉग > Indentation > Left; HOME टैब > Paragraph समूह > Increase Indent निश्चित कदमों में खिसकाता है",
+      "stepsEn": [
+        "Click inside the paragraph (or select the paragraphs).",
+        "Go to the PAGE LAYOUT tab.",
+        "In the Paragraph group, type the value in the Indent Left box (for example 1) and press Enter.",
+        "Check on the ruler that the whole paragraph has moved inward."
+      ],
+      "stepsHi": [
+        "पैराग्राफ के अंदर क्लिक करें (या पैराग्राफ चुनें)।",
+        "PAGE LAYOUT टैब पर जाएं।",
+        "Paragraph समूह में Indent Left बॉक्स में मान टाइप करें (जैसे 1) और Enter दबाएं।",
+        "रूलर पर जांचें कि पूरा पैराग्राफ अंदर की ओर खिसक गया है।"
+      ],
+      "tipEn": "Increase Indent moves the paragraph by a fixed step (usually 0.5 inch). For an exact value, always use the Indent Left box or the Paragraph dialog.",
+      "tipHi": "Increase Indent पैराग्राफ को एक निश्चित कदम (प्रायः 0.5 inch) से खिसकाता है। सटीक मान के लिए हमेशा Indent Left बॉक्स या Paragraph डायलॉग का उपयोग करें।"
+    },
+    {
+      "code": "word.para.rightIndent",
+      "track": "word",
+      "titleEn": "Right Indent",
+      "titleHi": "राइट इंडेंट",
+      "whatEn": "Right indent pulls the right edge of a paragraph inward from the right margin, so the lines end earlier.",
+      "whatHi": "राइट इंडेंट पैराग्राफ के दाएं किनारे को दाएं मार्जिन से अंदर की ओर खींचता है, जिससे पंक्तियां पहले ही समाप्त हो जाती हैं।",
+      "ribbonEn": "PAGE LAYOUT tab > Paragraph group > Indent Right box; or Paragraph dialog > Indentation > Right",
+      "ribbonHi": "PAGE LAYOUT टैब > Paragraph समूह > Indent Right बॉक्स; या Paragraph डायलॉग > Indentation > Right",
+      "stepsEn": [
+        "Click inside the paragraph (or select the paragraphs).",
+        "Go to the PAGE LAYOUT tab.",
+        "In the Paragraph group, type the value in the Indent Right box and press Enter.",
+        "Check on the ruler that the right indent marker has moved inward."
+      ],
+      "stepsHi": [
+        "पैराग्राफ के अंदर क्लिक करें (या पैराग्राफ चुनें)।",
+        "PAGE LAYOUT टैब पर जाएं।",
+        "Paragraph समूह में Indent Right बॉक्स में मान टाइप करें और Enter दबाएं।",
+        "रूलर पर जांचें कि दायां इंडेंट मार्कर अंदर की ओर खिसक गया है।"
+      ],
+      "tipEn": "Right indent changes only the selected paragraph; it does not change the page margin. When a task asks for both left and right indent, set both boxes before moving on.",
+      "tipHi": "राइट इंडेंट केवल चयनित पैराग्राफ को बदलता है, पेज मार्जिन को नहीं। यदि कार्य में लेफ़्ट और राइट दोनों इंडेंट मांगे गए हों तो आगे बढ़ने से पहले दोनों बॉक्स भरें।"
+    },
+    {
+      "code": "word.para.lineSpacing",
+      "track": "word",
+      "titleEn": "Line Spacing",
+      "titleHi": "लाइन स्पेसिंग",
+      "whatEn": "Line spacing is the vertical space between the lines inside a paragraph, such as single (1.0), 1.5 lines or double (2.0).",
+      "whatHi": "लाइन स्पेसिंग एक पैराग्राफ के अंदर पंक्तियों के बीच की ऊर्ध्वाधर दूरी है, जैसे सिंगल (1.0), 1.5 लाइन या डबल (2.0)।",
+      "ribbonEn": "HOME tab > Paragraph group > Line and Paragraph Spacing button (1.0, 1.15, 1.5, 2.0, 2.5, 3.0, Line Spacing Options); Paragraph dialog > Spacing > Line spacing",
+      "ribbonHi": "HOME टैब > Paragraph समूह > Line and Paragraph Spacing बटन (1.0, 1.15, 1.5, 2.0, 2.5, 3.0, Line Spacing Options); Paragraph डायलॉग > Spacing > Line spacing",
+      "stepsEn": [
+        "Select the paragraphs (or click inside one paragraph).",
+        "Click the Line and Paragraph Spacing button in the Paragraph group of the HOME tab.",
+        "Choose the required value, for example 1.5.",
+        "For other settings such as Exactly 18 pt or Multiple 1.3, click Line Spacing Options and set Line spacing and At, then click OK."
+      ],
+      "stepsHi": [
+        "पैराग्राफ चुनें (या किसी एक पैराग्राफ के अंदर क्लिक करें)।",
+        "HOME टैब के Paragraph समूह में Line and Paragraph Spacing बटन पर क्लिक करें।",
+        "आवश्यक मान चुनें, जैसे 1.5।",
+        "अन्य सेटिंग जैसे Exactly 18 pt या Multiple 1.3 के लिए Line Spacing Options पर क्लिक करें, Line spacing और At भरें, फिर OK दबाएं।"
+      ],
+      "tipEn": "Shortcuts: Ctrl+1 for single, Ctrl+5 for 1.5 lines and Ctrl+2 for double spacing.",
+      "tipHi": "शॉर्टकट: सिंगल के लिए Ctrl+1, 1.5 लाइन के लिए Ctrl+5 और डबल स्पेसिंग के लिए Ctrl+2।"
+    },
+    {
+      "code": "word.para.spacing",
+      "track": "word",
+      "titleEn": "Paragraph Spacing (Before and After)",
+      "titleHi": "पैराग्राफ स्पेसिंग (Before और After)",
+      "whatEn": "Paragraph spacing adds extra space above (Before) or below (After) a paragraph, measured in points. It separates one paragraph from the next.",
+      "whatHi": "पैराग्राफ स्पेसिंग किसी पैराग्राफ के ऊपर (Before) या नीचे (After) अतिरिक्त जगह जोड़ती है, जिसे पॉइंट में मापा जाता है। इससे एक पैराग्राफ दूसरे से अलग दिखता है।",
+      "ribbonEn": "PAGE LAYOUT tab > Paragraph group > Spacing Before and Spacing After boxes; or Paragraph dialog > Spacing > Before / After",
+      "ribbonHi": "PAGE LAYOUT टैब > Paragraph समूह > Spacing Before और Spacing After बॉक्स; या Paragraph डायलॉग > Spacing > Before / After",
+      "stepsEn": [
+        "Select the paragraphs.",
+        "Go to the PAGE LAYOUT tab.",
+        "In the Paragraph group, type the value in the Before box (for example 12 pt) and press Enter.",
+        "Type the value in the After box if asked, press Enter and check the gap between paragraphs."
+      ],
+      "stepsHi": [
+        "पैराग्राफ चुनें।",
+        "PAGE LAYOUT टैब पर जाएं।",
+        "Paragraph समूह में Before बॉक्स में मान टाइप करें (जैसे 12 pt) और Enter दबाएं।",
+        "यदि मांगा गया हो तो After बॉक्स में मान टाइप करें, Enter दबाएं और पैराग्राफों के बीच की दूरी जांचें।"
+      ],
+      "tipEn": "Spacing Before/After is different from line spacing: it adds space between paragraphs, while line spacing changes the space between lines inside a paragraph.",
+      "tipHi": "Spacing Before/After लाइन स्पेसिंग से अलग है: यह पैराग्राफों के बीच जगह जोड़ती है, जबकि लाइन स्पेसिंग पैराग्राफ के अंदर की पंक्तियों के बीच की दूरी बदलती है।"
+    },
+    {
+      "code": "word.page.size",
+      "track": "word",
+      "titleEn": "Page (Paper) Size",
+      "titleHi": "पेज (पेपर) साइज़",
+      "whatEn": "Page size sets the dimensions of the paper, such as A4, Letter or Legal. It applies to the whole document unless you choose otherwise.",
+      "whatHi": "पेज साइज़ कागज़ का आकार तय करता है, जैसे A4, Letter या Legal। जब तक आप कुछ और न चुनें, यह पूरे डॉक्यूमेंट पर लागू होता है।",
+      "ribbonEn": "PAGE LAYOUT tab > Page Setup group > Size > Letter, Legal, A4 and other sizes > More Paper Sizes",
+      "ribbonHi": "PAGE LAYOUT टैब > Page Setup समूह > Size > Letter, Legal, A4 ... > More Paper Sizes",
+      "stepsEn": [
+        "Click anywhere in the document.",
+        "Go to the PAGE LAYOUT tab and click Size in the Page Setup group.",
+        "Click the required size, for example A4.",
+        "For a custom size, click More Paper Sizes, enter Width and Height on the Paper tab, keep Apply to: Whole document and click OK."
+      ],
+      "stepsHi": [
+        "डॉक्यूमेंट में कहीं भी क्लिक करें।",
+        "PAGE LAYOUT टैब पर जाकर Page Setup समूह में Size पर क्लिक करें।",
+        "आवश्यक साइज़ पर क्लिक करें, जैसे A4।",
+        "कस्टम साइज़ के लिए More Paper Sizes पर क्लिक करें, Paper टैब पर Width और Height भरें, Apply to: Whole document रखें और OK दबाएं।"
+      ],
+      "tipEn": "Each size in the list shows its measurements below its name; read them to be sure you picked the right one (A4 is 21 cm x 29.7 cm).",
+      "tipHi": "सूची में हर साइज़ के नाम के नीचे उसकी माप लिखी होती है; सही साइज़ चुनने के लिए उसे पढ़ें (A4 का माप 21 cm x 29.7 cm है)।"
+    },
+    {
+      "code": "word.page.orientation",
+      "track": "word",
+      "titleEn": "Page Orientation",
+      "titleHi": "पेज ओरिएंटेशन",
+      "whatEn": "Orientation decides whether the page is taller than it is wide (Portrait) or wider than it is tall (Landscape).",
+      "whatHi": "ओरिएंटेशन तय करता है कि पेज चौड़ाई से अधिक लंबा होगा (Portrait) या लंबाई से अधिक चौड़ा होगा (Landscape)।",
+      "ribbonEn": "PAGE LAYOUT tab > Page Setup group > Orientation > Portrait / Landscape",
+      "ribbonHi": "PAGE LAYOUT टैब > Page Setup समूह > Orientation > Portrait / Landscape",
+      "stepsEn": [
+        "Click anywhere in the document.",
+        "Go to the PAGE LAYOUT tab.",
+        "Click Orientation in the Page Setup group and choose Portrait or Landscape.",
+        "Check the page shape on screen or in the zoom view."
+      ],
+      "stepsHi": [
+        "डॉक्यूमेंट में कहीं भी क्लिक करें।",
+        "PAGE LAYOUT टैब पर जाएं।",
+        "Page Setup समूह में Orientation पर क्लिक करके Portrait या Landscape चुनें।",
+        "स्क्रीन पर या ज़ूम व्यू में पेज का आकार जांचें।"
+      ],
+      "tipEn": "Portrait is the default. Landscape is useful for wide tables; the change applies to the whole document by default.",
+      "tipHi": "Portrait डिफ़ॉल्ट होता है। चौड़ी तालिकाओं के लिए Landscape उपयोगी है; डिफ़ॉल्ट रूप से यह बदलाव पूरे डॉक्यूमेंट पर लागू होता है।"
+    },
+    {
+      "code": "word.page.margins",
+      "track": "word",
+      "titleEn": "Page Margins",
+      "titleHi": "पेज मार्जिन",
+      "whatEn": "Margins are the blank spaces between the text and the edges of the page: Top, Bottom, Left and Right.",
+      "whatHi": "मार्जिन टेक्स्ट और पेज के किनारों के बीच की खाली जगह है: Top, Bottom, Left और Right।",
+      "ribbonEn": "PAGE LAYOUT tab > Page Setup group > Margins > Normal, Narrow, Moderate, Wide, Mirrored > Custom Margins (Page Setup dialog > Margins tab)",
+      "ribbonHi": "PAGE LAYOUT टैब > Page Setup समूह > Margins > Normal, Narrow, Moderate, Wide, Mirrored > Custom Margins (Page Setup डायलॉग > Margins टैब)",
+      "stepsEn": [
+        "Go to the PAGE LAYOUT tab and click Margins in the Page Setup group.",
+        "If a preset matches the task, click it.",
+        "Otherwise click Custom Margins at the bottom of the list.",
+        "On the Margins tab, type the Top, Bottom, Left and Right values, keep Apply to: Whole document and click OK."
+      ],
+      "stepsHi": [
+        "PAGE LAYOUT टैब पर जाकर Page Setup समूह में Margins पर क्लिक करें।",
+        "यदि कोई प्रीसेट कार्य से मेल खाता है तो उस पर क्लिक करें।",
+        "अन्यथा सूची के नीचे Custom Margins पर क्लिक करें।",
+        "Margins टैब पर Top, Bottom, Left और Right के मान टाइप करें, Apply to: Whole document रखें और OK दबाएं।"
+      ],
+      "tipEn": "Margins change the whole page, while indents change only a paragraph. Use the Tab key to move between the margin boxes quickly.",
+      "tipHi": "मार्जिन पूरे पेज को बदलते हैं, जबकि इंडेंट केवल एक पैराग्राफ को। मार्जिन बॉक्सों के बीच जल्दी जाने के लिए Tab कुंजी का उपयोग करें।"
+    },
+    {
+      "code": "word.page.color",
+      "track": "word",
+      "titleEn": "Page Color",
+      "titleHi": "पेज कलर",
+      "whatEn": "Page Color fills the background of every page of the document with a color.",
+      "whatHi": "Page Color डॉक्यूमेंट के हर पेज की पृष्ठभूमि को किसी रंग से भर देता है।",
+      "ribbonEn": "DESIGN tab > Page Background group > Page Color",
+      "ribbonHi": "DESIGN टैब > Page Background समूह > Page Color",
+      "stepsEn": [
+        "Go to the DESIGN tab.",
+        "Click Page Color in the Page Background group.",
+        "Point to the colors to see their names and click the required one.",
+        "To remove the color, choose No Color from the same list."
+      ],
+      "stepsHi": [
+        "DESIGN टैब पर जाएं।",
+        "Page Background समूह में Page Color पर क्लिक करें।",
+        "रंगों पर माउस ले जाकर उनके नाम देखें और आवश्यक रंग पर क्लिक करें।",
+        "रंग हटाने के लिए उसी सूची से No Color चुनें।"
+      ],
+      "tipEn": "In Word 2013 Page Color is on the DESIGN tab, not on PAGE LAYOUT as in Word 2010. Page color is shown on screen but is not printed by default.",
+      "tipHi": "Word 2013 में Page Color, DESIGN टैब पर है, Word 2010 की तरह PAGE LAYOUT पर नहीं। पेज कलर स्क्रीन पर दिखता है लेकिन डिफ़ॉल्ट रूप से प्रिंट नहीं होता।"
+    },
+    {
+      "code": "word.page.border",
+      "track": "word",
+      "titleEn": "Page Border",
+      "titleHi": "पेज बॉर्डर",
+      "whatEn": "A page border draws a box or decorative art around the edge of each page.",
+      "whatHi": "पेज बॉर्डर हर पेज के किनारे के चारों ओर एक बॉक्स या सजावटी आर्ट बनाता है।",
+      "ribbonEn": "DESIGN tab > Page Background group > Page Borders > Borders and Shading dialog > Page Border tab",
+      "ribbonHi": "DESIGN टैब > Page Background समूह > Page Borders > Borders and Shading डायलॉग > Page Border टैब",
+      "stepsEn": [
+        "Go to the DESIGN tab and click Page Borders in the Page Background group.",
+        "Make sure the Page Border tab is selected.",
+        "Under Setting choose Box (or Shadow or 3-D as asked), then choose Style, Color and Width, or pick an Art border.",
+        "Keep Apply to: Whole document and click OK."
+      ],
+      "stepsHi": [
+        "DESIGN टैब पर जाकर Page Background समूह में Page Borders पर क्लिक करें।",
+        "सुनिश्चित करें कि Page Border टैब चुना हुआ है।",
+        "Setting में Box (या मांगे अनुसार Shadow या 3-D) चुनें, फिर Style, Color और Width चुनें, या कोई Art बॉर्डर चुनें।",
+        "Apply to: Whole document रखें और OK पर क्लिक करें।"
+      ],
+      "tipEn": "Use the Page Border tab, not the Borders tab: the Borders tab draws a border only around the selected paragraph.",
+      "tipHi": "Page Border टैब का उपयोग करें, Borders टैब का नहीं: Borders टैब केवल चयनित पैराग्राफ के चारों ओर बॉर्डर बनाता है।"
+    },
+    {
+      "code": "word.header.text",
+      "track": "word",
+      "titleEn": "Header Text",
+      "titleHi": "हेडर में टेक्स्ट",
+      "whatEn": "A header is the area in the top margin of every page. Text typed there, such as an office name, repeats on all pages.",
+      "whatHi": "हेडर हर पेज के ऊपरी मार्जिन का क्षेत्र है। वहां टाइप किया गया टेक्स्ट, जैसे कार्यालय का नाम, सभी पेजों पर दोहराया जाता है।",
+      "ribbonEn": "INSERT tab > Header & Footer group > Header > Blank (or Edit Header); HEADER & FOOTER TOOLS DESIGN tab > Close Header and Footer",
+      "ribbonHi": "INSERT टैब > Header & Footer समूह > Header > Blank (या Edit Header); HEADER & FOOTER TOOLS DESIGN टैब > Close Header and Footer",
+      "stepsEn": [
+        "Go to the INSERT tab and click Header in the Header & Footer group.",
+        "Choose Blank (or Edit Header).",
+        "Type the required text in the header area, replacing the placeholder, and format or align it if the task asks.",
+        "Click Close Header and Footer on the HEADER & FOOTER TOOLS DESIGN tab, or double-click in the document body."
+      ],
+      "stepsHi": [
+        "INSERT टैब पर जाकर Header & Footer समूह में Header पर क्लिक करें।",
+        "Blank (या Edit Header) चुनें।",
+        "हेडर क्षेत्र में प्लेसहोल्डर की जगह आवश्यक टेक्स्ट टाइप करें, और यदि कार्य में कहा गया हो तो उसे फॉर्मेट या अलाइन करें।",
+        "HEADER & FOOTER TOOLS DESIGN टैब पर Close Header and Footer पर क्लिक करें, या डॉक्यूमेंट के मुख्य भाग में डबल-क्लिक करें।"
+      ],
+      "tipEn": "Double-clicking in the top margin of a page opens the header area directly. Type the text exactly as given, including capitals.",
+      "tipHi": "पेज के ऊपरी मार्जिन में डबल-क्लिक करने से हेडर क्षेत्र सीधे खुल जाता है। टेक्स्ट ठीक वैसा ही टाइप करें जैसा दिया गया है, कैपिटल अक्षरों सहित।"
+    },
+    {
+      "code": "word.footer.text",
+      "track": "word",
+      "titleEn": "Footer Text",
+      "titleHi": "फ़ुटर में टेक्स्ट",
+      "whatEn": "A footer is the area in the bottom margin of every page. Text typed there repeats on all pages.",
+      "whatHi": "फ़ुटर हर पेज के निचले मार्जिन का क्षेत्र है। वहां टाइप किया गया टेक्स्ट सभी पेजों पर दोहराया जाता है।",
+      "ribbonEn": "INSERT tab > Header & Footer group > Footer > Blank (or Edit Footer); HEADER & FOOTER TOOLS DESIGN tab > Close Header and Footer",
+      "ribbonHi": "INSERT टैब > Header & Footer समूह > Footer > Blank (या Edit Footer); HEADER & FOOTER TOOLS DESIGN टैब > Close Header and Footer",
+      "stepsEn": [
+        "Go to the INSERT tab and click Footer in the Header & Footer group.",
+        "Choose Blank (or Edit Footer).",
+        "Type the required text in the footer area and align it if asked (for example Center with Ctrl+E).",
+        "Click Close Header and Footer."
+      ],
+      "stepsHi": [
+        "INSERT टैब पर जाकर Header & Footer समूह में Footer पर क्लिक करें।",
+        "Blank (या Edit Footer) चुनें।",
+        "फ़ुटर क्षेत्र में आवश्यक टेक्स्ट टाइप करें और मांगे जाने पर अलाइन करें (जैसे Ctrl+E से Center)।",
+        "Close Header and Footer पर क्लिक करें।"
+      ],
+      "tipEn": "While the header is open, the Go to Footer button on the HEADER & FOOTER TOOLS DESIGN tab jumps straight to the footer.",
+      "tipHi": "हेडर खुला होने पर HEADER & FOOTER TOOLS DESIGN टैब का Go to Footer बटन सीधे फ़ुटर पर ले जाता है।"
+    },
+    {
+      "code": "word.pageNumber",
+      "track": "word",
+      "titleEn": "Page Numbers",
+      "titleHi": "पेज नंबर डालना",
+      "whatEn": "Page numbers are inserted as a field in the header or footer, so every page shows its own number automatically.",
+      "whatHi": "पेज नंबर हेडर या फ़ुटर में एक फ़ील्ड के रूप में डाले जाते हैं, जिससे हर पेज पर उसका अपना नंबर अपने आप दिखता है।",
+      "ribbonEn": "INSERT tab > Header & Footer group > Page Number > Top of Page / Bottom of Page > Plain Number 1, 2 or 3; Page Number > Format Page Numbers",
+      "ribbonHi": "INSERT टैब > Header & Footer समूह > Page Number > Top of Page / Bottom of Page > Plain Number 1, 2 या 3; Page Number > Format Page Numbers",
+      "stepsEn": [
+        "Go to the INSERT tab and click Page Number in the Header & Footer group.",
+        "Point to Top of Page or Bottom of Page as asked.",
+        "Choose Plain Number 1 (left), Plain Number 2 (center) or Plain Number 3 (right).",
+        "If a different style or starting number is required, use Page Number > Format Page Numbers, then click Close Header and Footer."
+      ],
+      "stepsHi": [
+        "INSERT टैब पर जाकर Header & Footer समूह में Page Number पर क्लिक करें।",
+        "मांगे अनुसार Top of Page या Bottom of Page पर माउस ले जाएं।",
+        "Plain Number 1 (बाएं), Plain Number 2 (बीच में) या Plain Number 3 (दाएं) चुनें।",
+        "यदि अलग शैली या प्रारंभिक संख्या चाहिए तो Page Number > Format Page Numbers का उपयोग करें, फिर Close Header and Footer पर क्लिक करें।"
+      ],
+      "tipEn": "Never type page numbers by hand. Remember: Plain Number 1 = left, 2 = center, 3 = right.",
+      "tipHi": "पेज नंबर कभी हाथ से टाइप न करें। याद रखें: Plain Number 1 = बाएं, 2 = बीच में, 3 = दाएं।"
+    },
+    {
+      "code": "word.table.select",
+      "track": "word",
+      "titleEn": "Selecting a Table, Row, Column or Cell",
+      "titleHi": "टेबल, पंक्ति, कॉलम या सेल का चयन",
+      "whatEn": "Before formatting a table you must select the right part of it: one cell, a row, a column or the whole table.",
+      "whatHi": "टेबल को फॉर्मेट करने से पहले उसका सही भाग चुनना ज़रूरी है: एक सेल, एक पंक्ति, एक कॉलम या पूरी टेबल।",
+      "ribbonEn": "Click inside the table > TABLE TOOLS LAYOUT tab > Table group > Select > Select Cell / Column / Row / Table; or the table move handle at the top-left corner",
+      "ribbonHi": "टेबल के अंदर क्लिक करें > TABLE TOOLS LAYOUT टैब > Table समूह > Select > Select Cell / Column / Row / Table; या टेबल के ऊपरी बाएं कोने पर मूव हैंडल",
+      "stepsEn": [
+        "Click in any cell of the table so that the TABLE TOOLS tabs appear.",
+        "On the TABLE TOOLS LAYOUT tab, click Select and choose Select Table (or Row, Column, Cell).",
+        "Alternatively, click the small four-headed arrow (move handle) at the top-left corner to select the whole table.",
+        "To select a row, point just left of it and click; to select a column, point to its top border until a black down arrow appears and click."
+      ],
+      "stepsHi": [
+        "टेबल के किसी भी सेल में क्लिक करें ताकि TABLE TOOLS टैब दिखाई दें।",
+        "TABLE TOOLS LAYOUT टैब पर Select पर क्लिक करके Select Table (या Row, Column, Cell) चुनें।",
+        "विकल्प के रूप में, पूरी टेबल चुनने के लिए ऊपरी बाएं कोने के छोटे चार-तरफ़ा तीर (मूव हैंडल) पर क्लिक करें।",
+        "पंक्ति चुनने के लिए उसके ठीक बाईं ओर माउस रखकर क्लिक करें; कॉलम चुनने के लिए उसकी ऊपरी रेखा पर माउस तब तक रखें जब तक काला नीचे की ओर तीर न दिखे, फिर क्लिक करें।"
+      ],
+      "tipEn": "The TABLE TOOLS DESIGN and LAYOUT tabs appear only when the cursor is inside the table.",
+      "tipHi": "TABLE TOOLS DESIGN और LAYOUT टैब केवल तभी दिखते हैं जब कर्सर टेबल के अंदर हो।"
+    },
+    {
+      "code": "word.table.align",
+      "track": "word",
+      "titleEn": "Table and Cell Alignment",
+      "titleHi": "टेबल और सेल अलाइनमेंट",
+      "whatEn": "Alignment in a table can mean two things: the position of text inside the cells (for example Align Center), or the position of the whole table on the page (left, center or right).",
+      "whatHi": "टेबल में अलाइनमेंट के दो अर्थ हो सकते हैं: सेलों के अंदर टेक्स्ट की स्थिति (जैसे Align Center), या पेज पर पूरी टेबल की स्थिति (बाएं, बीच में या दाएं)।",
+      "ribbonEn": "Text in cells: TABLE TOOLS LAYOUT tab > Alignment group (nine buttons such as Align Center). Whole table: TABLE TOOLS LAYOUT tab > Table group > Properties > Table tab > Alignment",
+      "ribbonHi": "सेल में टेक्स्ट: TABLE TOOLS LAYOUT टैब > Alignment समूह (Align Center जैसे नौ बटन)। पूरी टेबल: TABLE TOOLS LAYOUT टैब > Table समूह > Properties > Table टैब > Alignment",
+      "stepsEn": [
+        "Select the cells (or the whole table) whose text must be aligned.",
+        "On the TABLE TOOLS LAYOUT tab, click the required button in the Alignment group, for example Align Center (middle of the grid).",
+        "To move the whole table on the page, click inside it, click Properties in the Table group, and on the Table tab choose Left, Center or Right.",
+        "Click OK and check the result."
+      ],
+      "stepsHi": [
+        "जिन सेलों (या पूरी टेबल) का टेक्स्ट अलाइन करना है उन्हें चुनें।",
+        "TABLE TOOLS LAYOUT टैब पर Alignment समूह में आवश्यक बटन पर क्लिक करें, जैसे Align Center (ग्रिड का बीच वाला बटन)।",
+        "पेज पर पूरी टेबल को खिसकाने के लिए टेबल के अंदर क्लिक करें, Table समूह में Properties पर क्लिक करें, और Table टैब पर Left, Center या Right चुनें।",
+        "OK पर क्लिक करें और परिणाम जांचें।"
+      ],
+      "tipEn": "Read the question carefully: 'align the text in the table' uses the Alignment group, while 'align the table to the center of the page' uses Table Properties.",
+      "tipHi": "प्रश्न ध्यान से पढ़ें: 'टेबल के टेक्स्ट को अलाइन करें' के लिए Alignment समूह, जबकि 'टेबल को पेज के बीच में अलाइन करें' के लिए Table Properties का उपयोग होता है।"
+    },
+    {
+      "code": "word.table.fontSize",
+      "track": "word",
+      "titleEn": "Font Size in a Table",
+      "titleHi": "टेबल में फ़ॉन्ट साइज़",
+      "whatEn": "The text in a table is formatted like normal text: select the cells, then change the font size from the HOME tab.",
+      "whatHi": "टेबल के टेक्स्ट को सामान्य टेक्स्ट की तरह ही फॉर्मेट किया जाता है: सेल चुनें, फिर HOME टैब से फ़ॉन्ट साइज़ बदलें।",
+      "ribbonEn": "Select the table (TABLE TOOLS LAYOUT > Select > Select Table), then HOME tab > Font group > Font Size box",
+      "ribbonHi": "टेबल चुनें (TABLE TOOLS LAYOUT > Select > Select Table), फिर HOME टैब > Font समूह > Font Size बॉक्स",
+      "stepsEn": [
+        "Click inside the table.",
+        "Select the whole table with the move handle or Select > Select Table (or select only the row asked, such as the header row).",
+        "Go to the HOME tab, type the size in the Font Size box and press Enter.",
+        "Check that all selected cells show the new size."
+      ],
+      "stepsHi": [
+        "टेबल के अंदर क्लिक करें।",
+        "मूव हैंडल या Select > Select Table से पूरी टेबल चुनें (या केवल मांगी गई पंक्ति, जैसे हेडर पंक्ति, चुनें)।",
+        "HOME टैब पर जाकर Font Size बॉक्स में साइज़ टाइप करें और Enter दबाएं।",
+        "जांचें कि सभी चयनित सेलों में नया साइज़ दिख रहा है।"
+      ],
+      "tipEn": "Selecting the whole table first changes every cell at once; selecting by dragging may miss a cell at the edge.",
+      "tipHi": "पहले पूरी टेबल चुनने से सभी सेल एक साथ बदल जाते हैं; ड्रैग करके चुनने पर किनारे का कोई सेल छूट सकता है।"
+    },
+    {
+      "code": "word.table.borders",
+      "track": "word",
+      "titleEn": "Table Borders",
+      "titleHi": "टेबल बॉर्डर",
+      "whatEn": "Borders are the lines around and inside a table. You can choose which lines to show and their style, weight and color.",
+      "whatHi": "बॉर्डर टेबल के चारों ओर और अंदर की रेखाएं हैं। आप चुन सकते हैं कि कौन-सी रेखाएं दिखें और उनकी शैली, मोटाई तथा रंग क्या हो।",
+      "ribbonEn": "TABLE TOOLS DESIGN tab > Borders group > Line Style, Line Weight, Pen Color and Borders drop-down (All Borders, Outside Borders, Inside Borders, No Border, Borders and Shading)",
+      "ribbonHi": "TABLE TOOLS DESIGN टैब > Borders समूह > Line Style, Line Weight, Pen Color और Borders ड्रॉप-डाउन (All Borders, Outside Borders, Inside Borders, No Border, Borders and Shading)",
+      "stepsEn": [
+        "Select the table (or the cells asked).",
+        "On the TABLE TOOLS DESIGN tab, first set Line Style, Line Weight and Pen Color if the task specifies them.",
+        "Open the Borders drop-down and choose the required option, for example All Borders or Outside Borders.",
+        "For more control, choose Borders and Shading, set the options on the Borders tab with Apply to: Table, and click OK."
+      ],
+      "stepsHi": [
+        "टेबल (या मांगे गए सेल) चुनें।",
+        "TABLE TOOLS DESIGN टैब पर, यदि कार्य में दिए गए हों तो पहले Line Style, Line Weight और Pen Color सेट करें।",
+        "Borders ड्रॉप-डाउन खोलकर आवश्यक विकल्प चुनें, जैसे All Borders या Outside Borders।",
+        "अधिक नियंत्रण के लिए Borders and Shading चुनें, Borders टैब पर Apply to: Table के साथ विकल्प सेट करें और OK दबाएं।"
+      ],
+      "tipEn": "Choose style, weight and color before applying the border; changing them afterwards does not alter borders already drawn.",
+      "tipHi": "बॉर्डर लगाने से पहले शैली, मोटाई और रंग चुनें; बाद में इन्हें बदलने से पहले से बनी बॉर्डर नहीं बदलतीं।"
+    },
+    {
+      "code": "word.table.shading",
+      "track": "word",
+      "titleEn": "Table Shading",
+      "titleHi": "टेबल शेडिंग",
+      "whatEn": "Shading fills the background of selected table cells with a color, often used to make the header row stand out.",
+      "whatHi": "शेडिंग चयनित टेबल सेलों की पृष्ठभूमि को किसी रंग से भरती है; इसका उपयोग प्रायः हेडर पंक्ति को अलग दिखाने के लिए होता है।",
+      "ribbonEn": "TABLE TOOLS DESIGN tab > Table Styles group > Shading drop-down; or Borders and Shading dialog > Shading tab > Fill",
+      "ribbonHi": "TABLE TOOLS DESIGN टैब > Table Styles समूह > Shading ड्रॉप-डाउन; या Borders and Shading डायलॉग > Shading टैब > Fill",
+      "stepsEn": [
+        "Select the cells, row or table to be shaded.",
+        "On the TABLE TOOLS DESIGN tab, click the arrow of the Shading button.",
+        "Point to the colors to read their names and click the required color.",
+        "Check that only the selected cells are colored."
+      ],
+      "stepsHi": [
+        "जिन सेलों, पंक्ति या टेबल पर शेडिंग करनी है उन्हें चुनें।",
+        "TABLE TOOLS DESIGN टैब पर Shading बटन के तीर पर क्लिक करें।",
+        "रंगों पर माउस ले जाकर उनके नाम पढ़ें और आवश्यक रंग पर क्लिक करें।",
+        "जांचें कि केवल चयनित सेल ही रंगे गए हैं।"
+      ],
+      "tipEn": "To shade only the header row, select just that row before choosing the color. Shading is a cell background; it is different from font color.",
+      "tipHi": "केवल हेडर पंक्ति पर शेडिंग के लिए रंग चुनने से पहले केवल उसी पंक्ति को चुनें। शेडिंग सेल की पृष्ठभूमि है; यह फ़ॉन्ट कलर से अलग है।"
+    },
+    {
+      "code": "word.table.removeShading",
+      "track": "word",
+      "titleEn": "Removing Table Shading",
+      "titleHi": "टेबल शेडिंग हटाना",
+      "whatEn": "Removing shading clears the background color of the selected table cells so that they become plain white again.",
+      "whatHi": "शेडिंग हटाने से चयनित टेबल सेलों का पृष्ठभूमि रंग हट जाता है और वे फिर से सादे सफ़ेद हो जाते हैं।",
+      "ribbonEn": "TABLE TOOLS DESIGN tab > Table Styles group > Shading drop-down > No Color",
+      "ribbonHi": "TABLE TOOLS DESIGN टैब > Table Styles समूह > Shading ड्रॉप-डाउन > No Color",
+      "stepsEn": [
+        "Select the shaded cells (or the whole table).",
+        "On the TABLE TOOLS DESIGN tab, click the arrow of the Shading button.",
+        "Click No Color.",
+        "Check that the background color has gone from all selected cells."
+      ],
+      "stepsHi": [
+        "शेड किए गए सेल (या पूरी टेबल) चुनें।",
+        "TABLE TOOLS DESIGN टैब पर Shading बटन के तीर पर क्लिक करें।",
+        "No Color पर क्लिक करें।",
+        "जांचें कि सभी चयनित सेलों से पृष्ठभूमि रंग हट गया है।"
+      ],
+      "tipEn": "If the color comes from a table style rather than direct shading, choose the plain Table Grid style from the Table Styles gallery.",
+      "tipHi": "यदि रंग सीधी शेडिंग से नहीं बल्कि किसी टेबल स्टाइल से आया है, तो Table Styles गैलरी से सादा Table Grid स्टाइल चुनें।"
+    },
+    {
+      "code": "word.edit.replace",
+      "track": "word",
+      "titleEn": "Find and Replace",
+      "titleHi": "फ़ाइंड एंड रिप्लेस (शब्द बदलना)",
+      "whatEn": "Replace finds every occurrence of a word or phrase and changes it to another word in one step.",
+      "whatHi": "Replace किसी शब्द या वाक्यांश की हर उपस्थिति को खोजकर उसे एक ही बार में दूसरे शब्द से बदल देता है।",
+      "ribbonEn": "HOME tab > Editing group > Replace; shortcut Ctrl+H",
+      "ribbonHi": "HOME टैब > Editing समूह > Replace; शॉर्टकट Ctrl+H",
+      "stepsEn": [
+        "Press Ctrl+H (or click Replace in the Editing group of the HOME tab).",
+        "Type the existing word in the Find what box.",
+        "Type the new word in the Replace with box.",
+        "Click More and tick Find whole words only (and Match case if needed).",
+        "Click Replace All, note how many replacements Word reports, click OK and close the dialog."
+      ],
+      "stepsHi": [
+        "Ctrl+H दबाएं (या HOME टैब के Editing समूह में Replace पर क्लिक करें)।",
+        "Find what बॉक्स में मौजूदा शब्द टाइप करें।",
+        "Replace with बॉक्स में नया शब्द टाइप करें।",
+        "More पर क्लिक करके Find whole words only पर टिक लगाएं (और आवश्यक हो तो Match case पर भी)।",
+        "Replace All पर क्लिक करें, Word द्वारा बताई गई बदलावों की संख्या देखें, OK दबाएं और डायलॉग बंद करें।"
+      ],
+      "tipEn": "Find whole words only stops Word from changing the word inside longer words. Compare the count Word reports with the number of times the word appears in the text.",
+      "tipHi": "Find whole words only लगाने से Word लंबे शब्दों के अंदर आए उस शब्द को नहीं बदलता। Word द्वारा बताई गई संख्या को टेक्स्ट में शब्द के आने की संख्या से मिलाएं।"
+    },
+    {
+      "code": "excel.select.range",
+      "track": "excel",
+      "titleEn": "Selecting a Cell Range",
+      "titleHi": "सेल रेंज का चयन",
+      "whatEn": "A range is a rectangular group of cells named by its first and last cell, for example A1:D8. Every formatting command in Excel works on the selected cells.",
+      "whatHi": "रेंज सेलों का एक आयताकार समूह है जिसे उसके पहले और अंतिम सेल से पहचाना जाता है, जैसे A1:D8। Excel का हर फॉर्मेटिंग कमांड चयनित सेलों पर ही काम करता है।",
+      "ribbonEn": "Mouse drag, Shift+click or Shift + arrow keys; Name Box (left of the formula bar); click a column letter or row number to select the whole column or row",
+      "ribbonHi": "माउस ड्रैग, Shift+क्लिक या Shift + ऐरो कुंजियां; Name Box (फ़ॉर्मूला बार के बाईं ओर); पूरा कॉलम या पंक्ति चुनने के लिए कॉलम अक्षर या पंक्ति संख्या पर क्लिक करें",
+      "stepsEn": [
+        "Click the first cell of the range (for example A1).",
+        "Drag to the last cell, or hold Shift and click the last cell (for example D8).",
+        "Alternatively, type the range such as A1:D8 in the Name Box and press Enter.",
+        "To add a separate range, hold Ctrl while selecting it."
+      ],
+      "stepsHi": [
+        "रेंज के पहले सेल पर क्लिक करें (जैसे A1)।",
+        "अंतिम सेल तक ड्रैग करें, या Shift दबाकर अंतिम सेल पर क्लिक करें (जैसे D8)।",
+        "विकल्प के रूप में, Name Box में A1:D8 जैसी रेंज टाइप करके Enter दबाएं।",
+        "कोई अलग रेंज जोड़ने के लिए उसे चुनते समय Ctrl दबाए रखें।"
+      ],
+      "tipEn": "Ctrl+A selects the current data region; pressing it again selects the whole sheet. The Name Box is the fastest way to select an exact range.",
+      "tipHi": "Ctrl+A वर्तमान डेटा क्षेत्र चुनता है; दोबारा दबाने पर पूरी शीट चुनी जाती है। सटीक रेंज चुनने का सबसे तेज़ तरीका Name Box है।"
+    },
+    {
+      "code": "excel.font.bold",
+      "track": "excel",
+      "titleEn": "Bold in Excel",
+      "titleHi": "Excel में बोल्ड",
+      "whatEn": "Bold makes the contents of the selected cells thicker and darker, often used for headings.",
+      "whatHi": "बोल्ड चयनित सेलों की सामग्री को मोटा और गहरा बनाता है; इसका उपयोग प्रायः शीर्षकों के लिए होता है।",
+      "ribbonEn": "HOME tab > Font group > Bold (B) button; shortcut Ctrl+B",
+      "ribbonHi": "HOME टैब > Font समूह > Bold (B) बटन; शॉर्टकट Ctrl+B",
+      "stepsEn": [
+        "Select the cell or range, for example the header row A1:E1.",
+        "Click the Bold (B) button in the Font group of the HOME tab, or press Ctrl+B.",
+        "Check that the B button is highlighted when one of these cells is selected."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें, जैसे हेडर पंक्ति A1:E1।",
+        "HOME टैब के Font समूह में Bold (B) बटन पर क्लिक करें, या Ctrl+B दबाएं।",
+        "इनमें से किसी सेल को चुनने पर जांचें कि B बटन हाइलाइट है।"
+      ],
+      "tipEn": "Bold is a toggle. If the range contains both bold and normal cells, the first click makes all of them bold.",
+      "tipHi": "बोल्ड एक टॉगल है। यदि रेंज में बोल्ड और सामान्य दोनों प्रकार के सेल हों, तो पहला क्लिक सभी को बोल्ड कर देता है।"
+    },
+    {
+      "code": "excel.font.italic",
+      "track": "excel",
+      "titleEn": "Italic in Excel",
+      "titleHi": "Excel में इटैलिक",
+      "whatEn": "Italic slants the contents of the selected cells to the right.",
+      "whatHi": "इटैलिक चयनित सेलों की सामग्री को दाईं ओर तिरछा कर देता है।",
+      "ribbonEn": "HOME tab > Font group > Italic (I) button; shortcut Ctrl+I",
+      "ribbonHi": "HOME टैब > Font समूह > Italic (I) बटन; शॉर्टकट Ctrl+I",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Click the Italic (I) button in the Font group, or press Ctrl+I.",
+        "Check that the text in the cells is slanted."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "Font समूह में Italic (I) बटन पर क्लिक करें, या Ctrl+I दबाएं।",
+        "जांचें कि सेलों का टेक्स्ट तिरछा हो गया है।"
+      ],
+      "tipEn": "Formatting applies to the cell, so a formula result keeps its italic style even when the value changes.",
+      "tipHi": "फॉर्मेटिंग सेल पर लागू होती है, इसलिए फ़ॉर्मूला का परिणाम बदलने पर भी उसकी इटैलिक शैली बनी रहती है।"
+    },
+    {
+      "code": "excel.font.underline",
+      "track": "excel",
+      "titleEn": "Underline in Excel",
+      "titleHi": "Excel में अंडरलाइन",
+      "whatEn": "Underline draws a single line under the contents of the selected cells.",
+      "whatHi": "अंडरलाइन चयनित सेलों की सामग्री के नीचे एक रेखा खींचता है।",
+      "ribbonEn": "HOME tab > Font group > Underline (U) button; shortcut Ctrl+U",
+      "ribbonHi": "HOME टैब > Font समूह > Underline (U) बटन; शॉर्टकट Ctrl+U",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Click the Underline (U) button in the Font group, or press Ctrl+U.",
+        "Check that a single line appears under the cell contents."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "Font समूह में Underline (U) बटन पर क्लिक करें, या Ctrl+U दबाएं।",
+        "जांचें कि सेल की सामग्री के नीचे एक रेखा दिख रही है।"
+      ],
+      "tipEn": "Underline is not the same as a bottom border: underline is under the text only, while a border is drawn along the cell edge.",
+      "tipHi": "अंडरलाइन और बॉटम बॉर्डर एक नहीं हैं: अंडरलाइन केवल टेक्स्ट के नीचे होती है, जबकि बॉर्डर सेल के किनारे पर बनती है।"
+    },
+    {
+      "code": "excel.font.doubleUnderline",
+      "track": "excel",
+      "titleEn": "Double Underline in Excel",
+      "titleHi": "Excel में डबल अंडरलाइन",
+      "whatEn": "Double underline draws two lines under the contents of the selected cells.",
+      "whatHi": "डबल अंडरलाइन चयनित सेलों की सामग्री के नीचे दो रेखाएं खींचता है।",
+      "ribbonEn": "HOME tab > Font group > arrow next to Underline (U) > Double Underline; or Format Cells (Ctrl+1) > Font tab > Underline: Double",
+      "ribbonHi": "HOME टैब > Font समूह > Underline (U) के पास का तीर > Double Underline; या Format Cells (Ctrl+1) > Font टैब > Underline: Double",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Click the small arrow next to the Underline (U) button.",
+        "Choose Double Underline.",
+        "Check that two lines appear under the contents."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "Underline (U) बटन के पास वाले छोटे तीर पर क्लिक करें।",
+        "Double Underline चुनें।",
+        "जांचें कि सामग्री के नीचे दो रेखाएं दिख रही हैं।"
+      ],
+      "tipEn": "In the Format Cells dialog, choose Double, not Double Accounting, unless the task asks for the accounting style that stretches across the cell.",
+      "tipHi": "Format Cells डायलॉग में Double चुनें, Double Accounting नहीं, जब तक कि कार्य में सेल की चौड़ाई तक फैलने वाली अकाउंटिंग शैली न मांगी गई हो।"
+    },
+    {
+      "code": "excel.font.size",
+      "track": "excel",
+      "titleEn": "Font Size in Excel",
+      "titleHi": "Excel में फ़ॉन्ट साइज़",
+      "whatEn": "Font size sets how large the cell contents appear, in points. The default in Excel 2013 is Calibri 11.",
+      "whatHi": "फ़ॉन्ट साइज़ यह तय करता है कि सेल की सामग्री कितनी बड़ी दिखेगी, पॉइंट में। Excel 2013 में डिफ़ॉल्ट Calibri 11 है।",
+      "ribbonEn": "HOME tab > Font group > Font Size box; Increase Font Size and Decrease Font Size buttons",
+      "ribbonHi": "HOME टैब > Font समूह > Font Size बॉक्स; Increase Font Size और Decrease Font Size बटन",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Click inside the Font Size box in the Font group of the HOME tab.",
+        "Type the required size (for example 14) and press Enter, or choose it from the list.",
+        "Check the size; the row height grows automatically for larger text."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "HOME टैब के Font समूह में Font Size बॉक्स के अंदर क्लिक करें।",
+        "आवश्यक साइज़ (जैसे 14) टाइप करके Enter दबाएं, या सूची से चुनें।",
+        "साइज़ जांचें; बड़े टेक्स्ट के लिए पंक्ति की ऊंचाई अपने आप बढ़ जाती है।"
+      ],
+      "tipEn": "Always press Enter after typing a size in the box, otherwise the change may not be applied.",
+      "tipHi": "बॉक्स में साइज़ टाइप करने के बाद Enter अवश्य दबाएं, अन्यथा बदलाव लागू नहीं हो सकता।"
+    },
+    {
+      "code": "excel.font.color",
+      "track": "excel",
+      "titleEn": "Font Color in Excel",
+      "titleHi": "Excel में फ़ॉन्ट कलर",
+      "whatEn": "Font color changes the color of the text or numbers inside the selected cells.",
+      "whatHi": "फ़ॉन्ट कलर चयनित सेलों के अंदर के टेक्स्ट या संख्याओं का रंग बदलता है।",
+      "ribbonEn": "HOME tab > Font group > Font Color button (letter A with a colored bar) > drop-down arrow; or Format Cells > Font tab > Color",
+      "ribbonHi": "HOME टैब > Font समूह > Font Color बटन (रंगीन पट्टी वाला अक्षर A) > ड्रॉप-डाउन तीर; या Format Cells > Font टैब > Color",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Click the drop-down arrow next to the Font Color button.",
+        "Point to the colors to read their names and click the required one (for example Blue under Standard Colors)."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "Font Color बटन के पास वाले ड्रॉप-डाउन तीर पर क्लिक करें।",
+        "रंगों पर माउस ले जाकर उनके नाम पढ़ें और आवश्यक रंग पर क्लिक करें (जैसे Standard Colors में Blue)।"
+      ],
+      "tipEn": "Font Color (letter A) and Fill Color (paint bucket) sit next to each other; check the icon before clicking.",
+      "tipHi": "Font Color (अक्षर A) और Fill Color (पेंट की बाल्टी) एक-दूसरे के पास होते हैं; क्लिक करने से पहले आइकन जांच लें।"
+    },
+    {
+      "code": "excel.font.subscript",
+      "track": "excel",
+      "titleEn": "Subscript in Excel",
+      "titleHi": "Excel में सबस्क्रिप्ट",
+      "whatEn": "Subscript lowers characters below the normal line, as in H2O. Excel 2013 has no ribbon button for it; it is set in the Format Cells dialog.",
+      "whatHi": "सबस्क्रिप्ट अक्षरों को सामान्य पंक्ति से नीचे करता है, जैसे H2O में 2। Excel 2013 में इसके लिए रिबन पर कोई बटन नहीं है; इसे Format Cells डायलॉग में सेट किया जाता है।",
+      "ribbonEn": "HOME tab > Font group > dialog box launcher (or Ctrl+1) > Format Cells > Font tab > Effects > Subscript",
+      "ribbonHi": "HOME टैब > Font समूह > डायलॉग बॉक्स लॉन्चर (या Ctrl+1) > Format Cells > Font टैब > Effects > Subscript",
+      "stepsEn": [
+        "For part of a cell, double-click the cell (or press F2) and select only the characters to be lowered, such as the 2 in H2O.",
+        "Press Ctrl+1 to open the Format Cells dialog (only the Font tab is shown in edit mode).",
+        "Under Effects, tick Subscript and click OK.",
+        "Press Enter to finish editing the cell."
+      ],
+      "stepsHi": [
+        "सेल के किसी भाग के लिए सेल पर डबल-क्लिक करें (या F2 दबाएं) और केवल वे अक्षर चुनें जिन्हें नीचे करना है, जैसे H2O में 2।",
+        "Format Cells डायलॉग खोलने के लिए Ctrl+1 दबाएं (एडिट मोड में केवल Font टैब दिखता है)।",
+        "Effects के अंतर्गत Subscript पर टिक लगाएं और OK दबाएं।",
+        "सेल का संपादन समाप्त करने के लिए Enter दबाएं।"
+      ],
+      "tipEn": "If the whole cell is selected (not in edit mode), the effect applies to the entire cell. Select inside the cell when only one character must change.",
+      "tipHi": "यदि पूरा सेल चुना गया है (एडिट मोड में नहीं), तो प्रभाव पूरे सेल पर लगता है। जब केवल एक अक्षर बदलना हो तो सेल के अंदर जाकर चयन करें।"
+    },
+    {
+      "code": "excel.font.superscript",
+      "track": "excel",
+      "titleEn": "Superscript in Excel",
+      "titleHi": "Excel में सुपरस्क्रिप्ट",
+      "whatEn": "Superscript raises characters above the normal line, as in m2 (square metre) or 1st. In Excel 2013 it is set in the Format Cells dialog.",
+      "whatHi": "सुपरस्क्रिप्ट अक्षरों को सामान्य पंक्ति से ऊपर उठाता है, जैसे m2 (वर्ग मीटर) या 1st। Excel 2013 में इसे Format Cells डायलॉग में सेट किया जाता है।",
+      "ribbonEn": "HOME tab > Font group > dialog box launcher (or Ctrl+1) > Format Cells > Font tab > Effects > Superscript",
+      "ribbonHi": "HOME टैब > Font समूह > डायलॉग बॉक्स लॉन्चर (या Ctrl+1) > Format Cells > Font टैब > Effects > Superscript",
+      "stepsEn": [
+        "Double-click the cell (or press F2) and select only the characters to be raised.",
+        "Press Ctrl+1 to open the Format Cells dialog.",
+        "Under Effects, tick Superscript and click OK.",
+        "Press Enter to leave the cell."
+      ],
+      "stepsHi": [
+        "सेल पर डबल-क्लिक करें (या F2 दबाएं) और केवल वे अक्षर चुनें जिन्हें ऊपर उठाना है।",
+        "Format Cells डायलॉग खोलने के लिए Ctrl+1 दबाएं।",
+        "Effects के अंतर्गत Superscript पर टिक लगाएं और OK दबाएं।",
+        "सेल से बाहर आने के लिए Enter दबाएं।"
+      ],
+      "tipEn": "Superscript works on text. For a number like 10 with a raised 2, enter the cell as text first (type an apostrophe before it) so that individual characters can be formatted.",
+      "tipHi": "सुपरस्क्रिप्ट टेक्स्ट पर काम करता है। संख्या जैसे 102 में 2 को ऊपर करने के लिए पहले सेल को टेक्स्ट के रूप में दर्ज करें (आगे एपॉस्ट्रॉफ़ी लगाकर) ताकि अलग-अलग अक्षरों को फॉर्मेट किया जा सके।"
+    },
+    {
+      "code": "excel.font.strike",
+      "track": "excel",
+      "titleEn": "Strikethrough in Excel",
+      "titleHi": "Excel में स्ट्राइकथ्रू",
+      "whatEn": "Strikethrough draws a line through the middle of the cell contents.",
+      "whatHi": "स्ट्राइकथ्रू सेल की सामग्री के बीच से एक रेखा खींचता है।",
+      "ribbonEn": "Shortcut Ctrl+5; or HOME tab > Font group > dialog box launcher (Ctrl+1) > Format Cells > Font tab > Effects > Strikethrough",
+      "ribbonHi": "शॉर्टकट Ctrl+5; या HOME टैब > Font समूह > डायलॉग बॉक्स लॉन्चर (Ctrl+1) > Format Cells > Font टैब > Effects > Strikethrough",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Press Ctrl+5, or open Format Cells with Ctrl+1.",
+        "On the Font tab, tick Strikethrough under Effects and click OK.",
+        "Check that a line passes through the contents."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "Ctrl+5 दबाएं, या Ctrl+1 से Format Cells खोलें।",
+        "Font टैब पर Effects के अंतर्गत Strikethrough पर टिक लगाएं और OK दबाएं।",
+        "जांचें कि सामग्री के बीच से एक रेखा गुज़र रही है।"
+      ],
+      "tipEn": "Excel has no strikethrough button on the HOME tab, so remember Ctrl+5 (5 on the top number row, not the numeric keypad).",
+      "tipHi": "Excel के HOME टैब पर स्ट्राइकथ्रू का बटन नहीं है, इसलिए Ctrl+5 याद रखें (ऊपरी संख्या पंक्ति का 5, न्यूमेरिक कीपैड का नहीं)।"
+    },
+    {
+      "code": "excel.fill",
+      "track": "excel",
+      "titleEn": "Fill Color (Cell Background)",
+      "titleHi": "फ़िल कलर (सेल की पृष्ठभूमि)",
+      "whatEn": "Fill color colors the background of the selected cells.",
+      "whatHi": "फ़िल कलर चयनित सेलों की पृष्ठभूमि को रंग देता है।",
+      "ribbonEn": "HOME tab > Font group > Fill Color button (paint bucket) > drop-down arrow; or Format Cells (Ctrl+1) > Fill tab",
+      "ribbonHi": "HOME टैब > Font समूह > Fill Color बटन (पेंट की बाल्टी) > ड्रॉप-डाउन तीर; या Format Cells (Ctrl+1) > Fill टैब",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Click the drop-down arrow next to the Fill Color button.",
+        "Point to the colors to read their names and click the required one.",
+        "To remove the color, choose No Fill from the same list."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "Fill Color बटन के पास वाले ड्रॉप-डाउन तीर पर क्लिक करें।",
+        "रंगों पर माउस ले जाकर उनके नाम पढ़ें और आवश्यक रंग पर क्लिक करें।",
+        "रंग हटाने के लिए उसी सूची से No Fill चुनें।"
+      ],
+      "tipEn": "Theme colors have names like 'Gold, Accent 4, Lighter 60%'; read the tooltip so that you pick exactly the color asked.",
+      "tipHi": "थीम रंगों के नाम 'Gold, Accent 4, Lighter 60%' जैसे होते हैं; टूलटिप पढ़ें ताकि ठीक वही रंग चुना जाए जो मांगा गया है।"
+    },
+    {
+      "code": "excel.borders",
+      "track": "excel",
+      "titleEn": "Cell Borders",
+      "titleHi": "सेल बॉर्डर",
+      "whatEn": "Borders are lines drawn along the edges of cells. Unlike gridlines, borders are printed.",
+      "whatHi": "बॉर्डर सेलों के किनारों पर बनाई गई रेखाएं हैं। ग्रिडलाइन के विपरीत, बॉर्डर प्रिंट होती हैं।",
+      "ribbonEn": "HOME tab > Font group > Borders drop-down (Bottom Border, All Borders, Outside Borders, Thick Box Border, No Border, More Borders); or Format Cells (Ctrl+1) > Border tab",
+      "ribbonHi": "HOME टैब > Font समूह > Borders ड्रॉप-डाउन (Bottom Border, All Borders, Outside Borders, Thick Box Border, No Border, More Borders); या Format Cells (Ctrl+1) > Border टैब",
+      "stepsEn": [
+        "Select the range, for example A1:E8.",
+        "Click the arrow next to the Borders button in the Font group.",
+        "Choose the required option, for example All Borders.",
+        "For a special line style or color, choose More Borders, pick the Style and Color first, then click Outline and Inside, and click OK."
+      ],
+      "stepsHi": [
+        "रेंज चुनें, जैसे A1:E8।",
+        "Font समूह में Borders बटन के पास वाले तीर पर क्लिक करें।",
+        "आवश्यक विकल्प चुनें, जैसे All Borders।",
+        "विशेष रेखा शैली या रंग के लिए More Borders चुनें, पहले Style और Color चुनें, फिर Outline और Inside पर क्लिक करें, और OK दबाएं।"
+      ],
+      "tipEn": "All Borders draws every line inside and around the range; Outside Borders draws only the outer box.",
+      "tipHi": "All Borders रेंज के अंदर और चारों ओर सभी रेखाएं बनाता है; Outside Borders केवल बाहरी बॉक्स बनाता है।"
+    },
+    {
+      "code": "excel.align.horizontal",
+      "track": "excel",
+      "titleEn": "Horizontal Alignment",
+      "titleHi": "क्षैतिज (हॉरिज़ॉन्टल) अलाइनमेंट",
+      "whatEn": "Horizontal alignment places the cell contents at the left, center or right of the cell. By default text aligns left and numbers align right.",
+      "whatHi": "हॉरिज़ॉन्टल अलाइनमेंट सेल की सामग्री को सेल के बाएं, बीच में या दाएं रखता है। डिफ़ॉल्ट रूप से टेक्स्ट बाएं और संख्याएं दाएं अलाइन होती हैं।",
+      "ribbonEn": "HOME tab > Alignment group > Align Left, Center, Align Right; or Format Cells (Ctrl+1) > Alignment tab > Horizontal",
+      "ribbonHi": "HOME टैब > Alignment समूह > Align Left, Center, Align Right; या Format Cells (Ctrl+1) > Alignment टैब > Horizontal",
+      "stepsEn": [
+        "Select the cell or range.",
+        "On the HOME tab, click Align Left, Center or Align Right in the Alignment group.",
+        "For other options such as Justify or Center Across Selection, open Format Cells, choose them in the Horizontal list and click OK."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "HOME टैब पर Alignment समूह में Align Left, Center या Align Right पर क्लिक करें।",
+        "Justify या Center Across Selection जैसे अन्य विकल्पों के लिए Format Cells खोलें, Horizontal सूची से चुनें और OK दबाएं।"
+      ],
+      "tipEn": "Center and Merge & Center are different: Center aligns inside each cell, while Merge & Center joins the cells into one. Use Merge only when asked.",
+      "tipHi": "Center और Merge & Center अलग हैं: Center हर सेल के अंदर अलाइन करता है, जबकि Merge & Center सेलों को जोड़कर एक बना देता है। Merge का उपयोग तभी करें जब मांगा गया हो।"
+    },
+    {
+      "code": "excel.align.vertical",
+      "track": "excel",
+      "titleEn": "Vertical Alignment",
+      "titleHi": "ऊर्ध्वाधर (वर्टिकल) अलाइनमेंट",
+      "whatEn": "Vertical alignment places the contents at the top, middle or bottom of the cell. The default is bottom.",
+      "whatHi": "वर्टिकल अलाइनमेंट सामग्री को सेल के ऊपर, बीच में या नीचे रखता है। डिफ़ॉल्ट नीचे (Bottom) होता है।",
+      "ribbonEn": "HOME tab > Alignment group > Top Align, Middle Align, Bottom Align; or Format Cells (Ctrl+1) > Alignment tab > Vertical",
+      "ribbonHi": "HOME टैब > Alignment समूह > Top Align, Middle Align, Bottom Align; या Format Cells (Ctrl+1) > Alignment टैब > Vertical",
+      "stepsEn": [
+        "Select the cell or range.",
+        "On the HOME tab, click Top Align, Middle Align or Bottom Align in the Alignment group (the top row of buttons).",
+        "Check the result; it is easiest to see when the row is taller than the text."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "HOME टैब पर Alignment समूह में (बटनों की ऊपरी पंक्ति में) Top Align, Middle Align या Bottom Align पर क्लिक करें।",
+        "परिणाम जांचें; यह सबसे स्पष्ट तब दिखता है जब पंक्ति टेक्स्ट से अधिक ऊंची हो।"
+      ],
+      "tipEn": "The upper three buttons of the Alignment group are vertical (top, middle, bottom) and the lower three are horizontal (left, center, right).",
+      "tipHi": "Alignment समूह के ऊपर वाले तीन बटन वर्टिकल (ऊपर, बीच, नीचे) और नीचे वाले तीन बटन हॉरिज़ॉन्टल (बाएं, बीच, दाएं) अलाइनमेंट के हैं।"
+    },
+    {
+      "code": "excel.align.indent",
+      "track": "excel",
+      "titleEn": "Indent in Cells",
+      "titleHi": "सेल में इंडेंट",
+      "whatEn": "Indent moves the cell contents inward from the left (or right) edge of the cell by a set number of character widths.",
+      "whatHi": "इंडेंट सेल की सामग्री को सेल के बाएं (या दाएं) किनारे से कुछ अक्षरों की चौड़ाई जितना अंदर की ओर खिसकाता है।",
+      "ribbonEn": "HOME tab > Alignment group > Increase Indent / Decrease Indent; or Format Cells (Ctrl+1) > Alignment tab > Horizontal: Left (Indent) > Indent box",
+      "ribbonHi": "HOME टैब > Alignment समूह > Increase Indent / Decrease Indent; या Format Cells (Ctrl+1) > Alignment टैब > Horizontal: Left (Indent) > Indent बॉक्स",
+      "stepsEn": [
+        "Select the cell or range.",
+        "Click Increase Indent once for each level asked (for example twice for indent 2).",
+        "For an exact value, press Ctrl+1, on the Alignment tab choose Horizontal: Left (Indent) and type the number in the Indent box.",
+        "Click OK and check the result."
+      ],
+      "stepsHi": [
+        "सेल या रेंज चुनें।",
+        "मांगे गए हर स्तर के लिए Increase Indent पर एक बार क्लिक करें (जैसे इंडेंट 2 के लिए दो बार)।",
+        "सटीक मान के लिए Ctrl+1 दबाएं, Alignment टैब पर Horizontal: Left (Indent) चुनें और Indent बॉक्स में संख्या टाइप करें।",
+        "OK पर क्लिक करें और परिणाम जांचें।"
+      ],
+      "tipEn": "Do not type spaces before the text to indent it; that changes the cell value. Use the Indent buttons or the Indent box instead.",
+      "tipHi": "इंडेंट के लिए टेक्स्ट से पहले स्पेस टाइप न करें; इससे सेल का मान बदल जाता है। इसके बजाय Indent बटनों या Indent बॉक्स का उपयोग करें।"
+    },
+    {
+      "code": "excel.numberFormat",
+      "track": "excel",
+      "titleEn": "Number Format",
+      "titleHi": "नंबर फॉर्मेट",
+      "whatEn": "Number format controls how a number is displayed, for example with 2 decimal places, a thousands separator, as a percentage, currency or date. It does not change the stored value.",
+      "whatHi": "नंबर फॉर्मेट यह नियंत्रित करता है कि संख्या कैसे दिखेगी, जैसे 2 दशमलव स्थान, हज़ार विभाजक, प्रतिशत, मुद्रा या तारीख के रूप में। इससे संग्रहीत मान नहीं बदलता।",
+      "ribbonEn": "HOME tab > Number group > Number Format box, Accounting, Percent Style, Comma Style, Increase Decimal, Decrease Decimal; or Format Cells (Ctrl+1) > Number tab",
+      "ribbonHi": "HOME टैब > Number समूह > Number Format बॉक्स, Accounting, Percent Style, Comma Style, Increase Decimal, Decrease Decimal; या Format Cells (Ctrl+1) > Number टैब",
+      "stepsEn": [
+        "Select the numeric cells.",
+        "Press Ctrl+1 and open the Number tab.",
+        "Choose the Category, for example Number.",
+        "Set Decimal places (for example 2) and tick Use 1000 Separator (,) if asked, then click OK."
+      ],
+      "stepsHi": [
+        "संख्यात्मक सेल चुनें।",
+        "Ctrl+1 दबाएं और Number टैब खोलें।",
+        "Category चुनें, जैसे Number।",
+        "Decimal places सेट करें (जैसे 2) और यदि मांगा गया हो तो Use 1000 Separator (,) पर टिक लगाएं, फिर OK दबाएं।"
+      ],
+      "tipEn": "Increase Decimal and Decrease Decimal on the HOME tab change one decimal place per click; they are quick for tasks like 'show 1 decimal place'.",
+      "tipHi": "HOME टैब के Increase Decimal और Decrease Decimal हर क्लिक पर एक दशमलव स्थान बदलते हैं; '1 दशमलव स्थान दिखाएं' जैसे कार्यों के लिए ये तेज़ हैं।"
+    },
+    {
+      "code": "excel.formula.basic",
+      "track": "excel",
+      "titleEn": "Writing a Basic Formula",
+      "titleHi": "साधारण फ़ॉर्मूला लिखना",
+      "whatEn": "A formula calculates a value. It always starts with an equal sign (=) and uses cell references and operators: + add, - subtract, * multiply, / divide, ^ power.",
+      "whatHi": "फ़ॉर्मूला किसी मान की गणना करता है। यह हमेशा बराबर के चिह्न (=) से शुरू होता है और सेल रेफ़रेंस तथा ऑपरेटर का उपयोग करता है: + जोड़, - घटाव, * गुणा, / भाग, ^ घात।",
+      "ribbonEn": "Typed directly in a cell or in the formula bar; FORMULAS tab > Function Library for ready-made functions",
+      "ribbonHi": "सीधे सेल में या फ़ॉर्मूला बार में टाइप किया जाता है; तैयार फ़ंक्शन के लिए FORMULAS टैब > Function Library",
+      "stepsEn": [
+        "Click the cell where the result must appear.",
+        "Type = and then the calculation using cell references, for example =D2+E2 or =C2/D2 for distance divided by time.",
+        "Use parentheses to control the order, for example =(D2+E2)/2.",
+        "Press Enter and check the formula in the formula bar."
+      ],
+      "stepsHi": [
+        "उस सेल पर क्लिक करें जहां परिणाम आना है।",
+        "= टाइप करें और फिर सेल रेफ़रेंस से गणना लिखें, जैसे =D2+E2 या दूरी को समय से भाग देने के लिए =C2/D2।",
+        "क्रम नियंत्रित करने के लिए कोष्ठक का उपयोग करें, जैसे =(D2+E2)/2।",
+        "Enter दबाएं और फ़ॉर्मूला बार में फ़ॉर्मूला जांचें।"
+      ],
+      "tipEn": "Use cell references instead of typed numbers so that the formula updates when data changes and can be copied down with the fill handle.",
+      "tipHi": "टाइप की गई संख्याओं के बजाय सेल रेफ़रेंस का उपयोग करें, ताकि डेटा बदलने पर फ़ॉर्मूला अपडेट हो और फ़िल हैंडल से नीचे कॉपी किया जा सके।"
+    },
+    {
+      "code": "excel.function.sum",
+      "track": "excel",
+      "titleEn": "SUM Function",
+      "titleHi": "SUM फ़ंक्शन",
+      "whatEn": "SUM adds all the numbers in a range. Example: =SUM(D2:D8) adds the values from D2 to D8.",
+      "whatHi": "SUM किसी रेंज की सभी संख्याओं को जोड़ता है। उदाहरण: =SUM(D2:D8) D2 से D8 तक के मानों को जोड़ता है।",
+      "ribbonEn": "HOME tab > Editing group > AutoSum; or FORMULAS tab > Function Library > AutoSum > Sum; shortcut Alt+=",
+      "ribbonHi": "HOME टैब > Editing समूह > AutoSum; या FORMULAS टैब > Function Library > AutoSum > Sum; शॉर्टकट Alt+=",
+      "stepsEn": [
+        "Click the cell where the total must appear.",
+        "Type =SUM( and then select the range with the mouse, or type it, for example D2:D8.",
+        "Type the closing bracket ) and press Enter.",
+        "Alternatively press Alt+=, check the range Excel suggests, and press Enter."
+      ],
+      "stepsHi": [
+        "उस सेल पर क्लिक करें जहां योग आना है।",
+        "=SUM( टाइप करें और फिर माउस से रेंज चुनें, या टाइप करें, जैसे D2:D8।",
+        "बंद कोष्ठक ) टाइप करें और Enter दबाएं।",
+        "विकल्प के रूप में Alt+= दबाएं, Excel द्वारा सुझाई गई रेंज जांचें और Enter दबाएं।"
+      ],
+      "tipEn": "AutoSum guesses the range; always check the dotted border before pressing Enter, especially when a heading or blank cell is nearby.",
+      "tipHi": "AutoSum रेंज का अनुमान लगाता है; Enter दबाने से पहले बिंदीदार बॉर्डर अवश्य जांचें, खासकर जब पास में कोई शीर्षक या खाली सेल हो।"
+    },
+    {
+      "code": "excel.function.average",
+      "track": "excel",
+      "titleEn": "AVERAGE Function",
+      "titleHi": "AVERAGE फ़ंक्शन",
+      "whatEn": "AVERAGE returns the arithmetic mean of the numbers in a range. Example: =AVERAGE(D2:D8).",
+      "whatHi": "AVERAGE किसी रेंज की संख्याओं का अंकगणितीय माध्य (औसत) देता है। उदाहरण: =AVERAGE(D2:D8)।",
+      "ribbonEn": "Typed in a cell; or HOME tab > Editing group > AutoSum arrow > Average; or FORMULAS tab > Function Library > AutoSum > Average",
+      "ribbonHi": "सेल में टाइप करें; या HOME टैब > Editing समूह > AutoSum तीर > Average; या FORMULAS टैब > Function Library > AutoSum > Average",
+      "stepsEn": [
+        "Click the result cell.",
+        "Type =AVERAGE( and select the range, for example D2:D8.",
+        "Type ) and press Enter.",
+        "Use Increase or Decrease Decimal if a set number of decimal places is required."
+      ],
+      "stepsHi": [
+        "परिणाम वाले सेल पर क्लिक करें।",
+        "=AVERAGE( टाइप करें और रेंज चुनें, जैसे D2:D8।",
+        ") टाइप करें और Enter दबाएं।",
+        "यदि निश्चित दशमलव स्थान चाहिए तो Increase या Decrease Decimal का उपयोग करें।"
+      ],
+      "tipEn": "AVERAGE ignores empty cells and text but counts zeros, so a 0 lowers the average while a blank does not.",
+      "tipHi": "AVERAGE खाली सेलों और टेक्स्ट को छोड़ देता है लेकिन शून्य को गिनता है, इसलिए 0 औसत को घटाता है जबकि खाली सेल नहीं।"
+    },
+    {
+      "code": "excel.function.max",
+      "track": "excel",
+      "titleEn": "MAX Function",
+      "titleHi": "MAX फ़ंक्शन",
+      "whatEn": "MAX returns the largest number in a range. Example: =MAX(D2:D8).",
+      "whatHi": "MAX किसी रेंज की सबसे बड़ी संख्या देता है। उदाहरण: =MAX(D2:D8)।",
+      "ribbonEn": "Typed in a cell; or HOME tab > Editing group > AutoSum arrow > Max",
+      "ribbonHi": "सेल में टाइप करें; या HOME टैब > Editing समूह > AutoSum तीर > Max",
+      "stepsEn": [
+        "Click the result cell.",
+        "Type =MAX( and select the range.",
+        "Type ) and press Enter.",
+        "Check that the result matches the highest value in the column."
+      ],
+      "stepsHi": [
+        "परिणाम वाले सेल पर क्लिक करें।",
+        "=MAX( टाइप करें और रेंज चुनें।",
+        ") टाइप करें और Enter दबाएं।",
+        "जांचें कि परिणाम कॉलम के सबसे बड़े मान से मेल खाता है।"
+      ],
+      "tipEn": "Do not include the heading cell or a total cell in the range, or the result may be wrong.",
+      "tipHi": "रेंज में शीर्षक वाला सेल या योग वाला सेल शामिल न करें, अन्यथा परिणाम गलत हो सकता है।"
+    },
+    {
+      "code": "excel.function.min",
+      "track": "excel",
+      "titleEn": "MIN Function",
+      "titleHi": "MIN फ़ंक्शन",
+      "whatEn": "MIN returns the smallest number in a range. Example: =MIN(D2:D8).",
+      "whatHi": "MIN किसी रेंज की सबसे छोटी संख्या देता है। उदाहरण: =MIN(D2:D8)।",
+      "ribbonEn": "Typed in a cell; or HOME tab > Editing group > AutoSum arrow > Min",
+      "ribbonHi": "सेल में टाइप करें; या HOME टैब > Editing समूह > AutoSum तीर > Min",
+      "stepsEn": [
+        "Click the result cell.",
+        "Type =MIN( and select the range.",
+        "Type ) and press Enter.",
+        "Check that the result matches the lowest value in the column."
+      ],
+      "stepsHi": [
+        "परिणाम वाले सेल पर क्लिक करें।",
+        "=MIN( टाइप करें और रेंज चुनें।",
+        ") टाइप करें और Enter दबाएं।",
+        "जांचें कि परिणाम कॉलम के सबसे छोटे मान से मेल खाता है।"
+      ],
+      "tipEn": "If a total row sits directly below the data, select only the data rows; otherwise MIN, MAX and AVERAGE may pick up the total.",
+      "tipHi": "यदि डेटा के ठीक नीचे योग की पंक्ति हो, तो केवल डेटा पंक्तियां चुनें; अन्यथा MIN, MAX और AVERAGE योग को भी शामिल कर सकते हैं।"
+    },
+    {
+      "code": "excel.function.text",
+      "track": "excel",
+      "titleEn": "Text Functions: UPPER, LOWER, PROPER",
+      "titleHi": "टेक्स्ट फ़ंक्शन: UPPER, LOWER, PROPER",
+      "whatEn": "Text functions change how text looks in a new cell. =UPPER(B2) gives all capitals, =LOWER(B2) gives all small letters and =PROPER(B2) capitalizes the first letter of each word, so 'rAVI kumar' becomes 'Ravi Kumar'. TEXT formats a number as text, for example =TEXT(D2,\"0.00\"), and LEN counts characters.",
+      "whatHi": "टेक्स्ट फ़ंक्शन नए सेल में टेक्स्ट का रूप बदलते हैं। =UPPER(B2) सभी अक्षर कैपिटल करता है, =LOWER(B2) सभी अक्षर छोटे करता है और =PROPER(B2) हर शब्द का पहला अक्षर कैपिटल करता है, जिससे 'rAVI kumar' बदलकर 'Ravi Kumar' हो जाता है। TEXT किसी संख्या को टेक्स्ट के रूप में फॉर्मेट करता है, जैसे =TEXT(D2,\"0.00\"), और LEN अक्षरों की गिनती करता है।",
+      "ribbonEn": "Typed in a cell; or FORMULAS tab > Function Library group > Text > UPPER, LOWER, PROPER, TEXT, LEN",
+      "ribbonHi": "सेल में टाइप करें; या FORMULAS टैब > Function Library समूह > Text > UPPER, LOWER, PROPER, TEXT, LEN",
+      "stepsEn": [
+        "Click an empty cell in the row of the first name, for example F2.",
+        "Type =PROPER(B2) (or =UPPER(B2) or =LOWER(B2) as asked) and press Enter.",
+        "Select F2 again and drag its fill handle down to the last data row.",
+        "Check that each result matches its source cell in the required case."
+      ],
+      "stepsHi": [
+        "पहले नाम वाली पंक्ति में किसी खाली सेल पर क्लिक करें, जैसे F2।",
+        "=PROPER(B2) (या मांगे अनुसार =UPPER(B2) या =LOWER(B2)) टाइप करें और Enter दबाएं।",
+        "F2 को फिर से चुनें और उसके फ़िल हैंडल को अंतिम डेटा पंक्ति तक नीचे खींचें।",
+        "जांचें कि हर परिणाम अपने मूल सेल से आवश्यक केस में मेल खाता है।"
+      ],
+      "tipEn": "These functions write the result in a new cell; the original cell is not changed. Point to a cell reference, not to typed text, so that the formula can be filled down.",
+      "tipHi": "ये फ़ंक्शन परिणाम नए सेल में लिखते हैं; मूल सेल नहीं बदलता। फ़ॉर्मूला में टाइप किया हुआ टेक्स्ट नहीं बल्कि सेल रेफ़रेंस दें, ताकि उसे नीचे फ़िल किया जा सके।"
+    },
+    {
+      "code": "excel.fillHandle",
+      "track": "excel",
+      "titleEn": "Fill Handle",
+      "titleHi": "फ़िल हैंडल",
+      "whatEn": "The fill handle is the small square at the bottom-right corner of the selected cell. Dragging it copies a formula or extends a series to neighbouring cells, adjusting relative references automatically.",
+      "whatHi": "फ़िल हैंडल चयनित सेल के नीचे दाएं कोने का छोटा वर्ग है। इसे खींचने से फ़ॉर्मूला पास के सेलों में कॉपी हो जाता है या कोई श्रृंखला आगे बढ़ती है, और रिलेटिव रेफ़रेंस अपने आप बदल जाते हैं।",
+      "ribbonEn": "Bottom-right corner of the active cell; also HOME tab > Editing group > Fill > Down (Ctrl+D)",
+      "ribbonHi": "सक्रिय सेल का नीचे दायां कोना; साथ ही HOME टैब > Editing समूह > Fill > Down (Ctrl+D)",
+      "stepsEn": [
+        "Enter the formula in the first row, for example =C2/D2 in E2.",
+        "Select E2 and point to its bottom-right corner until the pointer becomes a thin black plus sign.",
+        "Drag down to the last data row, or double-click the handle to fill down automatically beside the data.",
+        "Click a filled cell and check that its references have changed (for example =C5/D5 in E5)."
+      ],
+      "stepsHi": [
+        "पहली पंक्ति में फ़ॉर्मूला दर्ज करें, जैसे E2 में =C2/D2।",
+        "E2 चुनें और उसके नीचे दाएं कोने पर तब तक माउस रखें जब तक पॉइंटर पतला काला धन चिह्न न बन जाए।",
+        "अंतिम डेटा पंक्ति तक नीचे खींचें, या डेटा के साथ-साथ अपने आप फ़िल करने के लिए हैंडल पर डबल-क्लिक करें।",
+        "किसी फ़िल किए गए सेल पर क्लिक करके जांचें कि उसके रेफ़रेंस बदल गए हैं (जैसे E5 में =C5/D5)।"
+      ],
+      "tipEn": "Relative references change as they are filled. If one cell must stay fixed, make it absolute with dollar signs, for example $G$1 (press F4 while typing the reference).",
+      "tipHi": "फ़िल करते समय रिलेटिव रेफ़रेंस बदलते हैं। यदि कोई सेल स्थिर रखना हो तो उसे डॉलर चिह्न से एब्सोल्यूट बनाएं, जैसे $G$1 (रेफ़रेंस टाइप करते समय F4 दबाएं)।"
+    },
+    {
+      "code": "excel.sheet.rename",
+      "track": "excel",
+      "titleEn": "Renaming a Worksheet",
+      "titleHi": "वर्कशीट का नाम बदलना",
+      "whatEn": "Each worksheet has a name shown on its tab at the bottom (Sheet1 by default). Renaming gives it a meaningful name.",
+      "whatHi": "हर वर्कशीट का एक नाम होता है जो नीचे उसके टैब पर दिखता है (डिफ़ॉल्ट Sheet1)। नाम बदलने से उसे अर्थपूर्ण नाम मिलता है।",
+      "ribbonEn": "Double-click the sheet tab; or right-click the sheet tab > Rename; or HOME tab > Cells group > Format > Rename Sheet",
+      "ribbonHi": "शीट टैब पर डबल-क्लिक करें; या शीट टैब पर राइट-क्लिक > Rename; या HOME टैब > Cells समूह > Format > Rename Sheet",
+      "stepsEn": [
+        "Double-click the sheet tab (for example Sheet1), or right-click it and choose Rename.",
+        "The name becomes highlighted; type the new name exactly as given.",
+        "Press Enter to confirm."
+      ],
+      "stepsHi": [
+        "शीट टैब (जैसे Sheet1) पर डबल-क्लिक करें, या उस पर राइट-क्लिक करके Rename चुनें।",
+        "नाम हाइलाइट हो जाता है; नया नाम ठीक वैसा ही टाइप करें जैसा दिया गया है।",
+        "पुष्टि के लिए Enter दबाएं।"
+      ],
+      "tipEn": "A sheet name can have up to 31 characters and cannot contain a slash, backslash, question mark, asterisk, colon or square brackets. Spelling and capitals should match the question.",
+      "tipHi": "शीट के नाम में अधिकतम 31 अक्षर हो सकते हैं और उसमें / \\ ? * : [ या ] नहीं हो सकते। वर्तनी और कैपिटल अक्षर प्रश्न के अनुसार होने चाहिए।"
+    },
+    {
+      "code": "excel.sheet.gridlines",
+      "track": "excel",
+      "titleEn": "Showing or Hiding Gridlines",
+      "titleHi": "ग्रिडलाइन दिखाना या छिपाना",
+      "whatEn": "Gridlines are the light grey lines that separate cells on screen. They can be hidden on screen and, separately, set to print.",
+      "whatHi": "ग्रिडलाइन स्क्रीन पर सेलों को अलग करने वाली हल्की ग्रे रेखाएं हैं। इन्हें स्क्रीन पर छिपाया जा सकता है और अलग से प्रिंट के लिए सेट किया जा सकता है।",
+      "ribbonEn": "VIEW tab > Show group > Gridlines check box; or PAGE LAYOUT tab > Sheet Options group > Gridlines: View and Print check boxes",
+      "ribbonHi": "VIEW टैब > Show समूह > Gridlines चेक बॉक्स; या PAGE LAYOUT टैब > Sheet Options समूह > Gridlines: View और Print चेक बॉक्स",
+      "stepsEn": [
+        "Go to the VIEW tab.",
+        "In the Show group, clear the Gridlines check box to hide them (tick it again to show them).",
+        "To print gridlines, go to the PAGE LAYOUT tab and tick Print under Gridlines in the Sheet Options group."
+      ],
+      "stepsHi": [
+        "VIEW टैब पर जाएं।",
+        "Show समूह में ग्रिडलाइन छिपाने के लिए Gridlines चेक बॉक्स का टिक हटाएं (दिखाने के लिए फिर से टिक लगाएं)।",
+        "ग्रिडलाइन प्रिंट करने के लिए PAGE LAYOUT टैब पर जाएं और Sheet Options समूह में Gridlines के अंतर्गत Print पर टिक लगाएं।"
+      ],
+      "tipEn": "Hiding gridlines affects only the current sheet. Gridlines are not printed by default, but borders are.",
+      "tipHi": "ग्रिडलाइन छिपाने का असर केवल वर्तमान शीट पर होता है। ग्रिडलाइन डिफ़ॉल्ट रूप से प्रिंट नहीं होतीं, लेकिन बॉर्डर होती हैं।"
+    },
+    {
+      "code": "excel.sheet.zoom",
+      "track": "excel",
+      "titleEn": "Zoom",
+      "titleHi": "ज़ूम",
+      "whatEn": "Zoom enlarges or reduces the on-screen view of the sheet, for example to 75% or 120%. It does not affect printing.",
+      "whatHi": "ज़ूम शीट के स्क्रीन दृश्य को बड़ा या छोटा करता है, जैसे 75% या 120%। इसका प्रिंटिंग पर कोई प्रभाव नहीं पड़ता।",
+      "ribbonEn": "VIEW tab > Zoom group > Zoom, 100%, Zoom to Selection; or the zoom slider on the status bar",
+      "ribbonHi": "VIEW टैब > Zoom समूह > Zoom, 100%, Zoom to Selection; या स्टेटस बार पर ज़ूम स्लाइडर",
+      "stepsEn": [
+        "Go to the VIEW tab and click Zoom in the Zoom group.",
+        "Choose a preset such as 75%, or choose Custom and type the value, for example 120.",
+        "Click OK and check the percentage shown on the status bar."
+      ],
+      "stepsHi": [
+        "VIEW टैब पर जाकर Zoom समूह में Zoom पर क्लिक करें।",
+        "75% जैसा कोई प्रीसेट चुनें, या Custom चुनकर मान टाइप करें, जैसे 120।",
+        "OK पर क्लिक करें और स्टेटस बार पर दिख रहा प्रतिशत जांचें।"
+      ],
+      "tipEn": "The Zoom dialog gives an exact value; the slider and Ctrl + mouse wheel are quick but less precise. Zoom is set separately for each sheet.",
+      "tipHi": "Zoom डायलॉग सटीक मान देता है; स्लाइडर और Ctrl + माउस व्हील तेज़ हैं लेकिन कम सटीक। ज़ूम हर शीट के लिए अलग से सेट होता है।"
+    },
+    {
+      "code": "excel.page.orientation",
+      "track": "excel",
+      "titleEn": "Page Orientation in Excel",
+      "titleHi": "Excel में पेज ओरिएंटेशन",
+      "whatEn": "Orientation decides whether the printed page is Portrait (tall) or Landscape (wide). Landscape suits sheets with many columns.",
+      "whatHi": "ओरिएंटेशन तय करता है कि प्रिंट किया गया पेज Portrait (लंबा) होगा या Landscape (चौड़ा)। अधिक कॉलम वाली शीट के लिए Landscape उपयुक्त है।",
+      "ribbonEn": "PAGE LAYOUT tab > Page Setup group > Orientation > Portrait / Landscape; or Page Setup dialog > Page tab",
+      "ribbonHi": "PAGE LAYOUT टैब > Page Setup समूह > Orientation > Portrait / Landscape; या Page Setup डायलॉग > Page टैब",
+      "stepsEn": [
+        "Go to the PAGE LAYOUT tab.",
+        "Click Orientation in the Page Setup group.",
+        "Choose Portrait or Landscape as asked.",
+        "Check the result in FILE > Print (print preview) if needed."
+      ],
+      "stepsHi": [
+        "PAGE LAYOUT टैब पर जाएं।",
+        "Page Setup समूह में Orientation पर क्लिक करें।",
+        "मांगे अनुसार Portrait या Landscape चुनें।",
+        "आवश्यक हो तो FILE > Print (प्रिंट प्रीव्यू) में परिणाम जांचें।"
+      ],
+      "tipEn": "Page settings apply to the active sheet only. If several sheets need the same setting, change each one.",
+      "tipHi": "पेज सेटिंग केवल सक्रिय शीट पर लागू होती है। यदि कई शीटों के लिए एक ही सेटिंग चाहिए, तो हर शीट को बदलें।"
+    },
+    {
+      "code": "excel.page.margins",
+      "track": "excel",
+      "titleEn": "Page Margins in Excel",
+      "titleHi": "Excel में पेज मार्जिन",
+      "whatEn": "Margins are the blank spaces between the printed data and the edges of the paper: Top, Bottom, Left, Right, plus Header and Footer distances.",
+      "whatHi": "मार्जिन प्रिंट किए गए डेटा और कागज़ के किनारों के बीच की खाली जगह है: Top, Bottom, Left, Right, साथ ही Header और Footer की दूरी।",
+      "ribbonEn": "PAGE LAYOUT tab > Page Setup group > Margins > Normal, Wide, Narrow > Custom Margins (Page Setup dialog > Margins tab)",
+      "ribbonHi": "PAGE LAYOUT टैब > Page Setup समूह > Margins > Normal, Wide, Narrow > Custom Margins (Page Setup डायलॉग > Margins टैब)",
+      "stepsEn": [
+        "Go to the PAGE LAYOUT tab and click Margins.",
+        "Click a preset (Normal, Wide or Narrow) if it matches the task.",
+        "Otherwise click Custom Margins and type the Top, Bottom, Left and Right values.",
+        "If asked, tick Center on page: Horizontally or Vertically, then click OK."
+      ],
+      "stepsHi": [
+        "PAGE LAYOUT टैब पर जाकर Margins पर क्लिक करें।",
+        "यदि कोई प्रीसेट (Normal, Wide या Narrow) कार्य से मेल खाता है तो उस पर क्लिक करें।",
+        "अन्यथा Custom Margins पर क्लिक करके Top, Bottom, Left और Right के मान टाइप करें।",
+        "यदि मांगा गया हो तो Center on page: Horizontally या Vertically पर टिक लगाएं, फिर OK दबाएं।"
+      ],
+      "tipEn": "The margin boxes use the unit set in Windows (usually inches). Use Tab to move between the boxes and check each value before clicking OK.",
+      "tipHi": "मार्जिन बॉक्स Windows में सेट इकाई (प्रायः इंच) का उपयोग करते हैं। बॉक्सों के बीच जाने के लिए Tab का उपयोग करें और OK दबाने से पहले हर मान जांचें।"
+    },
+    {
+      "code": "excel.page.headerFooter",
+      "track": "excel",
+      "titleEn": "Header and Footer in Excel",
+      "titleHi": "Excel में हेडर और फ़ुटर",
+      "whatEn": "A header or footer is text printed at the top or bottom of every page of the sheet. Each has a left, center and right section.",
+      "whatHi": "हेडर या फ़ुटर वह टेक्स्ट है जो शीट के हर पेज के ऊपर या नीचे प्रिंट होता है। हर एक के बाएं, बीच और दाएं तीन भाग होते हैं।",
+      "ribbonEn": "INSERT tab > Text group > Header & Footer (opens Page Layout view and the HEADER & FOOTER TOOLS DESIGN tab); or PAGE LAYOUT tab > Page Setup dialog launcher > Header/Footer tab > Custom Header / Custom Footer",
+      "ribbonHi": "INSERT टैब > Text समूह > Header & Footer (Page Layout व्यू और HEADER & FOOTER TOOLS DESIGN टैब खुलता है); या PAGE LAYOUT टैब > Page Setup डायलॉग लॉन्चर > Header/Footer टैब > Custom Header / Custom Footer",
+      "stepsEn": [
+        "Go to the INSERT tab and click Header & Footer in the Text group.",
+        "Click the left, center or right section of the header as asked and type the text.",
+        "For the footer, click Go to Footer on the HEADER & FOOTER TOOLS DESIGN tab and type in the required section.",
+        "Click any cell of the sheet, then return to normal view with VIEW > Normal."
+      ],
+      "stepsHi": [
+        "INSERT टैब पर जाकर Text समूह में Header & Footer पर क्लिक करें।",
+        "मांगे अनुसार हेडर के बाएं, बीच या दाएं भाग में क्लिक करके टेक्स्ट टाइप करें।",
+        "फ़ुटर के लिए HEADER & FOOTER TOOLS DESIGN टैब पर Go to Footer पर क्लिक करें और आवश्यक भाग में टाइप करें।",
+        "शीट के किसी सेल पर क्लिक करें, फिर VIEW > Normal से सामान्य व्यू में लौटें।"
+      ],
+      "tipEn": "Headers and footers are not visible in Normal view; check them in Page Layout view or in FILE > Print.",
+      "tipHi": "हेडर और फ़ुटर Normal व्यू में नहीं दिखते; इन्हें Page Layout व्यू में या FILE > Print में जांचें।"
+    },
+    {
+      "code": "excel.page.pageNumber",
+      "track": "excel",
+      "titleEn": "Page Numbers in Excel",
+      "titleHi": "Excel में पेज नंबर",
+      "whatEn": "Page numbers are added to the header or footer as a code (&[Page]) that prints the correct number on every page.",
+      "whatHi": "पेज नंबर हेडर या फ़ुटर में एक कोड (&[Page]) के रूप में जोड़े जाते हैं, जो हर पेज पर सही संख्या प्रिंट करता है।",
+      "ribbonEn": "HEADER & FOOTER TOOLS DESIGN tab > Header & Footer Elements group > Page Number (and Number of Pages); or Page Setup dialog > Header/Footer tab > Footer list > Page 1 or Page 1 of ?",
+      "ribbonHi": "HEADER & FOOTER TOOLS DESIGN टैब > Header & Footer Elements समूह > Page Number (और Number of Pages); या Page Setup डायलॉग > Header/Footer टैब > Footer सूची > Page 1 या Page 1 of ?",
+      "stepsEn": [
+        "Go to INSERT > Header & Footer and click Go to Footer (or stay in the header if asked).",
+        "Click the required section, for example the center of the footer.",
+        "Click Page Number in the Header & Footer Elements group; &[Page] appears.",
+        "Click any cell to see the number, then return to VIEW > Normal."
+      ],
+      "stepsHi": [
+        "INSERT > Header & Footer पर जाएं और Go to Footer पर क्लिक करें (या मांगे जाने पर हेडर में ही रहें)।",
+        "आवश्यक भाग पर क्लिक करें, जैसे फ़ुटर का बीच वाला भाग।",
+        "Header & Footer Elements समूह में Page Number पर क्लिक करें; &[Page] दिखाई देगा।",
+        "संख्या देखने के लिए किसी सेल पर क्लिक करें, फिर VIEW > Normal पर लौटें।"
+      ],
+      "tipEn": "For a format like 'Page 1 of 3', type the word Page and a space, click Page Number, type ' of ', then click Number of Pages.",
+      "tipHi": "'Page 1 of 3' जैसे प्रारूप के लिए Page शब्द और एक स्पेस टाइप करें, Page Number पर क्लिक करें, ' of ' टाइप करें, फिर Number of Pages पर क्लिक करें।"
+    },
+    {
+      "code": "excel.dimensions",
+      "track": "excel",
+      "titleEn": "Row Height and Column Width",
+      "titleHi": "पंक्ति की ऊंचाई और कॉलम की चौड़ाई",
+      "whatEn": "Row height (in points) and column width (in characters) control the size of cells. The default column width is 8.43 and the default row height is 15 in Excel 2013.",
+      "whatHi": "पंक्ति की ऊंचाई (पॉइंट में) और कॉलम की चौड़ाई (अक्षरों में) सेलों का आकार नियंत्रित करती हैं। Excel 2013 में डिफ़ॉल्ट कॉलम चौड़ाई 8.43 और डिफ़ॉल्ट पंक्ति ऊंचाई 15 है।",
+      "ribbonEn": "HOME tab > Cells group > Format > Row Height, AutoFit Row Height, Column Width, AutoFit Column Width; or right-click a row number or column letter",
+      "ribbonHi": "HOME टैब > Cells समूह > Format > Row Height, AutoFit Row Height, Column Width, AutoFit Column Width; या पंक्ति संख्या या कॉलम अक्षर पर राइट-क्लिक करें",
+      "stepsEn": [
+        "Select the columns by clicking their letters (or the rows by clicking their numbers).",
+        "Go to HOME > Cells group > Format and choose Column Width (or Row Height).",
+        "Type the value, for example 20, and click OK.",
+        "Check the new size; for automatic sizing, choose AutoFit Column Width instead."
+      ],
+      "stepsHi": [
+        "कॉलम चुनने के लिए उनके अक्षरों पर (या पंक्तियां चुनने के लिए उनकी संख्याओं पर) क्लिक करें।",
+        "HOME > Cells समूह > Format पर जाकर Column Width (या Row Height) चुनें।",
+        "मान टाइप करें, जैसे 20, और OK दबाएं।",
+        "नया आकार जांचें; अपने आप आकार के लिए इसके बजाय AutoFit Column Width चुनें।"
+      ],
+      "tipEn": "Double-clicking the boundary between two column letters AutoFits the left column to its longest entry; use the dialog when an exact value is given.",
+      "tipHi": "दो कॉलम अक्षरों के बीच की सीमा पर डबल-क्लिक करने से बायां कॉलम उसकी सबसे लंबी प्रविष्टि के अनुसार AutoFit हो जाता है; सटीक मान दिया हो तो डायलॉग का उपयोग करें।"
+    },
+    {
+      "code": "typing-en.posture",
+      "track": "typing-en",
+      "titleEn": "Posture and Finger Placement",
+      "titleHi": "बैठने का सही तरीका और उंगलियों की स्थिति",
+      "whatEn": "Good posture and correct finger placement let you type faster, make fewer mistakes and feel less tired. Your fingers always rest on the home row and return to it after every key.",
+      "whatHi": "सही मुद्रा और उंगलियों की सही स्थिति से आप तेज़ टाइप करते हैं, गलतियां कम होती हैं और थकान भी कम होती है। उंगलियां हमेशा होम रो पर टिकी रहती हैं और हर कुंजी के बाद वहीं लौटती हैं।",
+      "ribbonEn": "Keyboard: home row keys A, S, D, F (left hand) and J, K, L and semicolon (right hand); raised bumps on F and J",
+      "ribbonHi": "कीबोर्ड: होम रो कुंजियां A S D F (बायां हाथ) और J K L ; (दायां हाथ); F और J पर उभरे हुए निशान",
+      "stepsEn": [
+        "Sit straight with your back supported and both feet flat on the floor.",
+        "Keep the screen at eye level, about an arm's length away, and the keyboard directly in front of you.",
+        "Keep your wrists straight and slightly raised; do not rest them on the desk while typing.",
+        "Place the left fingers on A, S, D, F and the right fingers on J, K, L and the semicolon key, with both thumbs over the Space bar.",
+        "Feel the bumps on F and J to find this position without looking, tap each key lightly and return to the home row."
+      ],
+      "stepsHi": [
+        "कमर सीधी और सहारे के साथ बैठें, दोनों पैर ज़मीन पर सीधे रखें।",
+        "स्क्रीन को आंखों के स्तर पर, लगभग एक हाथ की दूरी पर रखें, और कीबोर्ड ठीक अपने सामने रखें।",
+        "कलाइयां सीधी और थोड़ी उठी हुई रखें; टाइप करते समय उन्हें मेज़ पर न टिकाएं।",
+        "बाएं हाथ की उंगलियां A S D F पर और दाएं हाथ की उंगलियां J K L ; पर रखें, दोनों अंगूठे Space bar के ऊपर रहें।",
+        "बिना देखे यह स्थिति पाने के लिए F और J के उभार महसूस करें, हर कुंजी को हल्के से दबाएं और फिर होम रो पर लौटें।"
+      ],
+      "tipEn": "Never look at the keyboard during the test. Trust the bumps on F and J and keep your eyes on the passage.",
+      "tipHi": "परीक्षा के दौरान कभी कीबोर्ड की ओर न देखें। F और J के उभारों पर भरोसा करें और अपनी नज़र पैसेज पर रखें।"
+    },
+    {
+      "code": "typing-en.homeRow",
+      "track": "typing-en",
+      "titleEn": "Home Row Keys",
+      "titleHi": "होम रो (मध्य पंक्ति) की कुंजियां",
+      "whatEn": "The home row is the middle row of letter keys. Each finger owns one key here: A, S, D, F for the left hand and J, K, L and semicolon for the right hand, with G and H reached by the index fingers.",
+      "whatHi": "होम रो अक्षर कुंजियों की बीच वाली पंक्ति है। यहां हर उंगली की एक कुंजी होती है: बाएं हाथ के लिए A S D F, दाएं हाथ के लिए J K L ;, और G तथा H तर्जनी उंगलियों से दबाए जाते हैं।",
+      "ribbonEn": "Keyboard middle row: A S D F G H J K L, semicolon and apostrophe",
+      "ribbonHi": "कीबोर्ड की बीच की पंक्ति: A S D F G H J K L ; '",
+      "stepsEn": [
+        "Left hand: little finger on A, ring finger on S, middle finger on D, index finger on F (and G by moving it right).",
+        "Right hand: index finger on J (and H by moving it left), middle finger on K, ring finger on L, little finger on the semicolon key (and the apostrophe key).",
+        "Type slowly: asdf jkl; asdf jkl; then fg hj, then short words such as sad, lad, ask, flask, glad.",
+        "Keep every finger on its own key and return to the home position after each stroke."
+      ],
+      "stepsHi": [
+        "बायां हाथ: छोटी उंगली A पर, अनामिका S पर, मध्यमा D पर, तर्जनी F पर (और दाईं ओर खिसकाकर G)।",
+        "दायां हाथ: तर्जनी J पर (और बाईं ओर खिसकाकर H), मध्यमा K पर, अनामिका L पर, छोटी उंगली ; पर (और एपॉस्ट्रॉफ़ी कुंजी)।",
+        "धीरे-धीरे टाइप करें: asdf jkl; asdf jkl; फिर fg hj, फिर sad, lad, ask, flask, glad जैसे छोटे शब्द।",
+        "हर उंगली को उसकी अपनी कुंजी पर रखें और हर स्ट्रोक के बाद होम स्थिति पर लौटें।"
+      ],
+      "tipEn": "Master the home row first; every other key is a short reach from it. Do not let the hands drift away from A and J.",
+      "tipHi": "पहले होम रो पर पूरी पकड़ बनाएं; बाकी हर कुंजी यहीं से थोड़ी दूरी पर है। हाथों को A और J से दूर न खिसकने दें।"
+    },
+    {
+      "code": "typing-en.topRow",
+      "track": "typing-en",
+      "titleEn": "Top Row Keys",
+      "titleHi": "टॉप रो (ऊपरी पंक्ति) की कुंजियां",
+      "whatEn": "The top letter row is Q W E R T Y U I O P. Each key is reached by moving the same finger that rests below it on the home row slightly up and forward.",
+      "whatHi": "ऊपरी अक्षर पंक्ति Q W E R T Y U I O P है। हर कुंजी को वही उंगली दबाती है जो होम रो पर उसके नीचे रहती है, उसे थोड़ा ऊपर और आगे बढ़ाकर।",
+      "ribbonEn": "Keyboard top letter row: Q W E R T (left hand) Y U I O P (right hand)",
+      "ribbonHi": "कीबोर्ड की ऊपरी अक्षर पंक्ति: Q W E R T (बायां हाथ) Y U I O P (दायां हाथ)",
+      "stepsEn": [
+        "Left hand: little finger types Q, ring finger W, middle finger E, index finger R and T.",
+        "Right hand: index finger types Y and U, middle finger I, ring finger O, little finger P.",
+        "Reach up with one finger only, keep the others resting on the home row, and come back at once.",
+        "Practise pairs such as fr fr ju ju de de ki ki, then words such as quiet, power, type, write, route."
+      ],
+      "stepsHi": [
+        "बायां हाथ: छोटी उंगली Q, अनामिका W, मध्यमा E, तर्जनी R और T टाइप करती है।",
+        "दायां हाथ: तर्जनी Y और U, मध्यमा I, अनामिका O, छोटी उंगली P टाइप करती है।",
+        "केवल एक उंगली ऊपर बढ़ाएं, बाकी उंगलियां होम रो पर टिकी रहें, और तुरंत वापस आएं।",
+        "fr fr ju ju de de ki ki जैसे जोड़ों का, फिर quiet, power, type, write, route जैसे शब्दों का अभ्यास करें।"
+      ],
+      "tipEn": "T and Y are the longest reaches; T belongs to the left index finger and Y to the right index finger. Mixing them up is a common error.",
+      "tipHi": "T और Y सबसे लंबी पहुंच वाली कुंजियां हैं; T बाईं तर्जनी की और Y दाईं तर्जनी की है। इन्हें आपस में मिलाना आम गलती है।"
+    },
+    {
+      "code": "typing-en.bottomRow",
+      "track": "typing-en",
+      "titleEn": "Bottom Row Keys",
+      "titleHi": "बॉटम रो (निचली पंक्ति) की कुंजियां",
+      "whatEn": "The bottom row is Z, X, C, V, B, N, M, comma, full stop and slash. The fingers curl down from the home row to reach these keys.",
+      "whatHi": "निचली पंक्ति Z X C V B N M , . / है। इन कुंजियों तक पहुंचने के लिए उंगलियां होम रो से नीचे की ओर मुड़ती हैं।",
+      "ribbonEn": "Keyboard bottom row: Z X C V B (left hand) and N, M, comma, full stop, slash (right hand)",
+      "ribbonHi": "कीबोर्ड की निचली पंक्ति: Z X C V B (बायां हाथ) N M , . / (दायां हाथ)",
+      "stepsEn": [
+        "Left hand: little finger types Z, ring finger X, middle finger C, index finger V and B.",
+        "Right hand: index finger types N and M, middle finger the comma, ring finger the full stop, little finger the slash.",
+        "Curl the finger down without moving the wrist, then return to the home row.",
+        "Practise fv fv jm jm dc dc k, k, then words such as zinc, box, move, cabin, vacant."
+      ],
+      "stepsHi": [
+        "बायां हाथ: छोटी उंगली Z, अनामिका X, मध्यमा C, तर्जनी V और B टाइप करती है।",
+        "दायां हाथ: तर्जनी N और M, मध्यमा अल्पविराम (कॉमा), अनामिका पूर्ण विराम (फ़ुल स्टॉप), छोटी उंगली स्लैश टाइप करती है।",
+        "कलाई हिलाए बिना उंगली को नीचे मोड़ें, फिर होम रो पर लौटें।",
+        "fv fv jm jm dc dc k, k, का, फिर zinc, box, move, cabin, vacant जैसे शब्दों का अभ्यास करें।"
+      ],
+      "tipEn": "B is typed with the left index finger, not the right. Keeping this rule avoids crossing the hands.",
+      "tipHi": "B बाईं तर्जनी से टाइप होता है, दाईं से नहीं। यह नियम मानने से हाथ आपस में नहीं उलझते।"
+    },
+    {
+      "code": "typing-en.capitals",
+      "track": "typing-en",
+      "titleEn": "Capital Letters and the Shift Key",
+      "titleHi": "कैपिटल अक्षर और Shift कुंजी",
+      "whatEn": "Capital letters are typed by holding Shift with the little finger of the opposite hand while the other hand types the letter. Caps Lock is used only for long runs of capitals.",
+      "whatHi": "कैपिटल अक्षर टाइप करने के लिए एक हाथ की छोटी उंगली से Shift दबाए रखते हैं और दूसरे हाथ से अक्षर दबाते हैं। Caps Lock का उपयोग केवल लगातार कई कैपिटल अक्षरों के लिए होता है।",
+      "ribbonEn": "Keyboard: left Shift and right Shift (bottom corners of the letter area); Caps Lock (left of A)",
+      "ribbonHi": "कीबोर्ड: बायां Shift और दायां Shift (अक्षर क्षेत्र के निचले कोने); Caps Lock (A के बाईं ओर)",
+      "stepsEn": [
+        "For a letter typed by the right hand (such as J or M), hold the left Shift with the left little finger.",
+        "For a letter typed by the left hand (such as R or S), hold the right Shift with the right little finger.",
+        "Press the letter, release both keys together and return to the home row.",
+        "Practise names and sentence starts such as Jaipur, Rajasthan, The State, India."
+      ],
+      "stepsHi": [
+        "दाएं हाथ से टाइप होने वाले अक्षर (जैसे J या M) के लिए बाईं छोटी उंगली से बायां Shift दबाए रखें।",
+        "बाएं हाथ से टाइप होने वाले अक्षर (जैसे R या S) के लिए दाईं छोटी उंगली से दायां Shift दबाए रखें।",
+        "अक्षर दबाएं, दोनों कुंजियां साथ छोड़ें और होम रो पर लौटें।",
+        "Jaipur, Rajasthan, The State, India जैसे नामों और वाक्य की शुरुआत का अभ्यास करें।"
+      ],
+      "tipEn": "A word with a wrong capital letter is a wrong word. Check that Caps Lock is off before you start.",
+      "tipHi": "गलत कैपिटल अक्षर वाला शब्द गलत शब्द माना जाता है। शुरू करने से पहले जांच लें कि Caps Lock बंद है।"
+    },
+    {
+      "code": "typing-en.punctuation",
+      "track": "typing-en",
+      "titleEn": "Punctuation Marks",
+      "titleHi": "विराम चिह्न",
+      "whatEn": "Punctuation marks such as the full stop, comma, semicolon, colon, apostrophe, hyphen and question mark must be typed exactly as in the passage, with correct spacing.",
+      "whatHi": "पूर्ण विराम, अल्पविराम, सेमीकोलन, कोलन, एपॉस्ट्रॉफ़ी, हाइफ़न और प्रश्नवाचक चिह्न जैसे विराम चिह्न पैसेज के अनुसार ठीक वैसे ही, सही स्पेसिंग के साथ टाइप करने चाहिए।",
+      "ribbonEn": "Keyboard: full stop and comma (bottom row, right ring and middle fingers); semicolon and apostrophe (right little finger, home row); colon = Shift + semicolon; question mark = Shift + slash; hyphen (number row, right little finger); brackets = Shift + 9 and Shift + 0",
+      "ribbonHi": "कीबोर्ड: पूर्ण विराम और अल्पविराम (निचली पंक्ति, दाईं अनामिका और मध्यमा); सेमीकोलन और एपॉस्ट्रॉफ़ी (दाईं छोटी उंगली, होम रो); कोलन = Shift + ;; प्रश्नवाचक चिह्न = Shift + /; हाइफ़न (संख्या पंक्ति, दाईं छोटी उंगली); कोष्ठक = Shift + 9 और Shift + 0",
+      "stepsEn": [
+        "Type the mark immediately after the word, with no space before it.",
+        "Press Space once after a comma, semicolon, colon or full stop, following the passage.",
+        "Type a hyphen in compound words without spaces around it, for example well-known.",
+        "Use Shift with the correct key for the colon, question mark, quotation marks and brackets."
+      ],
+      "stepsHi": [
+        "चिह्न को शब्द के तुरंत बाद टाइप करें, उससे पहले कोई स्पेस न दें।",
+        "अल्पविराम, सेमीकोलन, कोलन या पूर्ण विराम के बाद पैसेज के अनुसार एक बार Space दबाएं।",
+        "संयुक्त शब्दों में हाइफ़न बिना स्पेस के टाइप करें, जैसे well-known।",
+        "कोलन, प्रश्नवाचक चिह्न, उद्धरण चिह्न और कोष्ठक के लिए सही कुंजी के साथ Shift का उपयोग करें।"
+      ],
+      "tipEn": "A missing or extra punctuation mark usually makes that word wrong, so treat every mark as part of the word it follows.",
+      "tipHi": "छूटा हुआ या अतिरिक्त विराम चिह्न प्रायः उस शब्द को गलत बना देता है, इसलिए हर चिह्न को उसके पहले वाले शब्द का हिस्सा मानें।"
+    },
+    {
+      "code": "typing-en.numbers",
+      "track": "typing-en",
+      "titleEn": "Number Row",
+      "titleHi": "संख्या पंक्ति (नंबर रो)",
+      "whatEn": "Numbers in a passage are typed on the top number row, using the finger that is nearest to each key from the home row.",
+      "whatHi": "पैसेज में आने वाली संख्याएं ऊपर की संख्या पंक्ति पर टाइप की जाती हैं, होम रो से हर कुंजी के सबसे नज़दीक वाली उंगली से।",
+      "ribbonEn": "Keyboard number row: 1 2 3 4 5 (left hand) 6 7 8 9 0 (right hand), above the top letter row",
+      "ribbonHi": "कीबोर्ड की संख्या पंक्ति: 1 2 3 4 5 (बायां हाथ) 6 7 8 9 0 (दायां हाथ), ऊपरी अक्षर पंक्ति के ऊपर",
+      "stepsEn": [
+        "Left hand: little finger types 1, ring finger 2, middle finger 3, index finger 4 and 5.",
+        "Right hand: index finger types 6 and 7, middle finger 8, ring finger 9, little finger 0 and the hyphen.",
+        "Reach up two rows with one finger while the others stay anchored, then return.",
+        "Practise years, amounts and figures such as 2025, 1,250 and 36.5 until you can type them without looking."
+      ],
+      "stepsHi": [
+        "बायां हाथ: छोटी उंगली 1, अनामिका 2, मध्यमा 3, तर्जनी 4 और 5 टाइप करती है।",
+        "दायां हाथ: तर्जनी 6 और 7, मध्यमा 8, अनामिका 9, छोटी उंगली 0 और हाइफ़न टाइप करती है।",
+        "एक उंगली से दो पंक्ति ऊपर पहुंचें जबकि बाकी उंगलियां टिकी रहें, फिर वापस आएं।",
+        "2025, 1,250 और 36.5 जैसे वर्षों, राशियों और आंकड़ों का अभ्यास तब तक करें जब तक बिना देखे टाइप न कर सकें।"
+      ],
+      "tipEn": "Some methods assign 6 to the left index finger; either way is fine if you stay consistent. Type numbers exactly, including commas and decimal points.",
+      "tipHi": "कुछ पद्धतियों में 6 बाईं तर्जनी से टाइप होता है; जो भी तरीका अपनाएं, उस पर टिके रहें। संख्याएं अल्पविराम और दशमलव बिंदु सहित ठीक वैसी ही टाइप करें।"
+    },
+    {
+      "code": "typing-en.accuracy",
+      "track": "typing-en",
+      "titleEn": "Accuracy First",
+      "titleHi": "पहले शुद्धता (Accuracy First)",
+      "whatEn": "The accuracy-first method means practising at a speed where you make almost no mistakes and increasing speed only after accuracy is steady. In a typing test only correctly typed words earn marks.",
+      "whatHi": "Accuracy-first पद्धति का अर्थ है ऐसी गति से अभ्यास करना जिसमें लगभग कोई गलती न हो, और शुद्धता स्थिर होने के बाद ही गति बढ़ाना। टाइपिंग परीक्षा में केवल सही टाइप किए गए शब्दों पर ही अंक मिलते हैं।",
+      "ribbonEn": "Practice method (no ribbon): steady rhythm, eyes on the passage, Backspace for immediate corrections",
+      "ribbonHi": "अभ्यास पद्धति (रिबन नहीं): स्थिर लय, नज़र पैसेज पर, तुरंत सुधार के लिए Backspace",
+      "stepsEn": [
+        "Start at a comfortable speed at which you make almost no errors.",
+        "Keep your eyes on the passage and read one or two words ahead.",
+        "If you notice a mistake in the current word, correct it at once with Backspace before moving on.",
+        "Raise your speed slightly only after several sessions with about 98 percent accuracy.",
+        "Practise every day for 20 to 30 minutes rather than for long hours once a week."
+      ],
+      "stepsHi": [
+        "ऐसी आरामदायक गति से शुरू करें जिसमें लगभग कोई गलती न हो।",
+        "नज़र पैसेज पर रखें और एक-दो शब्द आगे पढ़ते रहें।",
+        "यदि वर्तमान शब्द में गलती दिखे तो आगे बढ़ने से पहले Backspace से तुरंत सुधारें।",
+        "लगभग 98 प्रतिशत शुद्धता के साथ कई सत्र पूरे होने के बाद ही गति थोड़ी बढ़ाएं।",
+        "सप्ताह में एक बार लंबे समय के बजाय हर दिन 20 से 30 मिनट अभ्यास करें।"
+      ],
+      "tipEn": "A slower passage with very few errors scores more than a fast passage full of mistakes, because wrong words earn nothing.",
+      "tipHi": "बहुत कम गलतियों वाला धीमा पैसेज, गलतियों से भरे तेज़ पैसेज से अधिक अंक दिलाता है, क्योंकि गलत शब्दों पर कोई अंक नहीं मिलता।"
+    },
+    {
+      "code": "typing-en.paragraph",
+      "track": "typing-en",
+      "titleEn": "Typing a Full Paragraph",
+      "titleHi": "पूरा पैराग्राफ टाइप करना",
+      "whatEn": "Typing a full passage combines all key skills with concentration: keeping your place, following the text exactly and keeping a steady rhythm until the time ends.",
+      "whatHi": "पूरा पैसेज टाइप करने में सभी कुंजी कौशल के साथ एकाग्रता भी चाहिए: अपनी जगह न खोना, टेक्स्ट का ठीक-ठीक पालन करना और समय समाप्त होने तक स्थिर लय बनाए रखना।",
+      "ribbonEn": "Practice method (no ribbon): let lines wrap automatically; press Enter only at a new paragraph",
+      "ribbonHi": "अभ्यास पद्धति (रिबन नहीं): पंक्तियों को अपने आप अगली पंक्ति में जाने दें; Enter केवल नए पैराग्राफ पर दबाएं",
+      "stepsEn": [
+        "Read the first line before you start typing.",
+        "Copy the passage exactly: the same spelling, capitals, punctuation and numbers, even if a word looks unusual.",
+        "Let the text wrap to the next line on its own; press Enter only where the passage begins a new paragraph.",
+        "At the end of each line, check where you are in the passage so that you do not skip or repeat a line.",
+        "Keep a steady rhythm instead of bursts of speed followed by pauses."
+      ],
+      "stepsHi": [
+        "टाइप शुरू करने से पहले पहली पंक्ति पढ़ लें।",
+        "पैसेज को ठीक वैसा ही उतारें: वही वर्तनी, कैपिटल अक्षर, विराम चिह्न और संख्याएं, भले ही कोई शब्द असामान्य लगे।",
+        "टेक्स्ट को अपने आप अगली पंक्ति में जाने दें; Enter केवल वहीं दबाएं जहां पैसेज में नया पैराग्राफ शुरू होता है।",
+        "हर पंक्ति के अंत में जांचें कि आप पैसेज में कहां हैं, ताकि कोई पंक्ति छूटे या दोहराई न जाए।",
+        "तेज़ी के झटकों और फिर रुकने के बजाय एक स्थिर लय बनाए रखें।"
+      ],
+      "tipEn": "Skipping a line loses every word in it, and repeating a line adds extra words that count as errors. Keep your place carefully.",
+      "tipHi": "एक पंक्ति छूटने से उसके सभी शब्द चले जाते हैं, और पंक्ति दोहराने से अतिरिक्त शब्द जुड़ते हैं जो गलती माने जाते हैं। अपनी जगह का ध्यान रखें।"
+    },
+    {
+      "code": "typing-hi.intro",
+      "track": "typing-hi",
+      "titleEn": "Introduction to Hindi Typing (Remington / DevLys 010)",
+      "titleHi": "हिंदी टाइपिंग का परिचय (रेमिंगटन / DevLys 010)",
+      "whatEn": "In the Remington layout you type on a normal English keyboard, and the DevLys 010 font shows each key as a Hindi character. For example d shows the letter ka, k shows the aa-matra and j shows ra.",
+      "whatHi": "रेमिंगटन लेआउट में आप सामान्य अंग्रेज़ी कीबोर्ड पर टाइप करते हैं, और DevLys 010 फ़ॉन्ट हर कुंजी को हिंदी अक्षर के रूप में दिखाता है। उदाहरण के लिए d से क, k से ा की मात्रा और j से र दिखता है।",
+      "ribbonEn": "Font: DevLys 010 (in Word: HOME tab > Font group > Font box); keyboard language stays English (ENG)",
+      "ribbonHi": "फ़ॉन्ट: DevLys 010 (Word में: HOME टैब > Font समूह > Font बॉक्स); कीबोर्ड भाषा अंग्रेज़ी (ENG) ही रहती है",
+      "stepsEn": [
+        "Keep the Windows input language as English; do not switch to a Hindi input method.",
+        "Make sure the typing area uses the DevLys 010 font.",
+        "Type a few keys and watch the Hindi letters appear: d gives ka, k gives the aa-matra and j gives ra, so dk shows kaa.",
+        "Note that some letters are built in two parts: the apostrophe key gives half sha, and adding k completes the full letter sha.",
+        "Learn the keys row by row, starting with the home row."
+      ],
+      "stepsHi": [
+        "Windows की इनपुट भाषा अंग्रेज़ी ही रखें; हिंदी इनपुट पद्धति पर स्विच न करें।",
+        "सुनिश्चित करें कि टाइपिंग क्षेत्र में DevLys 010 फ़ॉन्ट लगा है।",
+        "कुछ कुंजियां दबाकर हिंदी अक्षर देखें: d = क, k = ा, j = र, इसलिए dk से का दिखता है।",
+        "ध्यान दें कि कुछ अक्षर दो भागों में बनते हैं, जैसे ' (एपॉस्ट्रॉफ़ी) से आधा श बनता है और k जोड़ने पर पूरा श बनता है।",
+        "कुंजियों को पंक्ति-दर-पंक्ति सीखें, होम रो से शुरू करके।"
+      ],
+      "tipEn": "Keep Caps Lock off: in DevLys 010, capital letters produce different characters such as half letters, so an accidental Caps Lock changes every word.",
+      "tipHi": "Caps Lock बंद रखें: DevLys 010 में कैपिटल अक्षर आधे अक्षर जैसे अलग वर्ण देते हैं, इसलिए गलती से Caps Lock चालू होने पर हर शब्द बदल जाता है।"
+    },
+    {
+      "code": "typing-hi.homeRow",
+      "track": "typing-hi",
+      "titleEn": "Hindi Home Row (Remington)",
+      "titleHi": "हिंदी होम रो (रेमिंगटन)",
+      "whatEn": "On the Remington layout the home row keys are: a = anusvara (dot above), s = e-matra, d = ka, f = short-i matra, g = ha, h = long-i matra, j = ra, k = aa-matra, l = sa and the semicolon key = ya. With Shift: A = purna viram (Hindi full stop), S = ai-matra, D = half ka, F = half tha, H = half bha, J = shra, K = gya (jna) and L = half sa.",
+      "whatHi": "रेमिंगटन लेआउट में होम रो की कुंजियां हैं: a = ं (अनुस्वार), s = े, d = क, f = ि, g = ह, h = ी, j = र, k = ा, l = स, ; = य। Shift के साथ: A = ।, S = ै, D = क्, F = थ्, H = भ्, J = श्र, K = ज्ञ, L = स्।",
+      "ribbonEn": "Keyboard middle row with the DevLys 010 font: keys a, s, d, f, g, h, j, k, l and semicolon (plus Shift for the second set)",
+      "ribbonHi": "DevLys 010 फ़ॉन्ट के साथ कीबोर्ड की बीच वाली पंक्ति: a s d f g h j k l ; (और दूसरे सेट के लिए Shift)",
+      "stepsEn": [
+        "Place your fingers on the home row exactly as for English typing.",
+        "Learn the unshifted keys: d = ka, g = ha, j = ra, l = sa, semicolon = ya, k = aa-matra, h = long-i matra, s = e-matra, a = anusvara.",
+        "Type short words: dj = kar, lj = sar, dgk = kahaa, lgh = sahee, jkg = raah, dgha = kaheen.",
+        "Then learn the Shift keys of the same row, especially Shift+A for the purna viram (Hindi full stop)."
+      ],
+      "stepsHi": [
+        "उंगलियां होम रो पर ठीक वैसे ही रखें जैसे अंग्रेज़ी टाइपिंग में।",
+        "बिना Shift की कुंजियां सीखें: d = क, g = ह, j = र, l = स, ; = य, k = ा, h = ी, s = े, a = ं।",
+        "छोटे शब्द टाइप करें: dj = कर, lj = सर, dgk = कहा, lgh = सही, jkg = राह, dgha = कहीं।",
+        "फिर इसी पंक्ति की Shift कुंजियां सीखें, विशेषकर पूर्ण विराम (।) के लिए Shift+A।"
+      ],
+      "tipEn": "Matras such as aa, ee and e are typed after the consonant, so kaa is d then k. The only exception is the short-i matra, which comes first.",
+      "tipHi": "ा, ी, े जैसी मात्राएं व्यंजन के बाद टाइप होती हैं, इसलिए का = पहले d फिर k। केवल ि इसका अपवाद है, जो पहले आती है।"
+    },
+    {
+      "code": "typing-hi.matras",
+      "track": "typing-hi",
+      "titleEn": "Typing Matras (Vowel Signs)",
+      "titleHi": "मात्राएं टाइप करना",
+      "whatEn": "Matras are vowel signs joined to consonants. On the Remington layout: aa-matra = k, short-i = f, long-i = h, short-u = q, long-u = w, e-matra = s, ai-matra = S (Shift+s), o-matra = ks, au-matra = kS and anusvara = a. The short-i matra is typed BEFORE the consonant with the f key.",
+      "whatHi": "मात्राएं व्यंजनों से जुड़ने वाले स्वर चिह्न हैं। रेमिंगटन लेआउट में: ा = k, ि = f, ी = h, ु = q, ू = w, े = s, ै = S (Shift+s), ो = ks, ौ = kS, ं = a। छोटी इ की मात्रा ि, f कुंजी से व्यंजन से पहले टाइप की जाती है।",
+      "ribbonEn": "Keyboard with DevLys 010: k, h, f (home row), q, w (top row), s, S and a; the o and au matras are made with k + s and k + S",
+      "ribbonHi": "DevLys 010 के साथ कीबोर्ड: k h f (होम रो), q w (ऊपरी पंक्ति), s S, a; ो और ौ, k + s और k + S से बनते हैं",
+      "stepsEn": [
+        "For most matras, type the consonant first and then the matra: dk = kaa, dh = kee, dq = ku, ds = ke.",
+        "For the short-i matra, press f first and then the consonant: fd = ki, so fdlku = kisaan.",
+        "For the o-matra type k then s (dks = ko); for the au-matra type k then S (dkSu = kaun).",
+        "With a conjunct, f comes before the whole conjunct: fLFkfr = sthiti."
+      ],
+      "stepsHi": [
+        "अधिकांश मात्राओं के लिए पहले व्यंजन और फिर मात्रा टाइप करें: dk = का, dh = की, dq = कु, ds = के।",
+        "ि के लिए पहले f दबाएं और फिर व्यंजन: fd = कि, इसलिए किसान = fdlku।",
+        "ो के लिए ा फिर े टाइप करें (dks = को); ौ के लिए ा फिर ै टाइप करें (dkSu = कौन)।",
+        "संयुक्ताक्षर के साथ f पूरे संयुक्ताक्षर से पहले आता है: स्थिति = fLFkfr।"
+      ],
+      "tipEn": "The short-i matra is the most common source of errors. Train yourself to press f before the letter it belongs to, never after.",
+      "tipHi": "ि की मात्रा गलतियों का सबसे आम कारण है। स्वयं को अभ्यस्त करें कि f को संबंधित अक्षर से पहले दबाएं, बाद में कभी नहीं।"
+    },
+    {
+      "code": "typing-hi.halfLetters",
+      "track": "typing-hi",
+      "titleEn": "Half Letters",
+      "titleHi": "आधे अक्षर",
+      "whatEn": "Half letters (consonants without the vertical line) are mostly on Shift keys: Shift+D = half ka, Shift+L = half sa, Shift+R = half ta, Shift+U = half na, Shift+I = half pa, Shift+E = half ma, Shift+Y = half la, Shift+O = half va, Shift+P = half cha, Shift+T = half ja, Shift+X = half ga and Shift+C = half ba. Some keys give the half form first and k completes the full letter, for example apostrophe + k = sha.",
+      "whatHi": "आधे अक्षर (खड़ी पाई के बिना व्यंजन) अधिकतर Shift कुंजियों पर होते हैं: Shift+D = क्, Shift+L = स्, Shift+R = त्, Shift+U = न्, Shift+I = प्, Shift+E = म्, Shift+Y = ल्, Shift+O = व्, Shift+P = च्, Shift+T = ज्, Shift+X = ग्, Shift+C = ब्। कुछ कुंजियां पहले आधा रूप देती हैं और k लगाने पर पूरा अक्षर बनता है, जैसे ' + k = श।",
+      "ribbonEn": "Keyboard with DevLys 010: Shift + the key of the full letter for most half letters; apostrophe (half sha), Shift+apostrophe (half ssa), [ (half kha), slash (half dha), full-stop key (half nna), Shift+slash (half gha), Shift+F (half tha), Shift+H (half bha)",
+      "ribbonHi": "DevLys 010 के साथ कीबोर्ड: अधिकांश आधे अक्षरों के लिए पूरे अक्षर की कुंजी के साथ Shift; ' (श्), Shift+' (ष्), [ (ख्), / (ध्), . (ण्), Shift+/ (घ्), Shift+F (थ्), Shift+H (भ्)",
+      "stepsEn": [
+        "Type the half letter with Shift and then the next full letter: Lr = sta, so oLrq = vastu.",
+        "Practise common joins: Ur = nta, Ei = mpa, Rr = tta, Yy = lla.",
+        "For sha, ssa, kha, dha, nna, gha, tha and bha, type the half form and add k to complete the letter: apostrophe + k = sha, [k = kha, /k = dha.",
+        "To add the aa-matra to these letters, press k once more: apostrophe + kk = shaa, LFkku = sthaan."
+      ],
+      "stepsHi": [
+        "आधा अक्षर Shift से और फिर अगला पूरा अक्षर टाइप करें: Lr = स्त, इसलिए वस्तु = oLrq।",
+        "सामान्य जोड़ों का अभ्यास करें: Ur = न्त, Ei = म्प, Rr = त्त, Yy = ल्ल।",
+        "श, ष, ख, ध, ण, घ, थ और भ के लिए आधा रूप टाइप करके k लगाएं: 'k = श, [k = ख, /k = ध।",
+        "इन अक्षरों पर ा की मात्रा लगाने के लिए k एक बार और दबाएं: 'kk = शा, LFkku = स्थान।"
+      ],
+      "tipEn": "Remember the rule 'half letter + k = full letter'. Forgetting the extra k for shaa or thaa is a very common error.",
+      "tipHi": "नियम याद रखें: 'आधा अक्षर + k = पूरा अक्षर'। शा या था के लिए अतिरिक्त k भूल जाना बहुत आम गलती है।"
+    },
+    {
+      "code": "typing-hi.conjuncts",
+      "track": "typing-hi",
+      "titleEn": "Conjunct Letters",
+      "titleHi": "संयुक्ताक्षर",
+      "whatEn": "Conjuncts join two consonants. Some have their own keys: ksha = Shift+[ then k, gya (jna) = Shift+K, tra = the equals key, shra = Shift+J, dva = Shift+], dya = Shift+backslash and ddha = Shift+0. The ra-stroke under a letter (as in pra and gra) is the z key typed after the letter. Most other conjuncts are a half letter followed by a full letter.",
+      "whatHi": "संयुक्ताक्षर दो व्यंजनों को जोड़ते हैं। कुछ की अपनी कुंजियां हैं: क्ष = { + k (Shift+[ फिर k), ज्ञ = Shift+K, त्र = = कुंजी, श्र = Shift+J, द्व = Shift+], द्य = Shift+बैकस्लैश, द्ध = Shift+0। अक्षर के नीचे लगने वाला र (जैसे प्र, ग्र) z कुंजी से अक्षर के बाद टाइप होता है। बाकी अधिकांश संयुक्ताक्षर आधा अक्षर और उसके बाद पूरा अक्षर होते हैं।",
+      "ribbonEn": "Keyboard with DevLys 010: Shift+[ (half ksha), Shift+K (gya), equals key (tra), Shift+J (shra), Shift+] (dva), Shift+backslash (dya), Shift+0 (ddha), z (ra-stroke)",
+      "ribbonHi": "DevLys 010 के साथ कीबोर्ड: Shift+[ (क्ष्), Shift+K (ज्ञ), = (त्र), Shift+J (श्र), Shift+] (द्व), Shift+बैकस्लैश (द्य), Shift+0 (द्ध), z (र की रेखा)",
+      "stepsEn": [
+        "Practise the ready-made keys: Kku = gyaan, i= = patra, Je = shram, }kjk = dvaaraa, 'kq) = shuddh.",
+        "For ksha type Shift+[ and then k: f'k{kk = shiksha, {ks= = kshetra.",
+        "For the ra-stroke, type the letter and then z: iz = pra, so iz'kklu = prashaasan; xzke = graam.",
+        "Build other conjuncts from a half letter and a full letter, and remember that the short-i matra goes before the whole conjunct: fo|ky; = vidyaalay."
+      ],
+      "stepsHi": [
+        "तैयार कुंजियों का अभ्यास करें: Kku = ज्ञान, i= = पत्र, Je = श्रम, }kjk = द्वारा, 'kq) = शुद्ध।",
+        "क्ष के लिए Shift+[ और फिर k टाइप करें: f'k{kk = शिक्षा, {ks= = क्षेत्र।",
+        "र की रेखा के लिए अक्षर और फिर z टाइप करें: iz = प्र, इसलिए iz'kklu = प्रशासन; xzke = ग्राम।",
+        "अन्य संयुक्ताक्षर आधे अक्षर और पूरे अक्षर से बनाएं, और याद रखें कि ि पूरे संयुक्ताक्षर से पहले आती है: fo|ky; = विद्यालय।"
+      ],
+      "tipEn": "Words such as prashaasan, kshetra, shiksha and vidyaalay appear often in government passages; practise them until the key pattern is automatic.",
+      "tipHi": "प्रशासन, क्षेत्र, शिक्षा और विद्यालय जैसे शब्द सरकारी पैसेज में बार-बार आते हैं; इनका अभ्यास तब तक करें जब तक कुंजियों का क्रम अपने आप न चलने लगे।"
+    },
+    {
+      "code": "typing-hi.reph",
+      "track": "typing-hi",
+      "titleEn": "Reph (ra above a letter)",
+      "titleHi": "रेफ़ (अक्षर के ऊपर र्)",
+      "whatEn": "Reph is the small hook of half ra that sits on top of the next letter, as in karm, dharm, sarv and kaary. On the Remington layout it is typed AFTER the letter it sits on, with Shift+Z.",
+      "whatHi": "रेफ़, र् का छोटा हुक है जो अगले अक्षर के ऊपर लगता है, जैसे कर्म, धर्म, सर्व और कार्य में। रेमिंगटन लेआउट में इसे उस अक्षर के बाद, Shift+Z से टाइप किया जाता है जिस पर यह लगता है।",
+      "ribbonEn": "Keyboard with DevLys 010: Shift+Z (reph), typed after the consonant",
+      "ribbonHi": "DevLys 010 के साथ कीबोर्ड: Shift+Z (रेफ़), व्यंजन के बाद टाइप करें",
+      "stepsEn": [
+        "Type the letters that come before the reph as usual.",
+        "Type the full consonant on which the reph appears (including the k stroke for letters such as sha or dha).",
+        "Press Shift+Z: deZ = karm, /keZ = dharm, loZ = sarv, dk;Z = kaary.",
+        "If that letter also carries an aa, ee, o or au matra, type the matra first and then Shift+Z, for example fo|kFkhZ = vidyaarthee, and check that the reph appears in the right place."
+      ],
+      "stepsHi": [
+        "रेफ़ से पहले आने वाले अक्षर सामान्य रूप से टाइप करें।",
+        "वह पूरा व्यंजन टाइप करें जिस पर रेफ़ लगता है (श या ध जैसे अक्षरों के लिए k सहित)।",
+        "Shift+Z दबाएं: deZ = कर्म, /keZ = धर्म, loZ = सर्व, dk;Z = कार्य।",
+        "यदि उस अक्षर पर ा, ी, ो या ौ भी है, तो पहले मात्रा और फिर Shift+Z टाइप करें, जैसे fo|kFkhZ = विद्यार्थी, और जांचें कि रेफ़ सही जगह दिख रहा है।"
+      ],
+      "tipEn": "Typing the reph before the letter (as it is spoken) is a common mistake; on Remington it always comes after the letter.",
+      "tipHi": "रेफ़ को अक्षर से पहले (जैसे बोला जाता है) टाइप करना आम गलती है; रेमिंगटन में यह हमेशा अक्षर के बाद आता है।"
+    },
+    {
+      "code": "typing-hi.punctuation",
+      "track": "typing-hi",
+      "titleEn": "Hindi Punctuation",
+      "titleHi": "हिंदी विराम चिह्न",
+      "whatEn": "In DevLys 010 the purna viram (Hindi full stop) is Shift+A. Other common marks also sit on different keys from English: the comma is the ] key, the question mark is the backslash key and the hyphen is Shift+7.",
+      "whatHi": "DevLys 010 में पूर्ण विराम (।) Shift+A से आता है। अन्य सामान्य चिह्न भी अंग्रेज़ी से अलग कुंजियों पर हैं: अल्पविराम ] कुंजी पर, प्रश्नवाचक चिह्न बैकस्लैश कुंजी पर और हाइफ़न Shift+7 पर है।",
+      "ribbonEn": "Keyboard with DevLys 010: Shift+A (purna viram), ] (comma), backslash key (question mark), Shift+7 (hyphen), Shift+5 (visarga)",
+      "ribbonHi": "DevLys 010 के साथ कीबोर्ड: Shift+A (।), ] (अल्पविराम), बैकस्लैश कुंजी (?), Shift+7 (हाइफ़न), Shift+5 (विसर्ग ः)",
+      "stepsEn": [
+        "Type the last word of the sentence and press Shift+A immediately, with no space before the purna viram.",
+        "Press Space once after the purna viram and start the next sentence.",
+        "Type a comma with the ] key, directly after the word.",
+        "For words joined with a hyphen, such as jan-jan, type the first word, Shift+7 and the second word without spaces."
+      ],
+      "stepsHi": [
+        "वाक्य का अंतिम शब्द टाइप करें और तुरंत Shift+A दबाएं, । से पहले कोई स्पेस न दें।",
+        "। के बाद एक बार Space दबाएं और अगला वाक्य शुरू करें।",
+        "अल्पविराम ] कुंजी से, शब्द के ठीक बाद टाइप करें।",
+        "हाइफ़न से जुड़े शब्दों जैसे जन-जन के लिए पहला शब्द, Shift+7 और दूसरा शब्द बिना स्पेस के टाइप करें।"
+      ],
+      "tipEn": "Pressing the English full stop key does not give the purna viram. Always use Shift+A at the end of a Hindi sentence.",
+      "tipHi": "अंग्रेज़ी फ़ुल स्टॉप कुंजी दबाने से । नहीं आता। हिंदी वाक्य के अंत में हमेशा Shift+A का उपयोग करें।"
+    },
+    {
+      "code": "typing-hi.words",
+      "track": "typing-hi",
+      "titleEn": "Common Hindi Words",
+      "titleHi": "सामान्य हिंदी शब्द",
+      "whatEn": "A small set of words such as hai, ke, mein, kee, aur, se, ko and kaa makes up a large part of every Hindi passage. Typing them automatically raises your speed safely.",
+      "whatHi": "है, के, में, की, और, से, को और का जैसे थोड़े-से शब्द हर हिंदी पैसेज का बड़ा भाग होते हैं। इन्हें अपने आप टाइप कर पाने से गति सुरक्षित रूप से बढ़ती है।",
+      "ribbonEn": "Practice with DevLys 010: gS = hai, ds = ke, esa = mein, dh = kee, vkSj = aur, ls = se, dks = ko, dk = kaa",
+      "ribbonHi": "DevLys 010 के साथ अभ्यास: gS = है, ds = के, esa = में, dh = की, vkSj = और, ls = से, dks = को, dk = का",
+      "stepsEn": [
+        "Practise the eight most frequent words until each is a single quick movement: gS, ds, esa, dh, vkSj, ls, dks, dk.",
+        "Add common official words: ljdkj = sarkaar, jktLFkku = Rajasthan, fodkl = vikaas, ftyk = zilaa, fdlku = kisaan, f'k{kk = shiksha.",
+        "Type each list five times without looking at the keyboard.",
+        "Then type short sentences that use these words and time yourself for one minute."
+      ],
+      "stepsHi": [
+        "सबसे अधिक आने वाले आठ शब्दों का अभ्यास तब तक करें जब तक हर शब्द एक तेज़ गति बन जाए: gS, ds, esa, dh, vkSj, ls, dks, dk।",
+        "सामान्य सरकारी शब्द जोड़ें: ljdkj = सरकार, jktLFkku = राजस्थान, fodkl = विकास, ftyk = जिला, fdlku = किसान, f'k{kk = शिक्षा।",
+        "हर सूची को कीबोर्ड देखे बिना पांच बार टाइप करें।",
+        "फिर इन शब्दों वाले छोटे वाक्य टाइप करें और एक मिनट का समय लेकर अभ्यास करें।"
+      ],
+      "tipEn": "Pay special attention to mein (esa): the anusvara key a comes after the e-matra key s. Small words typed wrongly cost as much as long ones.",
+      "tipHi": "में (esa) पर विशेष ध्यान दें: अनुस्वार a, े की मात्रा s के बाद आता है। गलत टाइप हुए छोटे शब्दों का नुकसान भी लंबे शब्दों जितना ही होता है।"
+    },
+    {
+      "code": "typing-hi.exam",
+      "track": "typing-hi",
+      "titleEn": "Hindi Typing Test Strategy",
+      "titleHi": "हिंदी टाइपिंग परीक्षा की रणनीति",
+      "whatEn": "In the exam each correctly typed word earns 0.0625 marks (so 400 correct words give 25 marks), and a wrong word earns nothing. Backspace works only until you press Space or Enter, so each word must be checked before you move on.",
+      "whatHi": "परीक्षा में हर सही टाइप किए गए शब्द पर 0.0625 अंक मिलते हैं (यानी 400 सही शब्दों पर 25 अंक), और गलत शब्द पर कुछ नहीं मिलता। Backspace केवल Space या Enter दबाने से पहले तक काम करता है, इसलिए आगे बढ़ने से पहले हर शब्द जांचना चाहिए।",
+      "ribbonEn": "Exam screen: DevLys 010 font, English keyboard setting, Caps Lock off; Backspace allowed only within the current word",
+      "ribbonHi": "परीक्षा स्क्रीन: DevLys 010 फ़ॉन्ट, अंग्रेज़ी कीबोर्ड सेटिंग, Caps Lock बंद; Backspace केवल वर्तमान शब्द के भीतर",
+      "stepsEn": [
+        "Before starting, check that Caps Lock is off and that your fingers are on the home row.",
+        "Read each word completely before typing it, paying attention to the short-i matra, half letters, reph and anusvara.",
+        "Look at the word on screen before pressing Space; if it is wrong, fix it with Backspace while you still can.",
+        "If you notice a mistake after pressing Space, leave it and continue; do not waste time trying to go back.",
+        "Do not press Enter unless the passage requires it, and keep a steady, comfortable speed until the time ends."
+      ],
+      "stepsHi": [
+        "शुरू करने से पहले जांचें कि Caps Lock बंद है और उंगलियां होम रो पर हैं।",
+        "हर शब्द को टाइप करने से पहले पूरा पढ़ें, और ि, आधे अक्षर, रेफ़ तथा अनुस्वार पर ध्यान दें।",
+        "Space दबाने से पहले स्क्रीन पर शब्द देखें; गलत हो तो अभी Backspace से सुधार लें।",
+        "यदि Space दबाने के बाद गलती दिखे तो उसे छोड़कर आगे बढ़ें; वापस जाने की कोशिश में समय नष्ट न करें।",
+        "जब तक पैसेज में आवश्यक न हो, Enter न दबाएं, और समय समाप्त होने तक स्थिर, आरामदायक गति बनाए रखें।"
+      ],
+      "tipEn": "Accuracy beats speed: only correct words earn marks, so a calm, careful pace usually gives a higher score than rushing.",
+      "tipHi": "गति से अधिक शुद्धता महत्वपूर्ण है: केवल सही शब्दों पर अंक मिलते हैं, इसलिए शांत और सावधान गति प्रायः जल्दबाज़ी से अधिक अंक दिलाती है।"
+    }
+  ]
+}

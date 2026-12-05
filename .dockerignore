@@ -1,0 +1,17 @@
+# Only backend/src and content/ are needed to build the API image.
+**/bin/
+**/obj/
+**/App_Data/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/appsettings.Local.json
+**/.env
+**/.env.*
+.git/
+.github/
+.vs/
+frontend/
+backend/tests/
+docs/
+shared/

@@ -1,0 +1,28 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+App_Data/
+backend/src/LdcApp.Api/wwwroot/
+TestResults/
+publish/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+
+# Local secrets / settings
+appsettings.Local.json
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+
+# Fonts are not bundled (licence unclear): users load DevLys 010 themselves
+*.ttf
+*.otf

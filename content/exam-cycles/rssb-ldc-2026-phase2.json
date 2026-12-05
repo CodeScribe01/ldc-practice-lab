@@ -1,0 +1,107 @@
+{
+  "code": "RSSB-LDC-2026-P2",
+  "name": "RSSB LDC Grade-II / Junior Assistant Combined Direct Recruitment 2026 — Phase II (Typing Speed & Efficiency Test)",
+  "noticeReference": "प.8(163)RSSB/प.आ/लि.ग्रे.II/कनि.सहा.स.सी.भ.परीक्षा/2026 — RajKaj Ref. 25159618",
+  "noticeUrl": "https://rssb.rajasthan.gov.in/storage/news_item/1792682309.pdf",
+  "noticeDate": "2026-10-22",
+  "examDates": "21–24, 26, 28 and 29 December 2026",
+  "isActive": true,
+  "papers": [
+    {
+      "number": 1,
+      "key": "hindi-typing",
+      "title": "Hindi Typing Speed Test",
+      "titleHi": "हिन्दी टंकण गति परीक्षण",
+      "kind": "typing",
+      "language": "hi",
+      "application": "none",
+      "durationSeconds": 600,
+      "maxMarks": 25,
+      "qualifyingMarks": 9,
+      "marksPerWord": 0.0625,
+      "passageWords": 400,
+      "font": "DevLys 010",
+      "keyboard": "Standard keyboard with DevLys 010 font (Remington-style layout)"
+    },
+    {
+      "number": 2,
+      "key": "english-typing",
+      "title": "English Typing Speed Test",
+      "titleHi": "अंग्रेजी टंकण गति परीक्षण",
+      "kind": "typing",
+      "language": "en",
+      "application": "none",
+      "durationSeconds": 600,
+      "maxMarks": 25,
+      "qualifyingMarks": 9,
+      "marksPerWord": 0.05,
+      "passageWords": 500,
+      "font": "Calibri",
+      "keyboard": "Standard English QWERTY"
+    },
+    {
+      "number": 3,
+      "key": "hindi-word",
+      "title": "Hindi Efficiency Test — MS Word 2013",
+      "titleHi": "हिन्दी दक्षता परीक्षण — एमएस वर्ड 2013",
+      "kind": "efficiency",
+      "language": "hi",
+      "application": "word",
+      "durationSeconds": 600,
+      "maxMarks": 25,
+      "qualifyingMarks": 9,
+      "questions": 15
+    },
+    {
+      "number": 4,
+      "key": "english-excel",
+      "title": "English Efficiency Test — MS Excel 2013",
+      "titleHi": "अंग्रेजी दक्षता परीक्षण — एमएस एक्सेल 2013",
+      "kind": "efficiency",
+      "language": "en",
+      "application": "excel",
+      "durationSeconds": 600,
+      "maxMarks": 25,
+      "qualifyingMarks": 9,
+      "questions": 15
+    }
+  ],
+  "relaxation": {
+    "categories": ["SC", "ST"],
+    "upToPercent": 5,
+    "interpretation": "percentage-points-of-max",
+    "verified": false,
+    "note": "The notice grants SC/ST candidates relaxation of 'up to 5 percent' in the minimum marks of each paper but does not state the resulting threshold. This app subtracts 5% of the maximum marks (9 → 7.75) only if the candidate opts in from their profile. Check the latest official notice."
+  },
+  "rules": {
+    "typing": {
+      "backspaceUntilSpaceOrEnter": true,
+      "blockAltAndCtrl": true,
+      "noEarlySubmitInExam": true,
+      "doubleSpacePolicy": "ignore",
+      "doubleSpacePolicyVerified": false,
+      "minKeystrokeRatio": 0.95,
+      "submitGraceSeconds": 20
+    },
+    "efficiency": {
+      "blocked": ["cut", "copy", "paste", "contextmenu", "selectAll", "functionKeys"],
+      "allowUndo": true,
+      "unrequestedFormatting": "void-block-tasks",
+      "unrequestedFormattingVerified": false,
+      "submitGraceSeconds": 20
+    },
+    "workflow": {
+      "confirmationSeconds": 60,
+      "confirmationSecondsVerified": false,
+      "requirePassword": true,
+      "autoConfirmOnTimeout": true,
+      "autoConfirmVerified": false,
+      "practiceTestSeconds": 120
+    }
+  },
+  "sources": [
+    { "key": "rssb-2026-p2-notice", "title": "RSSB Phase-II directions (22-10-2026)", "url": "https://rssb.rajasthan.gov.in/storage/news_item/1792682309.pdf" },
+    { "key": "rssb-2026-p2-mock", "title": "RSSB Phase-II mock test directions (03-12-2026)", "url": "https://rssb.rajasthan.gov.in/storage/news_item/1796300943.pdf" },
+    { "key": "rssb-2026-mock-portal", "title": "RSSB official mock test portal", "url": "https://k43sn34s.rtq3.in/" }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "authenticity": "VerifiedTranscription",
+  "source": "rssb-2026-p2-notice",
+  "note": "Data transcribed from the Excel-2013 screenshot in the RSSB notice of 22-10-2026 (S1, page 7). Only the data is official; tasks generated on it are model questions.",
+  "items": [
+    {
+      "id": "xl-notice",
+      "title": "Route register (from the RSSB notice screenshot)",
+      "headers": [
+        "ID",
+        "State",
+        "City",
+        "Distance",
+        "Time (hrs)"
+      ],
+      "columnTypes": [
+        "text",
+        "text",
+        "text",
+        "number",
+        "number"
+      ],
+      "rows": [
+        [
+          "R101",
+          "New Delhi",
+          "Patna",
+          350,
+          4.5
+        ],
+        [
+          "R102",
+          "Jaipur",
+          "Delhi",
+          600,
+          7
+        ],
+        [
+          "R103",
+          "Bengluru",
+          "Hydrabad",
+          450,
+          5
+        ],
+        [
+          "R104",
+          "Chennai",
+          "Kochi",
+          380,
+          4
+        ],
+        [
+          "R105",
+          "Amritsar",
+          "Bhopal",
+          320,
+          3.5
+        ],
+        [
+          "R106",
+          "Chandigarh",
+          "Ranchi",
+          280,
+          3
+        ]
+      ],
+      "textColumnForCaseTasks": 2,
+      "numericColumns": [
+        3,
+        4
+      ],
+      "ratioPair": [
+        3,
+        4
+      ]
+    }
+  ]
+}

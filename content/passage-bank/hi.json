@@ -1,0 +1,217 @@
+{
+  "language": "hi",
+  "authenticity": "PracticeExercise",
+  "source": "Original text written for this application",
+  "items": [
+    {
+      "id": "hi-pb-01",
+      "topic": "e-governance",
+      "difficulty": "standard",
+      "text": "सरकारी सेवाओं को इंटरनेट के माध्यम से नागरिकों तक पहुंचाने की व्यवस्था को ई-शासन कहा जाता है। जन सेवा केंद्रों और मोबाइल फोन की सहायता से अब लोग घर के पास ही प्रमाण पत्र के लिए आवेदन कर सकते हैं, बिलों का भुगतान कर सकते हैं और सरकारी योजनाओं की जानकारी प्राप्त कर सकते हैं। आवेदन की स्थिति स्वयं देखने की सुविधा से कामकाज में पारदर्शिता बढ़ी है और अनावश्यक देरी कम हुई है। ई-शासन से समय और धन दोनों की बचत होती है तथा प्रशासन नागरिकों के प्रति अधिक जवाबदेह बनता है।",
+      "devlys": "ljdkjh lsokvksa dks baVjusV ds ek/;e ls ukxfjdksa rd igqapkus dh O;oLFkk dks bZ&'kklu dgk tkrk gSA tu lsok dsanzksa vkSj eksckby Qksu dh lgk;rk ls vc yksx ?kj ds ikl gh izek.k i= ds fy, vkosnu dj ldrs gSa] fcyksa dk Hkqxrku dj ldrs gSa vkSj ljdkjh ;kstukvksa dh tkudkjh izkIr dj ldrs gSaA vkosnu dh fLFkfr Lo;a ns[kus dh lqfo/kk ls dkedkt esa ikjnf'kZrk c<+h gS vkSj vuko';d nsjh de gqbZ gSA bZ&'kklu ls le; vkSj /ku nksuksa dh cpr gksrh gS rFkk iz'kklu ukxfjdksa ds izfr vf/kd tokcnsg curk gSA"
+    },
+    {
+      "id": "hi-pb-02",
+      "topic": "e-governance",
+      "difficulty": "advanced",
+      "text": "सरकारी कार्यालयों में कागजी फाइलों के स्थान पर कंप्यूटर आधारित फाइल प्रणाली अपनाई जा रही है। ऐसी प्रणाली में प्रत्येक फाइल की गति पर नजर रखी जा सकती है और यह पता लगाया जा सकता है कि कौन सा प्रकरण किस अधिकारी के पास कितने समय से लंबित है। अभिलेख सुरक्षित रहते हैं, उन्हें खोजने में कम समय लगता है और कागज की भी बचत होती है। फिर भी, ऐसी व्यवस्था की सफलता के लिए कर्मचारियों का नियमित प्रशिक्षण, विश्वसनीय इंटरनेट संपर्क और आंकड़ों की सुरक्षा के पक्के उपाय अनिवार्य हैं।",
+      "devlys": "ljdkjh dk;kZy;ksa esa dkxth Qkbyksa ds LFkku ij daI;wVj vk/kkfjr Qkby iz.kkyh viukbZ tk jgh gSA ,slh iz.kkyh esa izR;sd Qkby dh xfr ij utj j[kh tk ldrh gS vkSj ;g irk yxk;k tk ldrk gS fd dkSu lk izdj.k fdl vf/kdkjh ds ikl fdrus le; ls yafcr gSA vfHkys[k lqjf{kr jgrs gSa] mUgsa [kkstus esa de le; yxrk gS vkSj dkxt dh Hkh cpr gksrh gSA fQj Hkh] ,slh O;oLFkk dh lQyrk ds fy, deZpkfj;ksa dk fu;fer izf'k{k.k] fo'oluh; baVjusV laidZ vkSj vkadM+ksa dh lqj{kk ds iDds mik; vfuok;Z gSaA"
+    },
+    {
+      "id": "hi-pb-03",
+      "topic": "water conservation",
+      "difficulty": "standard",
+      "text": "राजस्थान में वर्षा कम होने के कारण यहां के लोगों ने पानी बचाने की अनोखी परंपराएं विकसित कीं। घरों के पास बने टांके, गांवों के तालाब, नाडियां और सुंदर बावड़ियां इसी समझ का परिणाम हैं। वर्षा का पानी इन ढांचों में जमा होकर पूरे वर्ष पीने और पशुओं के काम आता था। गांव के सभी लोग मिलकर इन जल स्रोतों की देखभाल करते थे। आज भी इन पारंपरिक साधनों को फिर से जीवित करके पानी की समस्या को काफी हद तक कम किया जा सकता है।",
+      "devlys": "jktLFkku esa o\"kkZ de gksus ds dkj.k ;gka ds yksxksa us ikuh cpkus dh vuks[kh ijaijk,a fodflr dhaA ?kjksa ds ikl cus Vkads] xkaoksa ds rkykc] ukfM;ka vkSj lqanj ckofM+;ka blh le> dk ifj.kke gSaA o\"kkZ dk ikuh bu <kapksa esa tek gksdj iwjs o\"kZ ihus vkSj i'kqvksa ds dke vkrk FkkA xkao ds lHkh yksx feydj bu ty lzksrksa dh ns[kHkky djrs FksA vkt Hkh bu ikjaifjd lk/kuksa dks fQj ls thfor djds ikuh dh leL;k dks dkQh gn rd de fd;k tk ldrk gSA"
+    },
+    {
+      "id": "hi-pb-04",
+      "topic": "water conservation",
+      "difficulty": "advanced",
+      "text": "भूजल का अत्यधिक दोहन आज एक गंभीर चुनौती बन चुका है। जब धरती से निकाला गया पानी वर्षा द्वारा होने वाले पुनर्भरण से अधिक हो जाता है, तो जल स्तर लगातार नीचे चला जाता है। परिणामस्वरूप कुएं सूखने लगते हैं, नलकूपों को और गहरा करना पड़ता है तथा कई क्षेत्रों में पानी की गुणवत्ता भी बिगड़ जाती है। छतों पर वर्षा जल संग्रह, खेतों में मेड़बंदी, बूंद बूंद सिंचाई और कम पानी वाली फसलों को अपनाकर भूजल संकट का प्रभावी समाधान खोजा जा सकता है।",
+      "devlys": "Hkwty dk vR;f/kd nksgu vkt ,d xaHkhj pqukSrh cu pqdk gSA tc /kjrh ls fudkyk x;k ikuh o\"kkZ }kjk gksus okys iquHkZj.k ls vf/kd gks tkrk gS] rks ty Lrj yxkrkj uhps pyk tkrk gSA ifj.kkeLo:i dq,a lw[kus yxrs gSa] uydwiksa dks vkSj xgjk djuk iM+rk gS rFkk dbZ {ks=ksa esa ikuh dh xq.koRrk Hkh fcxM+ tkrh gSA Nrksa ij o\"kkZ ty laxzg] [ksrksa esa esM+canh] cwan cwan flapkbZ vkSj de ikuh okyh Qlyksa dks viukdj Hkwty ladV dk izHkkoh lek/kku [kkstk tk ldrk gSA"
+    },
+    {
+      "id": "hi-pb-05",
+      "topic": "agriculture",
+      "difficulty": "standard",
+      "text": "खेती आज भी गांवों की आजीविका का मुख्य आधार है। राजस्थान में बाजरा, ज्वार, मूंग, मोठ, सरसों और चना जैसी फसलें बड़े क्षेत्र में उगाई जाती हैं। कम वर्षा वाले क्षेत्रों में किसान ऐसी फसलें चुनते हैं जिन्हें कम पानी की आवश्यकता होती है। पशुपालन खेती का सहायक व्यवसाय है, जो सूखे के वर्षों में भी परिवार को सहारा देता है। उन्नत बीज, संतुलित खाद और समय पर सिंचाई से किसान कम लागत में अधिक उपज प्राप्त कर सकते हैं।",
+      "devlys": "[ksrh vkt Hkh xkaoksa dh vkthfodk dk eq[; vk/kkj gSA jktLFkku esa cktjk] Tokj] ewax] eksB] ljlksa vkSj puk tSlh Qlysa cM+s {ks= esa mxkbZ tkrh gSaA de o\"kkZ okys {ks=ksa esa fdlku ,slh Qlysa pqurs gSa ftUgsa de ikuh dh vko';drk gksrh gSA i'kqikyu [ksrh dk lgk;d O;olk; gS] tks lw[ks ds o\"kksZa esa Hkh ifjokj dks lgkjk nsrk gSA mUur cht] larqfyr [kkn vkSj le; ij flapkbZ ls fdlku de ykxr esa vf/kd mit izkIr dj ldrs gSaA"
+    },
+    {
+      "id": "hi-pb-06",
+      "topic": "agriculture",
+      "difficulty": "advanced",
+      "text": "मृदा की उर्वरता बनाए रखना स्थायी खेती की पहली शर्त है। रासायनिक उर्वरकों और कीटनाशकों के अत्यधिक प्रयोग से भूमि की प्राकृतिक शक्ति धीरे धीरे घटने लगती है और उत्पादन लागत भी बढ़ जाती है। मृदा परीक्षण के आधार पर संतुलित मात्रा में पोषक तत्व देने, फसल चक्र अपनाने और गोबर की खाद तथा हरी खाद का उपयोग करने से भूमि का स्वास्थ्य सुधरता है। जैविक खेती की ओर बढ़ता रुझान उपभोक्ताओं और किसानों, दोनों के हित में माना जा रहा है।",
+      "devlys": "e`nk dh moZjrk cuk, j[kuk LFkk;h [ksrh dh igyh 'krZ gSA jklk;fud moZjdksa vkSj dhVuk'kdksa ds vR;f/kd iz;ksx ls Hkwfe dh izkd`frd 'kfDr /khjs /khjs ?kVus yxrh gS vkSj mRiknu ykxr Hkh c<+ tkrh gSA e`nk ijh{k.k ds vk/kkj ij larqfyr ek=k esa iks\"kd rRo nsus] Qly pdz viukus vkSj xkscj dh [kkn rFkk gjh [kkn dk mi;ksx djus ls Hkwfe dk LokLF; lq/kjrk gSA tSfod [ksrh dh vksj c<+rk #>ku miHkksDrkvksa vkSj fdlkuksa] nksuksa ds fgr esa ekuk tk jgk gSA"
+    },
+    {
+      "id": "hi-pb-07",
+      "topic": "education",
+      "difficulty": "standard",
+      "text": "शिक्षा मनुष्य को सही और गलत में अंतर करना सिखाती है। एक शिक्षित व्यक्ति अपने अधिकारों और कर्तव्यों को भली भांति समझता है तथा समाज के विकास में सक्रिय भूमिका निभाता है। गांव गांव में विद्यालय खुलने से बच्चों को घर के पास पढ़ने का अवसर मिला है। विद्यालयों में दोपहर का भोजन, निःशुल्क पुस्तकें और छात्रवृत्ति जैसी सुविधाओं ने गरीब परिवारों के बच्चों को भी पढ़ाई जारी रखने के लिए प्रोत्साहित किया है।",
+      "devlys": "f'k{kk euq\"; dks lgh vkSj xyr esa varj djuk fl[kkrh gSA ,d f'kf{kr O;fDr vius vf/kdkjksa vkSj drZO;ksa dks Hkyh Hkkafr le>rk gS rFkk lekt ds fodkl esa lfdz; Hkwfedk fuHkkrk gSA xkao xkao esa fo|ky; [kqyus ls cPpksa dks ?kj ds ikl i<+us dk volj feyk gSA fo|ky;ksa esa nksigj dk Hkkstu] fu%'kqYd iqLrdsa vkSj Nk=o`fRr tSlh lqfo/kkvksa us xjhc ifjokjksa ds cPpksa dks Hkh i<+kbZ tkjh j[kus ds fy, izksRlkfgr fd;k gSA"
+    },
+    {
+      "id": "hi-pb-08",
+      "topic": "education",
+      "difficulty": "advanced",
+      "text": "आधुनिक शिक्षा में तकनीक की भूमिका लगातार बढ़ रही है। स्मार्ट कक्षाओं, शैक्षिक वीडियो और इंटरनेट पर उपलब्ध अध्ययन सामग्री ने सीखने की प्रक्रिया को अधिक रोचक बना दिया है। विद्यार्थी अब किसी कठिन विषय को अपनी गति से बार बार समझ सकते हैं। फिर भी शिक्षक का स्थान कोई मशीन नहीं ले सकती, क्योंकि मार्गदर्शन, अनुशासन और नैतिक मूल्यों की शिक्षा जीवंत संवाद से ही संभव है। तकनीक और शिक्षक का संतुलित मेल ही गुणवत्तापूर्ण शिक्षा का आधार बन सकता है।",
+      "devlys": "vk/kqfud f'k{kk esa rduhd dh Hkwfedk yxkrkj c<+ jgh gSA LekVZ d{kkvksa] 'kSf{kd ohfM;ks vkSj baVjusV ij miyC/k v/;;u lkexzh us lh[kus dh izfdz;k dks vf/kd jkspd cuk fn;k gSA fo|kFkhZ vc fdlh dfBu fo\"k; dks viuh xfr ls ckj ckj le> ldrs gSaA fQj Hkh f'k{kd dk LFkku dksbZ e'khu ugha ys ldrh] D;ksafd ekxZn'kZu] vuq'kklu vkSj uSfrd ewY;ksa dh f'k{kk thoar laokn ls gh laHko gSA rduhd vkSj f'k{kd dk larqfyr esy gh xq.koRrkiw.kZ f'k{kk dk vk/kkj cu ldrk gSA"
+    },
+    {
+      "id": "hi-pb-09",
+      "topic": "health",
+      "difficulty": "standard",
+      "text": "अच्छा स्वास्थ्य सुखी जीवन की कुंजी है। संतुलित भोजन, नियमित व्यायाम और पर्याप्त नींद स्वस्थ रहने के तीन मूल मंत्र हैं। भोजन में हरी सब्जियां, दालें, मौसमी फल और दूध शामिल करने से शरीर को आवश्यक पोषण मिलता है। हाथ धोने की आदत, स्वच्छ पेयजल का प्रयोग और घर के आसपास सफाई रखने से अनेक रोगों से बचा जा सकता है। किसी भी बीमारी के लक्षण दिखने पर स्वयं दवा लेने के बजाय योग्य चिकित्सक से परामर्श लेना चाहिए।",
+      "devlys": "vPNk LokLF; lq[kh thou dh dqath gSA larqfyr Hkkstu] fu;fer O;k;ke vkSj i;kZIr uhan LoLFk jgus ds rhu ewy ea= gSaA Hkkstu esa gjh lfCt;ka] nkysa] ekSleh Qy vkSj nw/k 'kkfey djus ls 'kjhj dks vko';d iks\"k.k feyrk gSA gkFk /kksus dh vknr] LoPN is;ty dk iz;ksx vkSj ?kj ds vklikl lQkbZ j[kus ls vusd jksxksa ls cpk tk ldrk gSA fdlh Hkh chekjh ds y{k.k fn[kus ij Lo;a nok ysus ds ctk; ;ksX; fpfdRld ls ijke'kZ ysuk pkfg,A"
+    },
+    {
+      "id": "hi-pb-10",
+      "topic": "health",
+      "difficulty": "advanced",
+      "text": "सार्वजनिक स्वास्थ्य व्यवस्था में प्राथमिक स्वास्थ्य केंद्रों की भूमिका अत्यंत महत्वपूर्ण है। ग्रामीण क्षेत्रों में यही केंद्र रोगों की रोकथाम, गर्भवती महिलाओं की देखभाल और बच्चों के टीकाकरण का पहला सहारा होते हैं। समय पर टीकाकरण से अनेक गंभीर बीमारियों से बचाव संभव है। आशा सहयोगिनी और आंगनबाड़ी कार्यकर्ता घर घर जाकर लोगों को स्वास्थ्य संबंधी जानकारी देती हैं। जब समुदाय जागरूक होता है और उपलब्ध सेवाओं का सही लाभ उठाता है, तब ही स्वास्थ्य सूचकांकों में स्थायी सुधार दिखाई देता है।",
+      "devlys": "lkoZtfud LokLF; O;oLFkk esa izkFkfed LokLF; dsanzksa dh Hkwfedk vR;ar egRoiw.kZ gSA xzkeh.k {ks=ksa esa ;gh dsanz jksxksa dh jksdFkke] xHkZorh efgykvksa dh ns[kHkky vkSj cPpksa ds Vhdkdj.k dk igyk lgkjk gksrs gSaA le; ij Vhdkdj.k ls vusd xaHkhj chekfj;ksa ls cpko laHko gSA vk'kk lg;ksfxuh vkSj vkaxuckM+h dk;ZdrkZ ?kj ?kj tkdj yksxksa dks LokLF; laca/kh tkudkjh nsrh gSaA tc leqnk; tkx:d gksrk gS vkSj miyC/k lsokvksa dk lgh ykHk mBkrk gS] rc gh LokLF; lwpdkadksa esa LFkk;h lq/kkj fn[kkbZ nsrk gSA"
+    },
+    {
+      "id": "hi-pb-11",
+      "topic": "environment",
+      "difficulty": "standard",
+      "text": "पेड़ धरती के सच्चे मित्र हैं। पेड़ हमें शुद्ध हवा, छाया, फल, लकड़ी और औषधियां देते हैं। पेड़ों की जड़ें भूमि को कटाव से बचाती हैं और वर्षा के पानी को धरती के भीतर जाने में सहायता करती हैं। पक्षियों और अनेक जीवों का घर भी पेड़ ही होते हैं। बढ़ते शहरों और सड़कों के कारण पेड़ों की संख्या घट रही है। हर व्यक्ति यदि वर्ष में कम से कम एक पेड़ लगाए और उसकी देखभाल करे, तो पर्यावरण को बड़ा लाभ मिल सकता है।",
+      "devlys": "isM+ /kjrh ds lPps fe= gSaA isM+ gesa 'kq) gok] Nk;k] Qy] ydM+h vkSj vkS\"kf/k;ka nsrs gSaA isM+ksa dh tM+sa Hkwfe dks dVko ls cpkrh gSa vkSj o\"kkZ ds ikuh dks /kjrh ds Hkhrj tkus esa lgk;rk djrh gSaA if{k;ksa vkSj vusd thoksa dk ?kj Hkh isM+ gh gksrs gSaA c<+rs 'kgjksa vkSj lM+dksa ds dkj.k isM+ksa dh la[;k ?kV jgh gSA gj O;fDr ;fn o\"kZ esa de ls de ,d isM+ yxk, vkSj mldh ns[kHkky djs] rks i;kZoj.k dks cM+k ykHk fey ldrk gSA"
+    },
+    {
+      "id": "hi-pb-12",
+      "topic": "environment",
+      "difficulty": "advanced",
+      "text": "ठोस कचरे का सुव्यवस्थित प्रबंधन आज के शहरों की बड़ी आवश्यकता है। घरों से निकलने वाले कचरे को गीले और सूखे कचरे में अलग अलग रखने से उसका निपटान आसान हो जाता है। गीले कचरे से खाद बनाई जा सकती है, जबकि कागज, धातु और प्लास्टिक जैसी सामग्री को दोबारा उपयोग के योग्य बनाया जा सकता है। एक बार उपयोग होने वाले प्लास्टिक का कम से कम प्रयोग, कपड़े के थैलों का चलन और खुले में कचरा न जलाने की आदत स्वच्छ पर्यावरण की दिशा में प्रभावी कदम हैं।",
+      "devlys": "Bksl dpjs dk lqO;ofLFkr izca/ku vkt ds 'kgjksa dh cM+h vko';drk gSA ?kjksa ls fudyus okys dpjs dks xhys vkSj lw[ks dpjs esa vyx vyx j[kus ls mldk fuiVku vklku gks tkrk gSA xhys dpjs ls [kkn cukbZ tk ldrh gS] tcfd dkxt] /kkrq vkSj IykfLVd tSlh lkexzh dks nksckjk mi;ksx ds ;ksX; cuk;k tk ldrk gSA ,d ckj mi;ksx gksus okys IykfLVd dk de ls de iz;ksx] diM+s ds FkSyksa dk pyu vkSj [kqys esa dpjk u tykus dh vknr LoPN i;kZoj.k dh fn'kk esa izHkkoh dne gSaA"
+    },
+    {
+      "id": "hi-pb-13",
+      "topic": "banking",
+      "difficulty": "standard",
+      "text": "बैंक में खाता खोलना आज हर परिवार के लिए आवश्यक हो गया है। बैंक में जमा धन सुरक्षित रहता है और उस पर ब्याज भी मिलता है। सरकारी योजनाओं की सहायता राशि, छात्रवृत्ति और पेंशन सीधे बैंक खाते में आती है। बैंक से किसान, छोटे व्यापारी और स्वयं सहायता समूह आसान शर्तों पर ऋण भी ले सकते हैं। खाता खोलते समय पहचान और पते के प्रमाण की आवश्यकता होती है। नियमित बचत की आदत कठिन समय में परिवार का सबसे बड़ा सहारा बनती है।",
+      "devlys": "cSad esa [kkrk [kksyuk vkt gj ifjokj ds fy, vko';d gks x;k gSA cSad esa tek /ku lqjf{kr jgrk gS vkSj ml ij C;kt Hkh feyrk gSA ljdkjh ;kstukvksa dh lgk;rk jkf'k] Nk=o`fRr vkSj isa'ku lh/ks cSad [kkrs esa vkrh gSA cSad ls fdlku] NksVs O;kikjh vkSj Lo;a lgk;rk lewg vklku 'krksZa ij _.k Hkh ys ldrs gSaA [kkrk [kksyrs le; igpku vkSj irs ds izek.k dh vko';drk gksrh gSA fu;fer cpr dh vknr dfBu le; esa ifjokj dk lcls cM+k lgkjk curh gSA"
+    },
+    {
+      "id": "hi-pb-14",
+      "topic": "banking",
+      "difficulty": "advanced",
+      "text": "डिजिटल बैंकिंग के विस्तार के साथ साइबर धोखाधड़ी के मामले भी सामने आ रहे हैं। ठग कभी पुरस्कार जीतने का लालच देकर तो कभी खाता बंद होने का डर दिखाकर लोगों से गोपनीय जानकारी हासिल करने का प्रयास करते हैं। यह समझना जरूरी है कि कोई भी बैंक फोन, संदेश या ईमेल के माध्यम से पिन, पासवर्ड अथवा एक बार उपयोग होने वाला कोड नहीं मांगता। संदिग्ध लिंक पर क्लिक न करना, मजबूत पासवर्ड रखना और किसी भी गड़बड़ी की तुरंत सूचना देना सुरक्षित बैंकिंग के मूल नियम हैं।",
+      "devlys": "fMftVy cSafdax ds foLrkj ds lkFk lkbcj /kks[kk/kM+h ds ekeys Hkh lkeus vk jgs gSaA Bx dHkh iqjLdkj thrus dk ykyp nsdj rks dHkh [kkrk can gksus dk Mj fn[kkdj yksxksa ls xksiuh; tkudkjh gkfly djus dk iz;kl djrs gSaA ;g le>uk t:jh gS fd dksbZ Hkh cSad Qksu] lans'k ;k bZesy ds ek/;e ls fiu] ikloMZ vFkok ,d ckj mi;ksx gksus okyk dksM ugha ekaxrkA lafnX/k fyad ij fDyd u djuk] etcwr ikloMZ j[kuk vkSj fdlh Hkh xM+cM+h dh rqjar lwpuk nsuk lqjf{kr cSafdax ds ewy fu;e gSaA"
+    },
+    {
+      "id": "hi-pb-15",
+      "topic": "tourism",
+      "difficulty": "standard",
+      "text": "राजस्थान अपने किलों, महलों, हवेलियों और रंगीन मेलों के लिए प्रसिद्ध है। जयपुर को गुलाबी नगर और उदयपुर को झीलों की नगरी के नाम से जाना जाता है। जैसलमेर के सुनहरे रेत के टीले और रेगिस्तान की सफारी पर्यटकों को विशेष रूप से आकर्षित करते हैं। माउंट आबू की ठंडी जलवायु गर्मियों में सैलानियों को राहत देती है। पर्यटन से होटल, परिवहन और हस्तशिल्प जैसे क्षेत्रों में बड़ी संख्या में लोगों को रोजगार मिलता है।",
+      "devlys": "jktLFkku vius fdyksa] egyksa] gosfy;ksa vkSj jaxhu esyksa ds fy, izfl) gSA t;iqj dks xqykch uxj vkSj mn;iqj dks >hyksa dh uxjh ds uke ls tkuk tkrk gSA tSlyesj ds lqugjs jsr ds Vhys vkSj jsfxLrku dh lQkjh i;ZVdksa dks fo'ks\"k :i ls vkdf\"kZr djrs gSaA ekmaV vkcw dh BaMh tyok;q xfeZ;ksa esa lSykfu;ksa dks jkgr nsrh gSA i;ZVu ls gksVy] ifjogu vkSj gLrf'kYi tSls {ks=ksa esa cM+h la[;k esa yksxksa dks jkstxkj feyrk gSA"
+    },
+    {
+      "id": "hi-pb-16",
+      "topic": "tourism",
+      "difficulty": "advanced",
+      "text": "धरोहर स्थलों का संरक्षण केवल सरकार का दायित्व नहीं, बल्कि प्रत्येक नागरिक और पर्यटक की साझा जिम्मेदारी है। ऐतिहासिक इमारतों की दीवारों पर नाम लिखना, स्मारकों के आसपास कचरा फैलाना और नाजुक भित्ति चित्रों को छूना उन्हें स्थायी क्षति पहुंचा सकता है। उत्तरदायी पर्यटन का अर्थ है स्थानीय संस्कृति का सम्मान करना, स्थानीय कारीगरों से सामान खरीदना और प्राकृतिक संसाधनों का संयमित उपयोग करना। ऐसा व्यवहार पर्यटन को लंबे समय तक स्थायी बनाता है और स्थानीय समुदाय को भी उसका उचित लाभ दिलाता है।",
+      "devlys": "/kjksgj LFkyksa dk laj{k.k dsoy ljdkj dk nkf;Ro ugha] cfYd izR;sd ukxfjd vkSj i;ZVd dh lk>k ftEesnkjh gSA ,sfrgkfld bekjrksa dh nhokjksa ij uke fy[kuk] Lekjdksa ds vklikl dpjk QSykuk vkSj uktqd fHkfRr fp=ksa dks Nwuk mUgsa LFkk;h {kfr igqapk ldrk gSA mRrjnk;h i;ZVu dk vFkZ gS LFkkuh; laLd`fr dk lEeku djuk] LFkkuh; dkjhxjksa ls lkeku [kjhnuk vkSj izkd`frd lalk/kuksa dk la;fer mi;ksx djukA ,slk O;ogkj i;ZVu dks yacs le; rd LFkk;h cukrk gS vkSj LFkkuh; leqnk; dks Hkh mldk mfpr ykHk fnykrk gSA"
+    },
+    {
+      "id": "hi-pb-17",
+      "topic": "women empowerment",
+      "difficulty": "standard",
+      "text": "महिलाओं को शिक्षा और रोजगार के समान अवसर देना किसी भी समाज की प्रगति के लिए आवश्यक है। स्वयं सहायता समूहों से जुड़कर गांवों की अनेक महिलाएं छोटी बचत से अपना रोजगार चला रही हैं। सिलाई, कढ़ाई, पशुपालन और खाद्य सामग्री बनाने जैसे कामों से उनकी आय बढ़ी है। आर्थिक रूप से सक्षम होने पर महिलाओं का आत्मविश्वास बढ़ता है और परिवार के निर्णयों में उनकी भागीदारी भी मजबूत होती है। शिक्षित और आत्मनिर्भर महिला पूरे परिवार की प्रगति का आधार बनती है।",
+      "devlys": "efgykvksa dks f'k{kk vkSj jkstxkj ds leku volj nsuk fdlh Hkh lekt dh izxfr ds fy, vko';d gSA Lo;a lgk;rk lewgksa ls tqM+dj xkaoksa dh vusd efgyk,a NksVh cpr ls viuk jkstxkj pyk jgh gSaA flykbZ] d<+kbZ] i'kqikyu vkSj [kk| lkexzh cukus tSls dkeksa ls mudh vk; c<+h gSA vkfFkZd :i ls l{ke gksus ij efgykvksa dk vkRefo'okl c<+rk gS vkSj ifjokj ds fu.kZ;ksa esa mudh Hkkxhnkjh Hkh etcwr gksrh gSA f'kf{kr vkSj vkRefuHkZj efgyk iwjs ifjokj dh izxfr dk vk/kkj curh gSA"
+    },
+    {
+      "id": "hi-pb-18",
+      "topic": "women empowerment",
+      "difficulty": "advanced",
+      "text": "स्थानीय स्वशासन संस्थाओं में महिलाओं के लिए आरक्षण ने ग्रामीण नेतृत्व की तस्वीर बदल दी है। पंचायतों में चुनी गई अनेक महिला प्रतिनिधियों ने पेयजल, स्वच्छता, विद्यालयों की स्थिति और पोषण जैसे विषयों को प्राथमिकता दी है। प्रारंभिक संकोच के बावजूद प्रशिक्षण और अनुभव के साथ उनकी निर्णय क्षमता निखरी है। इस परिवर्तन ने सिद्ध किया है कि अवसर, संसाधन और सामाजिक सहयोग मिलने पर महिलाएं सार्वजनिक जीवन में भी प्रभावशाली भूमिका निभा सकती हैं।",
+      "devlys": "LFkkuh; Lo'kklu laLFkkvksa esa efgykvksa ds fy, vkj{k.k us xzkeh.k usr`Ro dh rLohj cny nh gSA iapk;rksa esa pquh xbZ vusd efgyk izfrfuf/k;ksa us is;ty] LoPNrk] fo|ky;ksa dh fLFkfr vkSj iks\"k.k tSls fo\"k;ksa dks izkFkfedrk nh gSA izkjafHkd ladksp ds ckotwn izf'k{k.k vkSj vuqHko ds lkFk mudh fu.kZ; {kerk fu[kjh gSA bl ifjorZu us fl) fd;k gS fd volj] lalk/ku vkSj lkekftd lg;ksx feyus ij efgyk,a lkoZtfud thou esa Hkh izHkko'kkyh Hkwfedk fuHkk ldrh gSaA"
+    },
+    {
+      "id": "hi-pb-19",
+      "topic": "cooperative societies",
+      "difficulty": "standard",
+      "text": "सहकारिता का मूल विचार है कि सब मिलकर एक दूसरे की सहायता करें। गांवों में दुग्ध उत्पादक सहकारी समितियां पशुपालकों से दूध एकत्र करके उसे उचित मूल्य पर बेचने की व्यवस्था करती हैं। समिति से जुड़ने पर पशुपालकों को बिचौलियों से छुटकारा मिलता है और समय पर भुगतान भी होता है। सहकारी समितियां किसानों को खाद, बीज और ऋण उपलब्ध कराने में भी सहायता करती हैं। सहकारिता से छोटे उत्पादकों की सामूहिक शक्ति बढ़ती है।",
+      "devlys": "lgdkfjrk dk ewy fopkj gS fd lc feydj ,d nwljs dh lgk;rk djsaA xkaoksa esa nqX/k mRiknd lgdkjh lfefr;ka i'kqikydksa ls nw/k ,d= djds mls mfpr ewY; ij cspus dh O;oLFkk djrh gSaA lfefr ls tqM+us ij i'kqikydksa dks fcpkSfy;ksa ls NqVdkjk feyrk gS vkSj le; ij Hkqxrku Hkh gksrk gSA lgdkjh lfefr;ka fdlkuksa dks [kkn] cht vkSj _.k miyC/k djkus esa Hkh lgk;rk djrh gSaA lgdkfjrk ls NksVs mRikndksa dh lkewfgd 'kfDr c<+rh gSA"
+    },
+    {
+      "id": "hi-pb-20",
+      "topic": "cooperative societies",
+      "difficulty": "advanced",
+      "text": "किसी भी सहकारी संस्था की सफलता उसके सदस्यों की सक्रिय भागीदारी और लोकतांत्रिक कार्यप्रणाली पर निर्भर करती है। नियमित आम सभा, पारदर्शी लेखा, समय पर अंकेक्षण और निर्वाचित प्रबंध समिति की जवाबदेही ऐसी संस्थाओं की नींव होती है। जब सदस्य केवल लाभ लेने के बजाय निर्णय प्रक्रिया में भी रुचि लेते हैं, तब संस्था मजबूत बनती है। सहकारी बैंकों, विपणन समितियों और उपभोक्ता भंडारों ने ग्रामीण अर्थव्यवस्था को स्थिरता देने में उल्लेखनीय योगदान दिया है।",
+      "devlys": "fdlh Hkh lgdkjh laLFkk dh lQyrk mlds lnL;ksa dh lfdz; Hkkxhnkjh vkSj yksdrkaf=d dk;Ziz.kkyh ij fuHkZj djrh gSA fu;fer vke lHkk] ikjn'khZ ys[kk] le; ij vads{k.k vkSj fuokZfpr izca/k lfefr dh tokcnsgh ,slh laLFkkvksa dh uhao gksrh gSA tc lnL; dsoy ykHk ysus ds ctk; fu.kZ; izfdz;k esa Hkh #fp ysrs gSa] rc laLFkk etcwr curh gSA lgdkjh cSadksa] foi.ku lfefr;ksa vkSj miHkksDrk HkaMkjksa us xzkeh.k vFkZO;oLFkk dks fLFkjrk nsus esa mYys[kuh; ;ksxnku fn;k gSA"
+    },
+    {
+      "id": "hi-pb-21",
+      "topic": "sports",
+      "difficulty": "standard",
+      "text": "खेल शरीर को स्वस्थ और मन को प्रसन्न रखते हैं। खेलों से अनुशासन, धैर्य, टीम भावना और हार जीत को समान भाव से स्वीकार करने की सीख मिलती है। विद्यालयों में खेल के मैदान और नियमित खेल का समय होना चाहिए। ग्रामीण क्षेत्रों में खो खो, कुश्ती और दौड़ जैसे खेल बहुत लोकप्रिय हैं। सही प्रशिक्षण और सुविधाएं मिलें तो गांवों से भी अनेक प्रतिभाशाली खिलाड़ी आगे आ सकते हैं और प्रदेश का नाम रोशन कर सकते हैं।",
+      "devlys": "[ksy 'kjhj dks LoLFk vkSj eu dks izlUu j[krs gSaA [ksyksa ls vuq'kklu] /kS;Z] Vhe Hkkouk vkSj gkj thr dks leku Hkko ls Lohdkj djus dh lh[k feyrh gSA fo|ky;ksa esa [ksy ds eSnku vkSj fu;fer [ksy dk le; gksuk pkfg,A xzkeh.k {ks=ksa esa [kks [kks] dq'rh vkSj nkSM+ tSls [ksy cgqr yksdfiz; gSaA lgh izf'k{k.k vkSj lqfo/kk,a feysa rks xkaoksa ls Hkh vusd izfrHkk'kkyh f[kykM+h vkxs vk ldrs gSa vkSj izns'k dk uke jks'ku dj ldrs gSaA"
+    },
+    {
+      "id": "hi-pb-22",
+      "topic": "sports",
+      "difficulty": "advanced",
+      "text": "खेल प्रतिभाओं की पहचान जितनी जल्दी हो, उनके विकास की संभावना उतनी ही अधिक होती है। विद्यालय स्तर की प्रतियोगिताएं प्रतिभा की खोज का पहला मंच हैं। चयनित खिलाड़ियों को उन्नत प्रशिक्षण, संतुलित आहार, आधुनिक उपकरण और अनुभवी प्रशिक्षकों का मार्गदर्शन मिलना आवश्यक है। खेल केवल पदक जीतने का माध्यम नहीं हैं, बल्कि स्वस्थ जीवनशैली और सामाजिक एकता को भी बढ़ावा देते हैं। इसीलिए खेल अधोसंरचना में निवेश को मानव संसाधन विकास में निवेश के रूप में देखा जाना चाहिए।",
+      "devlys": "[ksy izfrHkkvksa dh igpku ftruh tYnh gks] muds fodkl dh laHkkouk mruh gh vf/kd gksrh gSA fo|ky; Lrj dh izfr;ksfxrk,a izfrHkk dh [kkst dk igyk eap gSaA p;fur f[kykfM+;ksa dks mUur izf'k{k.k] larqfyr vkgkj] vk/kqfud midj.k vkSj vuqHkoh izf'k{kdksa dk ekxZn'kZu feyuk vko';d gSA [ksy dsoy ind thrus dk ek/;e ugha gSa] cfYd LoLFk thou'kSyh vkSj lkekftd ,drk dks Hkh c<+kok nsrs gSaA blhfy, [ksy v/kkslajpuk esa fuos'k dks ekuo lalk/ku fodkl esa fuos'k ds :i esa ns[kk tkuk pkfg,A"
+    },
+    {
+      "id": "hi-pb-23",
+      "topic": "civic duty",
+      "difficulty": "standard",
+      "text": "एक अच्छे नागरिक के अधिकारों के साथ कुछ कर्तव्य भी होते हैं। नियमों का पालन करना, सार्वजनिक संपत्ति की रक्षा करना और अपने आसपास स्वच्छता बनाए रखना हर नागरिक का दायित्व है। चुनाव में मतदान करना लोकतंत्र को मजबूत बनाता है। सड़क पर यातायात नियमों का पालन करने से दुर्घटनाएं कम होती हैं। जरूरतमंद लोगों की सहायता करना और सभी धर्मों तथा भाषाओं का सम्मान करना भी अच्छे नागरिक की पहचान है।",
+      "devlys": ",d vPNs ukxfjd ds vf/kdkjksa ds lkFk dqN drZO; Hkh gksrs gSaA fu;eksa dk ikyu djuk] lkoZtfud laifRr dh j{kk djuk vkSj vius vklikl LoPNrk cuk, j[kuk gj ukxfjd dk nkf;Ro gSA pquko esa ernku djuk yksdra= dks etcwr cukrk gSA lM+d ij ;krk;kr fu;eksa dk ikyu djus ls nq?kZVuk,a de gksrh gSaA t:jrean yksxksa dh lgk;rk djuk vkSj lHkh /keksZa rFkk Hkk\"kkvksa dk lEeku djuk Hkh vPNs ukxfjd dh igpku gSA"
+    },
+    {
+      "id": "hi-pb-24",
+      "topic": "civic duty",
+      "difficulty": "advanced",
+      "text": "लोकतांत्रिक व्यवस्था में सजग नागरिक शासन की सबसे बड़ी शक्ति होते हैं। सूचना प्राप्त करने का अधिकार नागरिकों को सरकारी कामकाज से संबंधित जानकारी मांगने का अवसर देता है, जिससे प्रशासन में पारदर्शिता और जवाबदेही बढ़ती है। किंतु अधिकारों का उपयोग जिम्मेदारी के साथ होना चाहिए। तथ्यों की पुष्टि किए बिना अफवाह फैलाना, सार्वजनिक संपत्ति को क्षति पहुंचाना या नियमों की अनदेखी करना लोकतंत्र को कमजोर करता है। अधिकार और कर्तव्य का संतुलन ही सशक्त समाज की पहचान है।",
+      "devlys": "yksdrkaf=d O;oLFkk esa ltx ukxfjd 'kklu dh lcls cM+h 'kfDr gksrs gSaA lwpuk izkIr djus dk vf/kdkj ukxfjdksa dks ljdkjh dkedkt ls lacaf/kr tkudkjh ekaxus dk volj nsrk gS] ftlls iz'kklu esa ikjnf'kZrk vkSj tokcnsgh c<+rh gSA fdarq vf/kdkjksa dk mi;ksx ftEesnkjh ds lkFk gksuk pkfg,A rF;ksa dh iqf\"V fd, fcuk vQokg QSykuk] lkoZtfud laifRr dks {kfr igqapkuk ;k fu;eksa dh vuns[kh djuk yksdra= dks detksj djrk gSA vf/kdkj vkSj drZO; dk larqyu gh l'kDr lekt dh igpku gSA"
+    },
+    {
+      "id": "hi-pb-25",
+      "topic": "culture",
+      "difficulty": "standard",
+      "text": "राजस्थान की लोक संस्कृति अत्यंत समृद्ध और रंगीन है। घूमर और कालबेलिया जैसे लोक नृत्य, मांगणियार कलाकारों का संगीत और कठपुतली का खेल यहां की पहचान हैं। गणगौर और तीज जैसे त्योहार महिलाएं बड़े उत्साह से मनाती हैं। रंग बिरंगी पगड़ियां, लहरिया और बंधेज के कपड़े यहां के पहनावे को विशेष बनाते हैं। लोक गीतों में वीरता, प्रेम और प्रकृति के सुंदर चित्र देखने को मिलते हैं। मेलों और उत्सवों में यह संस्कृति जीवंत रूप में दिखाई देती है।",
+      "devlys": "jktLFkku dh yksd laLd`fr vR;ar le`) vkSj jaxhu gSA ?kwej vkSj dkycsfy;k tSls yksd u`R;] ekaxf.k;kj dykdkjksa dk laxhr vkSj dBiqryh dk [ksy ;gka dh igpku gSaA x.kxkSj vkSj rht tSls R;ksgkj efgyk,a cM+s mRlkg ls eukrh gSaA jax fcjaxh ixfM+;ka] ygfj;k vkSj ca/kst ds diM+s ;gka ds igukos dks fo'ks\"k cukrs gSaA yksd xhrksa esa ohjrk] izse vkSj izd`fr ds lqanj fp= ns[kus dks feyrs gSaA esyksa vkSj mRloksa esa ;g laLd`fr thoar :i esa fn[kkbZ nsrh gSA"
+    },
+    {
+      "id": "hi-pb-26",
+      "topic": "culture",
+      "difficulty": "advanced",
+      "text": "मेले और उत्सव ग्रामीण जीवन में केवल मनोरंजन के साधन नहीं, बल्कि सामाजिक और आर्थिक गतिविधियों के महत्वपूर्ण केंद्र भी हैं। पशु मेलों में दूर दूर से आए पशुपालक पशुओं का क्रय विक्रय करते हैं, वहीं कारीगर अपने हस्तनिर्मित उत्पादों के लिए नए खरीदार खोजते हैं। लोक कलाकारों को अपनी कला प्रदर्शित करने का मंच मिलता है और नई पीढ़ी अपनी परंपराओं से परिचित होती है। ऐसे आयोजन सांस्कृतिक निरंतरता बनाए रखने के साथ साथ स्थानीय अर्थव्यवस्था को भी गति प्रदान करते हैं।",
+      "devlys": "esys vkSj mRlo xzkeh.k thou esa dsoy euksjatu ds lk/ku ugha] cfYd lkekftd vkSj vkfFkZd xfrfof/k;ksa ds egRoiw.kZ dsanz Hkh gSaA i'kq esyksa esa nwj nwj ls vk, i'kqikyd i'kqvksa dk dz; fodz; djrs gSa] ogha dkjhxj vius gLrfufeZr mRiknksa ds fy, u, [kjhnkj [kkstrs gSaA yksd dykdkjksa dks viuh dyk iznf'kZr djus dk eap feyrk gS vkSj ubZ ih<+h viuh ijaijkvksa ls ifjfpr gksrh gSA ,sls vk;kstu lkaLd`frd fujarjrk cuk, j[kus ds lkFk lkFk LFkkuh; vFkZO;oLFkk dks Hkh xfr iznku djrs gSaA"
+    },
+    {
+      "id": "hi-pb-27",
+      "topic": "digital india",
+      "difficulty": "standard",
+      "text": "गांवों में इंटरनेट और स्मार्टफोन की पहुंच बढ़ने से जीवन के कई काम आसान हो गए हैं। किसान अब मोबाइल पर मौसम की जानकारी और मंडी के भाव देख सकते हैं। विद्यार्थी घर बैठे पढ़ाई से जुड़ी सामग्री प्राप्त कर सकते हैं। लोग वीडियो के माध्यम से दूर रहने वाले परिजनों से बात कर सकते हैं। डिजिटल साधनों का सुरक्षित और समझदारी भरा उपयोग सीखना आज हर व्यक्ति के लिए आवश्यक हो गया है।",
+      "devlys": "xkaoksa esa baVjusV vkSj LekVZQksu dh igqap c<+us ls thou ds dbZ dke vklku gks x, gSaA fdlku vc eksckby ij ekSle dh tkudkjh vkSj eaMh ds Hkko ns[k ldrs gSaA fo|kFkhZ ?kj cSBs i<+kbZ ls tqM+h lkexzh izkIr dj ldrs gSaA yksx ohfM;ks ds ek/;e ls nwj jgus okys ifjtuksa ls ckr dj ldrs gSaA fMftVy lk/kuksa dk lqjf{kr vkSj le>nkjh Hkjk mi;ksx lh[kuk vkt gj O;fDr ds fy, vko';d gks x;k gSA"
+    },
+    {
+      "id": "hi-pb-28",
+      "topic": "digital india",
+      "difficulty": "advanced",
+      "text": "डिजिटल युग में व्यक्तिगत जानकारी अत्यंत मूल्यवान संपत्ति बन गई है। मोबाइल अनुप्रयोगों और वेबसाइटों पर पंजीकरण करते समय लोग अक्सर बिना पढ़े अनुमति दे देते हैं, जिससे उनकी जानकारी का दुरुपयोग होने का खतरा रहता है। डिजिटल साक्षरता का अर्थ केवल उपकरण चलाना नहीं, बल्कि सूचना की विश्वसनीयता परखना, निजता की रक्षा करना और इंटरनेट पर जिम्मेदार व्यवहार करना भी है। विद्यालयों और पंचायत स्तर पर चलाए जाने वाले जागरूकता कार्यक्रम डिजिटल सुरक्षा की दिशा में उपयोगी सिद्ध हो सकते हैं।",
+      "devlys": "fMftVy ;qx esa O;fDrxr tkudkjh vR;ar ewY;oku laifRr cu xbZ gSA eksckby vuqiz;ksxksa vkSj osclkbVksa ij iathdj.k djrs le; yksx vDlj fcuk i<+s vuqefr ns nsrs gSa] ftlls mudh tkudkjh dk nq#i;ksx gksus dk [krjk jgrk gSA fMftVy lk{kjrk dk vFkZ dsoy midj.k pykuk ugha] cfYd lwpuk dh fo'oluh;rk ij[kuk] futrk dh j{kk djuk vkSj baVjusV ij ftEesnkj O;ogkj djuk Hkh gSA fo|ky;ksa vkSj iapk;r Lrj ij pyk, tkus okys tkx:drk dk;Zdze fMftVy lqj{kk dh fn'kk esa mi;ksxh fl) gks ldrs gSaA"
+    },
+    {
+      "id": "hi-pb-29",
+      "topic": "renewable energy",
+      "difficulty": "standard",
+      "text": "राजस्थान में वर्ष के अधिकांश दिनों में तेज धूप रहती है, इसलिए यहां सौर बिजली की बड़ी संभावनाएं हैं। घरों की छतों पर सौर पैनल लगाकर बिजली बनाई जा सकती है, जिससे बिजली के बिल में बचत होती है। खेतों में सूर्य की रोशनी से चलने वाले पंप किसानों को सिंचाई में सहायता देते हैं। सौर बिजली स्वच्छ है और इससे प्रदूषण नहीं फैलता। पवन चक्कियों से बनने वाली बिजली भी स्वच्छ शक्ति का एक अच्छा विकल्प है।",
+      "devlys": "jktLFkku esa o\"kZ ds vf/kdka'k fnuksa esa rst /kwi jgrh gS] blfy, ;gka lkSj fctyh dh cM+h laHkkouk,a gSaA ?kjksa dh Nrksa ij lkSj iSuy yxkdj fctyh cukbZ tk ldrh gS] ftlls fctyh ds fcy esa cpr gksrh gSA [ksrksa esa lw;Z dh jks'kuh ls pyus okys iai fdlkuksa dks flapkbZ esa lgk;rk nsrs gSaA lkSj fctyh LoPN gS vkSj blls iznw\"k.k ugha QSyrkA iou pfDd;ksa ls cuus okyh fctyh Hkh LoPN 'kfDr dk ,d vPNk fodYi gSA"
+    },
+    {
+      "id": "hi-pb-30",
+      "topic": "literature",
+      "difficulty": "standard",
+      "text": "साहित्य को समाज का दर्पण कहा जाता है। कहानियां, कविताएं, नाटक और निबंध हमें मनुष्य के सुख दुख, संघर्ष और आशाओं से परिचित कराते हैं। अच्छा साहित्य पढ़ने से भाषा समृद्ध होती है, कल्पना शक्ति बढ़ती है और सोचने का दायरा विस्तृत होता है। राजस्थानी लोक साहित्य में वीर गाथाएं, लोक कथाएं और कहावतें विशेष स्थान रखती हैं। पुस्तकालय में नियमित रूप से जाने की आदत विद्यार्थियों के व्यक्तित्व को निखारती है।",
+      "devlys": "lkfgR; dks lekt dk niZ.k dgk tkrk gSA dgkfu;ka] dfork,a] ukVd vkSj fuca/k gesa euq\"; ds lq[k nq[k] la?k\"kZ vkSj vk'kkvksa ls ifjfpr djkrs gSaA vPNk lkfgR; i<+us ls Hkk\"kk le`) gksrh gS] dYiuk 'kfDr c<+rh gS vkSj lkspus dk nk;jk foLr`r gksrk gSA jktLFkkuh yksd lkfgR; esa ohj xkFkk,a] yksd dFkk,a vkSj dgkorsa fo'ks\"k LFkku j[krh gSaA iqLrdky; esa fu;fer :i ls tkus dh vknr fo|kfFkZ;ksa ds O;fDrRo dks fu[kkjrh gSA"
+    }
+  ]
+}

@@ -1,0 +1,681 @@
+{
+  "slug": "rssb-2026-official-sample-word-hi",
+  "title": "Official sample questions — Hindi efficiency (Word 2013), RSSB 2026",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": 2026,
+  "paperNumber": 3,
+  "language": "hi",
+  "kind": "efficiency",
+  "application": "word",
+  "difficulty": "standard",
+  "paperType": "OfficialSample",
+  "authenticity": "VerifiedTranscription",
+  "source": "rssb-2026-sample-efficiency",
+  "authenticityNotes": "The five questions are transcribed word for word from the official \"Sample Questions for Computer Efficiency Test\" PDF on the RSSB mock-test portal (S4). That PDF does not include the document file or marks per question. The on-screen document is transcribed from the Word-2013 screenshot in the RSSB notice of 22-10-2026 (S1, page 6; low-resolution image, so minor spellings may differ) with the screenshot's formatting removed. Marks (1 per question) and the qualifying threshold are the app's assumption, not official.",
+  "durationSeconds": 600,
+  "maxMarks": 5,
+  "qualifyingMarks": 1.8,
+  "questions": 5,
+  "published": true,
+  "active": true,
+  "document": {
+    "settings": {
+      "page": {
+        "size": "A4",
+        "orientation": "portrait",
+        "margins": {
+          "top": 72,
+          "bottom": 72,
+          "left": 72,
+          "right": 72
+        }
+      },
+      "header": {
+        "text": "",
+        "align": "left"
+      },
+      "footer": {
+        "text": "",
+        "align": "left"
+      },
+      "defaults": {
+        "fontSize": 12,
+        "fontFamily": "Mangal"
+      }
+    },
+    "doc": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {
+            "blockId": "h1",
+            "align": "left"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Hindi Efficiency Test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "attrs": {
+            "blockId": "p1",
+            "align": "justify"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "अब उनकी कहानी प्रत्येक व्यक्ति जानता है कम उम्र में उनकी शादी एक बड़े उम्र के आदमी से कर दी गई। अन्ततः उन्होने प्रताड़ना से भरी अपनी वैवाहिक जिंदगी से बाहर आने का निर्णय किया और अपने बच्चों के साथ दिल्ली पहुंच गई वहां उन्हे मुन्शी प्रेमचन्द के नाती के यहां काम मिला।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "attrs": {
+            "blockId": "p2",
+            "align": "justify"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "उन्हे पुस्तकालय की साफ सफाई के दौरान धूल फांकती महाश्वेता देवी और तसलीमा नसरीन की पुस्तकों को पुस्तकालय की नौकरी के दौरान देखने का अवसर मिला। पुस्तकालय की इस कार्यशैली में उन्हे पढने के लिए प्रोत्साहित किया।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "attrs": {
+            "blockId": "p3",
+            "align": "justify"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "अब वे कलकत्ता में यौनकर्मियों के बच्चों को पढाती हैं। वे उन्हे बांगला और हिन्दी सिखाती हैं। बच्चो की माताऐं भी उन्हे अपने जीवन की प्रताड़ना भरी कहानियां सुनाती हैं और बच्चो को आगे बढाने के लिए सलाह और मार्गदर्शन मांगती हैं।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "attrs": {
+            "blockId": "p4",
+            "align": "justify"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "अब वह बहुत ही अच्छा तथा सुकून का जीवन व्यतीत कर रही हैं। परोपकार के भाव से किया गया प्रत्येक कार्य आत्मसंतोष प्रदान करता है तथा उनके जीवन से हम सबको प्रेरणा लेनी चाहिए।"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "attrs": {
+            "blockId": "t1",
+            "align": "left",
+            "borderStyle": "single",
+            "borderScope": "all",
+            "borderColor": "#000000"
+          },
+          "content": [
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "क्रम संख्या"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "शहर का नाम"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "पुस्तकालयों की अनुमानित संख्या"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "पुस्तकालयों में रखी पुस्तकों की अनुमानित संख्या"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "1."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "दिल्ली"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "1000"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "1000000"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "2."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "जयपुर"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "50"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "500000"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "3."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "मुम्बई"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "550"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "750000"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "content": [
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "4."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "कलकत्ता"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableCell",
+                  "attrs": {
+                    "background": null,
+                    "vAlign": "top"
+                  },
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "align": "left"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "600000"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "code": "1",
+      "order": 1,
+      "instruction": "पहले पैराग्राफ को अंडरलाइन करे ।",
+      "instructionEn": "Underline the first paragraph.",
+      "marks": 1,
+      "skill": "word.font.underline",
+      "checks": [
+        {
+          "kind": "run",
+          "target": {
+            "block": "p1"
+          },
+          "prop": "underline",
+          "value": {
+            "anyOf": [
+              "single",
+              "double",
+              "thick",
+              "dotted",
+              "dash",
+              "wave",
+              "words"
+            ]
+          },
+          "label": "Paragraph 1 underlined"
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "order": 2,
+      "instruction": "तृतीय पैराग्राफ को इटैलिक फॉन्ट इफेक्ट करे ।",
+      "instructionEn": "Apply the italic font effect to the third paragraph.",
+      "marks": 1,
+      "skill": "word.font.italic",
+      "checks": [
+        {
+          "kind": "run",
+          "target": {
+            "block": "p3"
+          },
+          "prop": "italic",
+          "value": true,
+          "label": "Paragraph 3 italic"
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "order": 3,
+      "instruction": "आखरी पैराग्राफ को बोल्ड इफेक्ट करे ।",
+      "instructionEn": "Apply bold to the last paragraph.",
+      "marks": 1,
+      "skill": "word.font.bold",
+      "checks": [
+        {
+          "kind": "run",
+          "target": {
+            "block": "p4"
+          },
+          "prop": "bold",
+          "value": true,
+          "label": "Last paragraph bold"
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "order": 4,
+      "instruction": "द्वितीय पैराग्राफ की फॉण्ट साइज 13pt करे ।",
+      "instructionEn": "Set the font size of the second paragraph to 13 pt.",
+      "marks": 1,
+      "skill": "word.font.size",
+      "checks": [
+        {
+          "kind": "run",
+          "target": {
+            "block": "p2"
+          },
+          "prop": "fontSize",
+          "value": 13,
+          "label": "Paragraph 2 at 13 pt"
+        }
+      ]
+    },
+    {
+      "code": "5",
+      "order": 5,
+      "instruction": "पहले पैराग्राफ को सेंटर एलाइन करे ।",
+      "instructionEn": "Centre-align the first paragraph.",
+      "marks": 1,
+      "skill": "word.para.align",
+      "checks": [
+        {
+          "kind": "para",
+          "target": {
+            "block": "p1"
+          },
+          "prop": "align",
+          "value": "center",
+          "label": "Paragraph 1 centred"
+        }
+      ]
+    }
+  ]
+}

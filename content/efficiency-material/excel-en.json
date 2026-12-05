@@ -1,0 +1,185 @@
+{
+  "authenticity": "PracticeExercise",
+  "source": "Original text written for this application",
+  "items": [
+    {
+      "id": "xl-01",
+      "title": "Half-Yearly Examination Marks",
+      "headers": ["Roll No", "Student Name", "City", "Hindi", "English", "Maths"],
+      "columnTypes": ["text", "text", "text", "number", "number", "number"],
+      "rows": [
+        ["R101", "rAVI kumar", "Jaipur", 78, 65, 82],
+        ["R102", "SUNITA devi", "Ajmer", 84, 72, 69],
+        ["R103", "Mohan Lal", "Kota", 56, 61, 74],
+        ["R104", "priya sharma", "Udaipur", 91, 88, 95],
+        ["R105", "AMIT SINGH", "Jodhpur", 67, 59, 48],
+        ["R106", "Neha Meena", "Bikaner", 73, 80, 77],
+        ["R107", "kailash CHAND", "Alwar", 62, 54, 66]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [3, 4, 5],
+      "ratioPair": null
+    },
+    {
+      "id": "xl-02",
+      "title": "Quarterly Sales by Region (Rupees in Lakh)",
+      "headers": ["Code", "Region", "Sales Executive", "Q1 Sales", "Q2 Sales"],
+      "columnTypes": ["text", "text", "text", "number", "number"],
+      "rows": [
+        ["S01", "North", "deepak JOSHI", 12.5, 14.2],
+        ["S02", "South", "Kavita Rao", 10.8, 11.6],
+        ["S03", "East", "ANIL VERMA", 9.4, 12.1],
+        ["S04", "West", "meena gupta", 15.3, 13.9],
+        ["S05", "Central", "Rajesh Yadav", 11.7, 12.8],
+        ["S06", "North-East", "pooja SAINI", 8.6, 9.9]
+      ],
+      "textColumnForCaseTasks": 2,
+      "numericColumns": [3, 4],
+      "ratioPair": null
+    },
+    {
+      "id": "xl-03",
+      "title": "Official Vehicle Trip Register",
+      "headers": ["Trip ID", "Driver Name", "Route", "Distance (km)", "Time (hours)"],
+      "columnTypes": ["text", "text", "text", "number", "number"],
+      "rows": [
+        ["T01", "suresh KUMAR", "Jaipur to Ajmer", 135, 2.5],
+        ["T02", "Ramesh Choudhary", "Jodhpur to Bikaner", 252, 4.5],
+        ["T03", "MAHESH PRAJAPAT", "Kota to Bundi", 36, 0.8],
+        ["T04", "dinesh meena", "Udaipur to Chittorgarh", 116, 2],
+        ["T05", "Vikram Singh", "Jaipur to Alwar", 150, 3],
+        ["T06", "gopal SHARMA", "Ajmer to Pushkar", 15, 0.5],
+        ["T07", "Harish Jain", "Bikaner to Jaisalmer", 330, 6]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [3, 4],
+      "ratioPair": [3, 4]
+    },
+    {
+      "id": "xl-04",
+      "title": "Monthly Household Expenses (Rupees)",
+      "headers": ["S.No", "Expense Head", "January", "February", "March"],
+      "columnTypes": ["text", "text", "number", "number", "number"],
+      "rows": [
+        ["E1", "house RENT", 8500, 8500, 8500],
+        ["E2", "ELECTRICITY bill", 1240.5, 1185, 1420.5],
+        ["E3", "groceries", 6350, 5980, 6725],
+        ["E4", "School Fees", 2500, 2500, 2500],
+        ["E5", "mobile RECHARGE", 399, 399, 449],
+        ["E6", "Transport", 1850, 1620, 2010],
+        ["E7", "MEDICINES", 640.5, 385, 920]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [2, 3, 4],
+      "ratioPair": null
+    },
+    {
+      "id": "xl-05",
+      "title": "Office Stationery Inventory",
+      "headers": ["Item Code", "Item Name", "Quantity", "Unit Price"],
+      "columnTypes": ["text", "text", "number", "number"],
+      "rows": [
+        ["P101", "a4 PAPER ream", 40, 245.5],
+        ["P102", "BLUE PEN", 250, 8.5],
+        ["P103", "stapler", 18, 95],
+        ["P104", "File Folder", 120, 22],
+        ["P105", "printer TONER", 6, 1850],
+        ["P106", "WHITEBOARD marker", 48, 35],
+        ["P107", "Glue Stick", 60, 18.5],
+        ["P108", "attendance register", 25, 110]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [2, 3],
+      "ratioPair": null
+    },
+    {
+      "id": "xl-06",
+      "title": "Employee Salary Components (Rupees)",
+      "headers": ["Emp ID", "Employee Name", "Designation", "Basic Pay", "HRA", "DA"],
+      "columnTypes": ["text", "text", "text", "number", "number", "number"],
+      "rows": [
+        ["E201", "anita SHARMA", "Clerk", 25500, 2550, 13260],
+        ["E202", "RAKESH MEENA", "Junior Assistant", 26800, 2680, 13936],
+        ["E203", "Sanjay Gupta", "Accountant", 35400, 3540, 18408],
+        ["E204", "pushpa kanwar", "Clerk", 24800, 2480, 12896],
+        ["E205", "Imran Khan", "Stenographer", 29200, 2920, 15184],
+        ["E206", "LAXMI narayan", "Office Assistant", 33100, 3310, 17212],
+        ["E207", "Hemant Jangid", "Data Entry Operator", 23700, 2370, 12324]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [3, 4, 5],
+      "ratioPair": null
+    },
+    {
+      "id": "xl-07",
+      "title": "Monthly Rainfall by District (mm)",
+      "headers": ["Code", "District", "June", "July", "August"],
+      "columnTypes": ["text", "text", "number", "number", "number"],
+      "rows": [
+        ["D01", "JAISALMER", 12.4, 58.6, 47.2],
+        ["D02", "barmer", 18.9, 76.3, 61.5],
+        ["D03", "Jodhpur", 22.5, 98.4, 84.1],
+        ["D04", "bikaner", 20.1, 85.7, 69.8],
+        ["D05", "AJMER", 41.6, 168.2, 155.4],
+        ["D06", "Udaipur", 64.3, 245.8, 220.6],
+        ["D07", "kota", 72.8, 290.4, 265.3]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [2, 3, 4],
+      "ratioPair": null
+    },
+    {
+      "id": "xl-08",
+      "title": "Vehicle Fuel Consumption Record",
+      "headers": ["Vehicle ID", "Driver", "Vehicle Type", "Distance (km)", "Fuel (litres)"],
+      "columnTypes": ["text", "text", "text", "number", "number"],
+      "rows": [
+        ["V101", "naresh KUMAWAT", "Jeep", 420, 28],
+        ["V102", "SHYAM LAL", "Bus", 615, 123],
+        ["V103", "Arjun Rathore", "Car", 380, 22.5],
+        ["V104", "bhanwar singh", "Truck", 540, 135],
+        ["V105", "Mukesh Bairwa", "Jeep", 295, 19],
+        ["V106", "GIRDHARI lal", "Mini Bus", 350, 50]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [3, 4],
+      "ratioPair": [3, 4]
+    },
+    {
+      "id": "xl-09",
+      "title": "Dairy Cooperative Daily Milk Collection",
+      "headers": ["Member ID", "Member Name", "Village", "Milk (litres)", "Fat (%)", "Rate per Litre"],
+      "columnTypes": ["text", "text", "text", "number", "number", "number"],
+      "rows": [
+        ["M01", "kamla DEVI", "Chomu", 12.5, 6.2, 42],
+        ["M02", "BHAGIRATH RAM", "Kalwad", 18, 5.8, 40],
+        ["M03", "Santosh Jat", "Bassi", 9.5, 6.5, 44],
+        ["M04", "radha bai", "Chomu", 15, 6.1, 42],
+        ["M05", "Prakash Gurjar", "Kalwad", 21.5, 5.6, 39],
+        ["M06", "MOHINI kanwar", "Bassi", 11, 6.8, 45],
+        ["M07", "Ganpat Lal", "Chaksu", 14.5, 6, 41]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [3, 4, 5],
+      "ratioPair": null
+    },
+    {
+      "id": "xl-10",
+      "title": "Weekly Visitors at Heritage Sites",
+      "headers": ["Site Code", "Monument", "City", "Indian Visitors", "Foreign Visitors"],
+      "columnTypes": ["text", "text", "text", "number", "number"],
+      "rows": [
+        ["H01", "AMBER FORT", "Jaipur", 18450, 3260],
+        ["H02", "mehrangarh fort", "Jodhpur", 12870, 2915],
+        ["H03", "City Palace", "Udaipur", 9640, 2480],
+        ["H04", "jaisalmer FORT", "Jaisalmer", 7325, 2105],
+        ["H05", "Junagarh Fort", "Bikaner", 5480, 960],
+        ["H06", "CHITTORGARH fort", "Chittorgarh", 6215, 840],
+        ["H07", "hawa mahal", "Jaipur", 15730, 2875]
+      ],
+      "textColumnForCaseTasks": 1,
+      "numericColumns": [3, 4],
+      "ratioPair": null
+    }
+  ]
+}
