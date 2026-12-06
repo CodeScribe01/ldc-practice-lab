@@ -1,0 +1,464 @@
+[
+  {
+    "id": 48,
+    "code": "excel.align.horizontal",
+    "application": "excel",
+    "name": "Horizontal alignment",
+    "nameHi": "हॉरिजॉन्टल एलाइनमेंट"
+  },
+  {
+    "id": 50,
+    "code": "excel.align.indent",
+    "application": "excel",
+    "name": "Indent",
+    "nameHi": "इंडेंट"
+  },
+  {
+    "id": 49,
+    "code": "excel.align.vertical",
+    "application": "excel",
+    "name": "Vertical alignment",
+    "nameHi": "वर्टिकल एलाइनमेंट"
+  },
+  {
+    "id": 47,
+    "code": "excel.borders",
+    "application": "excel",
+    "name": "Cell borders",
+    "nameHi": "सेल बॉर्डर"
+  },
+  {
+    "id": 66,
+    "code": "excel.dimensions",
+    "application": "excel",
+    "name": "Column width / row height",
+    "nameHi": "कॉलम चौड़ाई / रो ऊंचाई"
+  },
+  {
+    "id": 46,
+    "code": "excel.fill",
+    "application": "excel",
+    "name": "Cell fill colour",
+    "nameHi": "सेल फिल कलर"
+  },
+  {
+    "id": 58,
+    "code": "excel.fillHandle",
+    "application": "excel",
+    "name": "Fill handle",
+    "nameHi": "फिल हैंडल"
+  },
+  {
+    "id": 37,
+    "code": "excel.font.bold",
+    "application": "excel",
+    "name": "Bold",
+    "nameHi": "बोल्ड"
+  },
+  {
+    "id": 42,
+    "code": "excel.font.color",
+    "application": "excel",
+    "name": "Font colour",
+    "nameHi": "फॉन्ट कलर"
+  },
+  {
+    "id": 40,
+    "code": "excel.font.doubleUnderline",
+    "application": "excel",
+    "name": "Double underline",
+    "nameHi": "डबल अंडरलाइन"
+  },
+  {
+    "id": 38,
+    "code": "excel.font.italic",
+    "application": "excel",
+    "name": "Italic",
+    "nameHi": "इटैलिक"
+  },
+  {
+    "id": 41,
+    "code": "excel.font.size",
+    "application": "excel",
+    "name": "Font size",
+    "nameHi": "फॉन्ट साइज"
+  },
+  {
+    "id": 45,
+    "code": "excel.font.strike",
+    "application": "excel",
+    "name": "Strikethrough",
+    "nameHi": "स्ट्राइकथ्रू"
+  },
+  {
+    "id": 43,
+    "code": "excel.font.subscript",
+    "application": "excel",
+    "name": "Subscript",
+    "nameHi": "सबस्क्रिप्ट"
+  },
+  {
+    "id": 44,
+    "code": "excel.font.superscript",
+    "application": "excel",
+    "name": "Superscript",
+    "nameHi": "सुपरस्क्रिप्ट"
+  },
+  {
+    "id": 39,
+    "code": "excel.font.underline",
+    "application": "excel",
+    "name": "Underline",
+    "nameHi": "अंडरलाइन"
+  },
+  {
+    "id": 52,
+    "code": "excel.formula.basic",
+    "application": "excel",
+    "name": "Arithmetic formulas",
+    "nameHi": "अंकगणितीय फॉर्मूला"
+  },
+  {
+    "id": 54,
+    "code": "excel.function.average",
+    "application": "excel",
+    "name": "AVERAGE function",
+    "nameHi": "AVERAGE फंक्शन"
+  },
+  {
+    "id": 55,
+    "code": "excel.function.max",
+    "application": "excel",
+    "name": "MAX function",
+    "nameHi": "MAX फंक्शन"
+  },
+  {
+    "id": 56,
+    "code": "excel.function.min",
+    "application": "excel",
+    "name": "MIN function",
+    "nameHi": "MIN फंक्शन"
+  },
+  {
+    "id": 53,
+    "code": "excel.function.sum",
+    "application": "excel",
+    "name": "SUM function",
+    "nameHi": "SUM फंक्शन"
+  },
+  {
+    "id": 57,
+    "code": "excel.function.text",
+    "application": "excel",
+    "name": "LOWER / UPPER / PROPER",
+    "nameHi": "LOWER / UPPER / PROPER"
+  },
+  {
+    "id": 51,
+    "code": "excel.numberFormat",
+    "application": "excel",
+    "name": "Number format",
+    "nameHi": "नंबर फॉर्मेट"
+  },
+  {
+    "id": 64,
+    "code": "excel.page.headerFooter",
+    "application": "excel",
+    "name": "Header and footer",
+    "nameHi": "हेडर एवं फुटर"
+  },
+  {
+    "id": 63,
+    "code": "excel.page.margins",
+    "application": "excel",
+    "name": "Page margins",
+    "nameHi": "पेज मार्जिन"
+  },
+  {
+    "id": 62,
+    "code": "excel.page.orientation",
+    "application": "excel",
+    "name": "Page orientation",
+    "nameHi": "पेज ओरिएंटेशन"
+  },
+  {
+    "id": 65,
+    "code": "excel.page.pageNumber",
+    "application": "excel",
+    "name": "Page number",
+    "nameHi": "पेज नंबर"
+  },
+  {
+    "id": 36,
+    "code": "excel.select.range",
+    "application": "excel",
+    "name": "Selecting cells and ranges",
+    "nameHi": "सेल एवं रेंज चयन"
+  },
+  {
+    "id": 60,
+    "code": "excel.sheet.gridlines",
+    "application": "excel",
+    "name": "Gridlines",
+    "nameHi": "ग्रिडलाइन्स"
+  },
+  {
+    "id": 59,
+    "code": "excel.sheet.rename",
+    "application": "excel",
+    "name": "Rename worksheet",
+    "nameHi": "वर्कशीट का नाम बदलना"
+  },
+  {
+    "id": 61,
+    "code": "excel.sheet.zoom",
+    "application": "excel",
+    "name": "Zoom",
+    "nameHi": "ज़ूम"
+  },
+  {
+    "id": 35,
+    "code": "word.edit.replace",
+    "application": "word",
+    "name": "Find and replace",
+    "nameHi": "फाइंड एवं रिप्लेस"
+  },
+  {
+    "id": 2,
+    "code": "word.font.bold",
+    "application": "word",
+    "name": "Bold",
+    "nameHi": "बोल्ड"
+  },
+  {
+    "id": 14,
+    "code": "word.font.clear",
+    "application": "word",
+    "name": "Clear formatting",
+    "nameHi": "फॉर्मेटिंग हटाना"
+  },
+  {
+    "id": 9,
+    "code": "word.font.color",
+    "application": "word",
+    "name": "Font colour",
+    "nameHi": "फॉन्ट कलर"
+  },
+  {
+    "id": 7,
+    "code": "word.font.doubleStrike",
+    "application": "word",
+    "name": "Double strikethrough",
+    "nameHi": "डबल स्ट्राइकथ्रू"
+  },
+  {
+    "id": 5,
+    "code": "word.font.doubleUnderline",
+    "application": "word",
+    "name": "Double underline",
+    "nameHi": "डबल अंडरलाइन"
+  },
+  {
+    "id": 13,
+    "code": "word.font.highlight",
+    "application": "word",
+    "name": "Text highlight",
+    "nameHi": "हाइलाइट"
+  },
+  {
+    "id": 3,
+    "code": "word.font.italic",
+    "application": "word",
+    "name": "Italic",
+    "nameHi": "इटैलिक"
+  },
+  {
+    "id": 12,
+    "code": "word.font.shadow",
+    "application": "word",
+    "name": "Shadow effect",
+    "nameHi": "शैडो इफेक्ट"
+  },
+  {
+    "id": 8,
+    "code": "word.font.size",
+    "application": "word",
+    "name": "Font size",
+    "nameHi": "फॉन्ट साइज"
+  },
+  {
+    "id": 6,
+    "code": "word.font.strike",
+    "application": "word",
+    "name": "Strikethrough",
+    "nameHi": "स्ट्राइकथ्रू"
+  },
+  {
+    "id": 10,
+    "code": "word.font.subscript",
+    "application": "word",
+    "name": "Subscript",
+    "nameHi": "सबस्क्रिप्ट"
+  },
+  {
+    "id": 11,
+    "code": "word.font.superscript",
+    "application": "word",
+    "name": "Superscript",
+    "nameHi": "सुपरस्क्रिप्ट"
+  },
+  {
+    "id": 4,
+    "code": "word.font.underline",
+    "application": "word",
+    "name": "Underline",
+    "nameHi": "अंडरलाइन"
+  },
+  {
+    "id": 27,
+    "code": "word.footer.text",
+    "application": "word",
+    "name": "Footer",
+    "nameHi": "फुटर"
+  },
+  {
+    "id": 26,
+    "code": "word.header.text",
+    "application": "word",
+    "name": "Header",
+    "nameHi": "हेडर"
+  },
+  {
+    "id": 25,
+    "code": "word.page.border",
+    "application": "word",
+    "name": "Page border",
+    "nameHi": "पेज बॉर्डर"
+  },
+  {
+    "id": 24,
+    "code": "word.page.color",
+    "application": "word",
+    "name": "Page colour",
+    "nameHi": "पेज कलर"
+  },
+  {
+    "id": 23,
+    "code": "word.page.margins",
+    "application": "word",
+    "name": "Page margins",
+    "nameHi": "पेज मार्जिन"
+  },
+  {
+    "id": 22,
+    "code": "word.page.orientation",
+    "application": "word",
+    "name": "Page orientation",
+    "nameHi": "पेज ओरिएंटेशन"
+  },
+  {
+    "id": 21,
+    "code": "word.page.size",
+    "application": "word",
+    "name": "Page size",
+    "nameHi": "पेज साइज"
+  },
+  {
+    "id": 28,
+    "code": "word.pageNumber",
+    "application": "word",
+    "name": "Page number",
+    "nameHi": "पेज नंबर"
+  },
+  {
+    "id": 15,
+    "code": "word.para.align",
+    "application": "word",
+    "name": "Paragraph alignment",
+    "nameHi": "पैराग्राफ एलाइनमेंट"
+  },
+  {
+    "id": 16,
+    "code": "word.para.firstLineIndent",
+    "application": "word",
+    "name": "First-line indent",
+    "nameHi": "फर्स्ट लाइन इंडेंट"
+  },
+  {
+    "id": 17,
+    "code": "word.para.leftIndent",
+    "application": "word",
+    "name": "Left indent",
+    "nameHi": "लेफ्ट इंडेंट"
+  },
+  {
+    "id": 19,
+    "code": "word.para.lineSpacing",
+    "application": "word",
+    "name": "Line spacing",
+    "nameHi": "लाइन स्पेसिंग"
+  },
+  {
+    "id": 18,
+    "code": "word.para.rightIndent",
+    "application": "word",
+    "name": "Right indent",
+    "nameHi": "राइट इंडेंट"
+  },
+  {
+    "id": 20,
+    "code": "word.para.spacing",
+    "application": "word",
+    "name": "Paragraph spacing",
+    "nameHi": "पैराग्राफ स्पेसिंग"
+  },
+  {
+    "id": 1,
+    "code": "word.select.text",
+    "application": "word",
+    "name": "Selecting text",
+    "nameHi": "टेक्स्ट चयन"
+  },
+  {
+    "id": 30,
+    "code": "word.table.align",
+    "application": "word",
+    "name": "Table alignment",
+    "nameHi": "टेबल एलाइनमेंट"
+  },
+  {
+    "id": 32,
+    "code": "word.table.borders",
+    "application": "word",
+    "name": "Table borders",
+    "nameHi": "टेबल बॉर्डर"
+  },
+  {
+    "id": 31,
+    "code": "word.table.fontSize",
+    "application": "word",
+    "name": "Table font size",
+    "nameHi": "टेबल फॉन्ट साइज"
+  },
+  {
+    "id": 34,
+    "code": "word.table.removeShading",
+    "application": "word",
+    "name": "Remove table shading",
+    "nameHi": "टेबल शेडिंग हटाना"
+  },
+  {
+    "id": 29,
+    "code": "word.table.select",
+    "application": "word",
+    "name": "Table row/column formatting",
+    "nameHi": "टेबल रो/कॉलम फॉर्मेटिंग"
+  },
+  {
+    "id": 33,
+    "code": "word.table.shading",
+    "application": "word",
+    "name": "Table shading",
+    "nameHi": "टेबल शेडिंग"
+  }
+]

@@ -1,0 +1,256 @@
+{
+  "slug": "rssb-2026-official-sample-excel-en",
+  "title": "Official sample questions — English efficiency (Excel 2013), RSSB 2026",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": 2026,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 4,
+  "language": "en",
+  "kind": "efficiency",
+  "application": "excel",
+  "difficulty": "standard",
+  "paperType": "OfficialSample",
+  "authenticity": "VerifiedTranscription",
+  "authenticityNotes": "The four questions are transcribed word for word from the official \"Sample Questions for Computer Efficiency Test\" PDF on the RSSB mock-test portal (S4). The PDF does not include the worksheet, so the worksheet below (names and scores) was CONSTRUCTED BY THIS APP to fit the questions; it is not official data. Marks and the qualifying threshold are the app's assumption.",
+  "durationSeconds": 600,
+  "maxMarks": 5,
+  "qualifyingMarks": 1.8,
+  "source": "rssb-2026-sample-efficiency",
+  "published": true,
+  "active": true,
+  "spreadsheet": {
+    "sheets": [
+      {
+        "name": "Sheet1",
+        "cells": {
+          "A1": {
+            "v": "Roll No"
+          },
+          "B1": {
+            "v": "Name"
+          },
+          "C1": {
+            "v": "Sub-1"
+          },
+          "D1": {
+            "v": "Sub-2"
+          },
+          "E1": {
+            "v": "Total Score"
+          },
+          "A2": {
+            "v": "R-01"
+          },
+          "B2": {
+            "v": "Anita Sharma"
+          },
+          "C2": {
+            "v": 64
+          },
+          "D2": {
+            "v": 71
+          },
+          "A3": {
+            "v": "R-02"
+          },
+          "B3": {
+            "v": "Bhanu Pratap"
+          },
+          "C3": {
+            "v": 58
+          },
+          "D3": {
+            "v": 66
+          },
+          "A4": {
+            "v": "R-03"
+          },
+          "B4": {
+            "v": "Chetan Meena"
+          },
+          "C4": {
+            "v": 72
+          },
+          "D4": {
+            "v": 69
+          },
+          "A5": {
+            "v": "R-04"
+          },
+          "B5": {
+            "v": "Deepa Saini"
+          },
+          "C5": {
+            "v": 81
+          },
+          "D5": {
+            "v": 77
+          },
+          "A6": {
+            "v": "R-05"
+          },
+          "B6": {
+            "v": "Farhan Khan"
+          },
+          "C6": {
+            "v": 49
+          },
+          "D6": {
+            "v": 62
+          },
+          "A7": {
+            "v": "R-06"
+          },
+          "B7": {
+            "v": "Gita Choudhary"
+          },
+          "C7": {
+            "v": 90
+          },
+          "D7": {
+            "v": 85
+          }
+        },
+        "colWidths": {
+          "B": 16,
+          "E": 12
+        },
+        "rowHeights": {},
+        "showGridlines": true,
+        "zoom": 100,
+        "page": {
+          "orientation": "portrait",
+          "size": "A4",
+          "margins": {
+            "top": 0.75,
+            "bottom": 0.75,
+            "left": 0.7,
+            "right": 0.7,
+            "header": 0.3,
+            "footer": 0.3
+          },
+          "header": {
+            "left": "",
+            "center": "",
+            "right": ""
+          },
+          "footer": {
+            "left": "",
+            "center": "",
+            "right": ""
+          }
+        }
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "code": "1",
+      "order": 1,
+      "instruction": "Calculate total score on \"Total Score\" column of Sub-1 and Sub-2 columns using appropriate formula/ function.",
+      "instructionEn": null,
+      "marks": 2,
+      "skill": "excel.formula.basic",
+      "scoring": "perCheck",
+      "checks": [
+        {
+          "kind": "formula",
+          "range": "E2:E7",
+          "patterns": [
+            "=C2+D2",
+            "=D2+C2",
+            "=SUM(C2:D2)",
+            "=SUM(C2,D2)",
+            "=SUM(D2,C2)"
+          ],
+          "marks": 1,
+          "label": "Formula in E2:E7"
+        },
+        {
+          "kind": "value",
+          "range": "E2:E7",
+          "values": [
+            135,
+            124,
+            141,
+            158,
+            111,
+            175
+          ],
+          "marks": 1,
+          "label": "Correct totals"
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "order": 2,
+      "instruction": "Apply underline effect on 1st title row of given table.",
+      "instructionEn": null,
+      "marks": 1,
+      "skill": "excel.font.underline",
+      "scoring": "all",
+      "checks": [
+        {
+          "kind": "cellStyle",
+          "range": "A1:E1",
+          "prop": "underline",
+          "value": {
+            "anyOf": [
+              "single",
+              "double",
+              "singleAccounting",
+              "doubleAccounting"
+            ]
+          },
+          "label": "Title row underlined"
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "order": 3,
+      "instruction": "Apply bold effect on 3rd row of given table.",
+      "instructionEn": null,
+      "marks": 1,
+      "skill": "excel.font.bold",
+      "scoring": "all",
+      "checks": [
+        {
+          "kind": "cellStyle",
+          "range": "A3:E3",
+          "prop": "bold",
+          "value": true,
+          "label": "Row 3 bold"
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "order": 4,
+      "instruction": "Underline A5 cell.",
+      "instructionEn": null,
+      "marks": 1,
+      "skill": "excel.font.underline",
+      "scoring": "all",
+      "checks": [
+        {
+          "kind": "cellStyle",
+          "range": "A5",
+          "prop": "underline",
+          "value": {
+            "anyOf": [
+              "single",
+              "double",
+              "singleAccounting",
+              "doubleAccounting"
+            ]
+          },
+          "label": "A5 underlined"
+        }
+      ]
+    }
+  ]
+}

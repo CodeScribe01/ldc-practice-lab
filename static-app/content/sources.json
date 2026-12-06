@@ -1,0 +1,62 @@
+[
+  {
+    "key": "keyboardian-2025-transcription",
+    "title": "Keyboardian — RSSB LDC 2025 efficiency papers (independent transcription of questions and marks)",
+    "url": "https://keyboardian.com/efficiency/rssb-ldc-2025-papers",
+    "publisher": "Keyboardian (independent; not affiliated with RSSB)",
+    "kind": "IndependentTranscription",
+    "notes": "States that the 2025 papers (Word set H14, Excel set Q-6, 21-01-2025) circulated among candidates and that the site's documents are its own. Used here only for the published marks pattern; the question wording is not reproduced.",
+    "papers": 0,
+    "passages": 0
+  },
+  {
+    "key": "original-content",
+    "title": "Original practice content written for this application",
+    "url": null,
+    "publisher": "LDC Practice Lab",
+    "kind": "Original",
+    "notes": "Not taken from any exam paper.",
+    "papers": 40,
+    "passages": 36
+  },
+  {
+    "key": "rssb-2026-mock-portal",
+    "title": "RSSB Phase-II 2026 official mock test portal",
+    "url": "https://k43sn34s.rtq3.in/",
+    "publisher": "Rajasthan Staff Selection Board",
+    "kind": "OfficialNotice",
+    "notes": "Provides the DevLys_010 font download and the 'Exam Flow / Sample Efficiency Paper'.",
+    "papers": 0,
+    "passages": 0
+  },
+  {
+    "key": "rssb-2026-p2-mock",
+    "title": "RSSB — Directions for Mock Test, Phase-II 2026, RajKaj Ref. 25710085, 03-12-2026",
+    "url": "https://rssb.rajasthan.gov.in/storage/news_item/1796300943.pdf",
+    "publisher": "Rajasthan Staff Selection Board",
+    "kind": "OfficialNotice",
+    "notes": "Mock test procedure: application number + DOB + OTP login, 3-minute Hindi and English typing mocks, DevLys_010 font download.",
+    "papers": 0,
+    "passages": 0
+  },
+  {
+    "key": "rssb-2026-p2-notice",
+    "title": "RSSB — Directions for LDC Grade-II / Junior Assistant 2026 Phase-II (Typing Speed & Efficiency Test), RajKaj Ref. 25159618, 22-10-2026",
+    "url": "https://rssb.rajasthan.gov.in/storage/news_item/1792682309.pdf",
+    "publisher": "Rajasthan Staff Selection Board",
+    "kind": "OfficialNotice",
+    "notes": "Exam structure, marking scheme, typing and efficiency rules, keyboard illustration and screenshots of the exam software (pages 4–7).",
+    "papers": 0,
+    "passages": 0
+  },
+  {
+    "key": "rssb-2026-sample-efficiency",
+    "title": "Sample Questions for Computer Efficiency Test (Hindi – Word / English – Excel)",
+    "url": "https://k43sn34s.rtq3.in/Files/ExamFlow_Effi_Sample_Paper.pdf",
+    "publisher": "Rajasthan Staff Selection Board (mock portal)",
+    "kind": "OfficialSample",
+    "notes": "Five Word and four Excel sample questions. Marks and preloaded files were not published.",
+    "papers": 2,
+    "passages": 0
+  }
+]

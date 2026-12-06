@@ -1,0 +1,39 @@
+/*
+ * Chart colour roles for the analytics pages. Every chart here is single-series, so it uses one data hue
+ * (dataviz reference palette, slot 1) validated against this app's surfaces:
+ * light #257de0 on #ffffff, dark #338ced on #151e25 — lightness band, chroma floor and 3:1 contrast all pass.
+ * The brand teal is kept for UI chrome; it reads too grey (chroma 0.086) to carry data.
+ * Chart chrome (grid, axes, labels) uses the app's own ink/line tokens so both themes follow html.dark.
+ */
+.ldc-viz {
+  --viz-1: #257de0;
+  /* Meter track: a lighter step of the same ramp (blue-on-blue). */
+  --viz-1-track: #cce3fd;
+  --viz-grid: var(--c-line);
+  --viz-axis: var(--c-line-strong);
+  --viz-tick: var(--c-ink-3);
+  --viz-label: var(--c-ink-2);
+}
+
+.dark .ldc-viz {
+  --viz-1: #338ced;
+  --viz-1-track: #0e3d7e;
+}
+
+/* Recharts focus ring for the keyboard accessibility layer. */
+.ldc-viz .recharts-wrapper:focus-visible,
+.ldc-viz .recharts-surface:focus-visible {
+  outline: 2px solid var(--c-brand);
+  outline-offset: 2px;
+}
+.ldc-viz .recharts-wrapper:focus:not(:focus-visible),
+.ldc-viz .recharts-surface:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  .ldc-viz {
+    --viz-1: CanvasText;
+    --viz-1-track: GrayText;
+  }
+}

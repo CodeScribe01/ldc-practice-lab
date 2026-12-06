@@ -13,6 +13,10 @@ You need 9 marks in **each** paper to qualify. The rules come from RSSB's own no
 
 > **Not affiliated with RSSB.** This is an independent practice tool. Where it differs from an official RSSB notification, the notification is correct. No previous-year Phase-II paper is included, because RSSB has not published one. Every paper is labelled with where it comes from: official original, verified transcription, model paper or independent practice.
 
+> **Static edition.** [`static-app/`](static-app/README.md) is a lightweight edition that runs entirely in the
+> browser, with no server, database or sign-in, and is published on GitHub Pages. See its README for what it keeps
+> and how to deploy it.
+
 ## What it does
 
 - **Accounts:** ASP.NET Core Identity with hashed passwords, Candidate and Administrator roles, password reset by email, and account lockout after 5 failed sign-ins.

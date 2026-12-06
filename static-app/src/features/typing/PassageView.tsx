@@ -1,0 +1,108 @@
+import { memo, useEffect, useMemo, useRef } from 'react'
+import { devlysToUnicode } from '../../engines/devlys/index.ts'
+import { cx } from '../../ui/primitives.tsx'
+
+export type WordState = 'correct' | 'incorrect' | 'missed' | 'pending'
+
+interface Token {
+  word: string
+  /** Line break(s) before this word. */
+  breaks: number
+}
+
+export function passageTokens(text: string): Token[] {
+  const out: Token[] = []
+  let breaks = 0
+  for (const part of text.split(/([ \t]+|\n)/)) {
+    if (part === '\n') breaks++
+    else if (part && !/^[ \t]+$/.test(part)) {
+      out.push({ word: part, breaks })
+      breaks = 0
+    }
+  }
+  return out
+}
+
+/**
+ * The passage to copy. Hindi passages are DevLys 010 keystroke text: drawn with the DevLys font when available, otherwise
+ * each word is shown in its Unicode reading. In practice modes, words are coloured by the live comparison.
+ */
+export const PassageView = memo(function PassageView({
+  text,
+  language,
+  devlysFont,
+  currentWord,
+  states,
+  className,
+}: {
+  text: string
+  language: 'hi' | 'en'
+  devlysFont: boolean
+  /** Index of the word being typed (-1 = none shown). */
+  currentWord: number
+  /** Per-word feedback (practice only); omit in timed/exam modes. */
+  states?: WordState[]
+  className?: string
+}) {
+  const tokens = useMemo(() => passageTokens(text), [text])
+  const unicode = language === 'hi' && !devlysFont
+  const shown = useMemo(() => (unicode ? tokens.map((t) => devlysToUnicode(t.word)) : null), [tokens, unicode])
+  const box = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = box.current?.querySelector<HTMLElement>(`[data-w="${currentWord}"]`)
+    if (!el || !box.current) return
+    const top = el.offsetTop - box.current.offsetTop
+    const view = box.current
+    if (top < view.scrollTop + 8 || top > view.scrollTop + view.clientHeight - 48) view.scrollTo({ top: Math.max(0, top - view.clientHeight / 3), behavior: 'smooth' })
+  }, [currentWord])
+
+  return (
+    <div
+      ref={box}
+      className={cx(
+        'relative overflow-y-auto rounded-lg border border-line bg-white p-4 text-[#111] select-none',
+        language === 'hi' && devlysFont ? 'font-devlys text-2xl leading-loose' : language === 'hi' ? 'font-hindi text-xl leading-loose' : 'text-xl leading-loose',
+        className,
+      )}
+      style={language === 'en' ? { fontFamily: 'Calibri, Carlito, "Segoe UI", sans-serif' } : undefined}
+      onCopy={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
+      aria-label="Passage"
+    >
+      {tokens.map((t, i) => {
+        const st = states?.[i]
+        return (
+          <span key={i}>
+            {Array.from({ length: t.breaks }, (_, b) => (
+              <br key={b} />
+            ))}
+            <span
+              data-w={i}
+              className={cx(
+                'rounded px-0.5',
+                i === currentWord && 'bg-[#fff3b0] outline outline-1 outline-[#e0b400]',
+                st === 'correct' && 'text-[#15803d]',
+                st === 'incorrect' && 'bg-[#fde4e1] text-[#b42318]',
+                st === 'missed' && 'text-[#b42318] line-through decoration-2',
+              )}
+            >
+              {shown ? shown[i] : t.word}
+            </span>{' '}
+          </span>
+        )
+      })}
+    </div>
+  )
+})
+
+/** Unicode reading of typed DevLys text, shown under the typing box when the font is not available. */
+export function UnicodePreview({ devlys }: { devlys: string }) {
+  const text = useMemo(() => devlysToUnicode(devlys), [devlys])
+  return (
+    <div className="rounded-lg border border-dashed border-line-strong bg-surface-2 px-4 py-2 font-hindi text-lg text-ink" aria-live="off">
+      <span className="mr-2 text-xs font-medium tracking-wide text-ink-3 uppercase">Your typing (Unicode view)</span>
+      {text || <span className="text-ink-3">—</span>}
+    </div>
+  )
+}

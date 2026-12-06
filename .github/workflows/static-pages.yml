@@ -1,0 +1,64 @@
+# Tests, builds and publishes the static edition (static-app/) on GitHub Pages. It needs no server, database or
+# secrets: everything runs in the browser. Pages serves a project site under /<repository>/, which becomes Vite's base.
+name: Deploy static edition to GitHub Pages
+
+on:
+  push:
+    branches: [feature/ldc-static-pages]
+    paths: ['static-app/**', 'shared/test-vectors/**', '.github/workflows/static-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One Pages deployment at a time (shared with the full frontend's workflow on main).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: static-app
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: static-app/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+      - name: Build
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          # A project site is served under /<repository>/; a <user>.github.io repository is served at the root.
+          if [[ "$REPO_NAME" == *.github.io ]]; then export VITE_BASE=/; else export VITE_BASE="/$REPO_NAME/"; fi
+          npm run build
+
+      # The build also writes dist/404.html (a copy of the app), which GitHub Pages serves for deep links and refreshes.
+      - name: Check the single-page-app fallback
+        run: cmp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: static-app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
