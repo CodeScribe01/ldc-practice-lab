@@ -13,7 +13,7 @@ interface Resumable {
   id: string
   mode: TypingMode
   language: 'hi' | 'en'
-  title: string
+  passageTitle: string
   lastSavedAt: string
   deadlineAt: string | null
 }
@@ -91,7 +91,7 @@ function Hub({ language }: { language: 'hi' | 'en' }) {
             {mine.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <div>
-                  <p className="font-medium text-ink">{r.title}</p>
+                  <p className="font-medium text-ink">{r.passageTitle}</p>
                   <p className="text-xs text-ink-3">
                     {r.mode} · last saved {fmtDateTime(r.lastSavedAt)}
                     {r.deadlineAt ? ` · time ends ${fmtDateTime(r.deadlineAt)}` : ''}

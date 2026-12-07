@@ -25,6 +25,16 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
         return r.Json!;
     }
 
+    /// <summary>Full-length (25-mark) Word and Excel model papers generated for the candidate, for the full exam.</summary>
+    private static async Task<(string Word, string Excel)> FullLengthEfficiencyPapersAsync(TestClient c)
+    {
+        var word = await c.PostAsync("/api/model-papers", new { kind = "word", seed = 1 });
+        var excel = await c.PostAsync("/api/model-papers", new { kind = "excel", seed = 1 });
+        Assert.Equal(HttpStatusCode.OK, word.Status);
+        Assert.Equal(HttpStatusCode.OK, excel.Status);
+        return (word["slug"].GetValue<string>(), excel["slug"].GetValue<string>());
+    }
+
     private static string FirstWords(JsonNode attempt, int n) =>
         string.Join(' ', attempt["passage"]!["text"]!.GetValue<string>().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Take(n));
 
@@ -52,7 +62,8 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsync($"/api/efficiency-attempts/{e}/check", new { state = eff["template"]!.DeepClone() })).Status);
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/efficiency-attempts/{e}/result")).Status);
 
-        var exam = await owner.PostAsync("/api/exam-attempts", new { clientKey = Key(), wordPaper = WordSample, excelPaper = ExcelSample });
+        var (ownerWord, ownerExcel) = await FullLengthEfficiencyPapersAsync(owner);
+        var exam = await owner.PostAsync("/api/exam-attempts", new { clientKey = Key(), wordPaper = ownerWord, excelPaper = ownerExcel });
         Assert.Equal(HttpStatusCode.OK, exam.Status);
         string x = exam["id"].GetValue<string>();
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/exam-attempts/{x}")).Status);
@@ -303,8 +314,9 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task Exam_simulation_runs_papers_in_the_official_order()
     {
         var c = await api.NewCandidateAsync();
+        var (word, excel) = await FullLengthEfficiencyPapersAsync(c);
         string key = Key();
-        var exam = await c.PostAsync("/api/exam-attempts", new { clientKey = key, hindiTypingPaper = "practice-hi-exam-01", englishTypingPaper = "practice-en-exam-01", wordPaper = WordSample, excelPaper = ExcelSample });
+        var exam = await c.PostAsync("/api/exam-attempts", new { clientKey = key, hindiTypingPaper = "practice-hi-exam-01", englishTypingPaper = "practice-en-exam-01", wordPaper = word, excelPaper = excel });
         Assert.Equal(HttpStatusCode.OK, exam.Status);
         string id = exam["id"].GetValue<string>();
         var steps = exam["steps"].AsArray();
@@ -330,6 +342,32 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.Conflict, (await c.PostAsync($"/api/exam-attempts/{id}/steps/0/confirm", new { password = c.Password })).Status);
         var list = (await c.GetAsync("/api/exam-attempts")).Json!.AsArray();
         Assert.Single(list);
+
+        var result = await c.GetAsync($"/api/exam-attempts/{id}/result");
+        Assert.Equal(100, result["maxTotal"].GetValue<double>());
+        Assert.All(result["rows"]!.AsArray(), r => Assert.Equal(25, r!["maxMarks"]!.GetValue<double>()));
+    }
+
+    [Fact]
+    public async Task Exam_simulation_uses_full_length_papers_only()
+    {
+        var c = await api.NewCandidateAsync();
+        // The 5-mark official samples are practised on their own; in the full exam they would leave the total below 100.
+        var sample = await c.PostAsync("/api/exam-attempts", new { clientKey = Key(), wordPaper = WordSample });
+        Assert.Equal(HttpStatusCode.NotFound, sample.Status);
+        Assert.Contains("full-length", sample["message"].GetValue<string>());
+
+        // With no full-length Word paper available, the exam cannot be put together (instead of falling back to a sample).
+        var none = await c.PostAsync("/api/exam-attempts", new { clientKey = Key() });
+        Assert.Equal(HttpStatusCode.Conflict, none.Status);
+
+        var (word, excel) = await FullLengthEfficiencyPapersAsync(c);
+        var exam = await c.PostAsync("/api/exam-attempts", new { clientKey = Key() });
+        Assert.Equal(HttpStatusCode.OK, exam.Status);
+        var slugs = exam["steps"].AsArray().Select(s => s!["paperSlug"]!.GetValue<string>()).ToList();
+        Assert.Equal(word, slugs[2]);
+        Assert.Equal(excel, slugs[3]);
+        Assert.DoesNotContain(slugs, s => s.StartsWith("rssb-", StringComparison.Ordinal));
     }
 
     [Fact]

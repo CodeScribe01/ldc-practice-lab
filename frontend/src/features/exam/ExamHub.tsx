@@ -32,7 +32,13 @@ export default function ExamHub() {
   const eligible = (n: number) => {
     const spec = specs.find((s) => s.number === n)
     return (papers.data ?? []).filter(
-      (p) => p.paperNumber === n && !p.slug.startsWith('lesson-') && (p.kind !== 'typing' || (p.wordCount ?? 0) >= (spec?.passageWords ?? 0) * 0.9),
+      // Full-length papers only (the API applies the same rule), so the four papers always add up to the official total.
+      (p) =>
+        p.paperNumber === n &&
+        !!spec &&
+        p.kind === spec.kind &&
+        Math.abs(p.maxMarks - spec.maxMarks) < 0.001 &&
+        (p.kind !== 'typing' || (p.wordCount ?? 0) >= (spec.passageWords ?? 0) * 0.9),
     )
   }
 
@@ -64,7 +70,7 @@ export default function ExamHub() {
 
       <Card>
         <h2 className="font-semibold text-ink">Papers for this simulation</h2>
-        <p className="mt-1 text-sm text-ink-2">By default the app picks, for each paper, a full-length paper you have attempted least. You can choose specific ones.</p>
+        <p className="mt-1 text-sm text-ink-2">By default the app picks, for each paper, a full-length paper you have attempted least. You can choose specific ones. The short official sample papers (5 marks) are left out here; practise them from the Paper library.</p>
         {papers.isLoading || cycle.isLoading ? (
           <Loading />
         ) : (
