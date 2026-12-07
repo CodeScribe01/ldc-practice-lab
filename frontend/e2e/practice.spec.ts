@@ -3,11 +3,11 @@ import { registerCandidate } from './helpers.ts'
 
 test('a new candidate registers, practises English typing and sees an official-method result', async ({ page }) => {
   await registerCandidate(page)
-  await expect(page.getByRole('link', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeVisible()
 
   await page.goto('/typing/en')
-  await page.locator('#passages').scrollIntoViewIfNeeded()
-  await page.getByRole('button', { name: 'Practice', exact: true }).last().click()
+  await page.getByRole('radiogroup', { name: 'Time (minutes)' }).getByText('No limit').click()
+  await page.getByRole('button', { name: 'Start', exact: true }).last().click()
   await page.waitForURL(/\/typing\/session\//)
   const box = page.getByLabel('Type the passage here')
   const passage = await page.getByLabel('Passage', { exact: true }).innerText()
@@ -26,6 +26,9 @@ test('a new candidate registers, practises English typing and sees an official-m
   await page.waitForURL(/\/typing\/result\//)
   // 7 correct words × 0.05 = 0.35 marks
   await expect(page.locator('section[aria-labelledby=official]')).toContainText('0.35')
+  // The typing-test sheet counts the wrong word as one full mistake, and says it is not RSSB marking.
+  await expect(page.getByText('Practice measure · not RSSB marking')).toBeVisible()
+  await expect(page.getByText('Full mistakes', { exact: true }).locator('..')).toContainText(/^Full mistakes1count/)
 
   // The attempt is stored on the server: it appears in the history after a reload.
   await page.goto('/history')

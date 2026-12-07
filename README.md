@@ -21,6 +21,9 @@ You need 9 marks in **each** paper to qualify. The rules come from RSSB's own no
   - Official key rules: Backspace works only within the current word; Alt/Ctrl and paste are blocked; no early submission in exam mode.
   - Hindi is typed as raw DevLys 010 keystrokes, exactly as in the exam: `केवल` = `dsoy`.
   - Results are marked by a word-alignment evaluator. It reports correct, incorrect, missed and extra words, spacing and repeated words, and matra and case errors.
+  - **Typing tests** (`/typing/hi`, `/typing/en`): a numbered series of original passages (beginner, intermediate and exam length; the exam-length Medium/Hard/Extreme sets are also the MODEL PAPER sets on the Practice page). Settings kept per device: test length (1–20 minutes or no limit), Backspace (current word only as in the RSSB test, free, or off), highlighting of the current word, live right/wrong colours, live speed and text size. "RSSB exam conditions" overrides them all with the examination's rules.
+  - **Hindi keyboards for practice:** DevLys 010 (the RSSB test), Kruti Dev 010 (same keys and letters, Kruti Dev font), and Mangal (Unicode) with Remington (GAIL) or InScript. Whatever the keyboard, the typed text is stored as DevLys 010 keystrokes and marked by the same evaluator. GAIL keys are translated to the DevLys key of the same character (three GAIL keys, `(`, `)` and `*`, have no DevLys key without Alt and are refused); InScript words are typed in Unicode order and converted word by word. Exam mode and the full examination always use DevLys 010.
+  - Each result shows the official RSSB marks and, separately, a typing-test sheet labelled as a practice measure: gross and net speed, full and half mistakes (full: wrong, missed, extra or repeated word; half: spacing, capital letters, punctuation), error % and a word-by-word comparison.
   - Drills for each key group.
 - **Word 2013 simulator:**
   - Ribbon with Home, Insert, Design, Page Layout, Review, View and Table Tools.
@@ -36,13 +39,19 @@ You need 9 marks in **each** paper to qualify. The rules come from RSSB's own no
   - After each paper, a preview and password confirmation; at the end, the "Your files uploaded successfully" screen and a result sheet.
 - **Paper library:** filters, an authenticity label on every paper, and a model-paper generator; generated papers are always labelled MODEL PAPER.
 - **Learning centre:** lessons on typing, Word and Excel, in English and Hindi, with practice exercises marked by the same evaluators.
-- **Dashboard, analytics and history:** built only from your real attempts; no chart shows invented values.
+- **Home, practice levels, progress and history:**
+  - Home shows the days to the configured exam window, each paper's latest marks against its qualifying mark, and the next set to practise.
+  - Practice groups each paper's model-paper sets into Medium, Hard and Extreme levels; a set counts as cleared at the qualifying mark.
+  - Everything is built only from your real attempts; no chart shows invented values.
 - **Saving your work:**
   - Every change is saved to the server, and to IndexedDB in the browser when offline. It is sent again when the connection returns.
   - Deadlines are stored on the server, so reloading the page or closing the browser does not stop the clock.
   - Submitting twice cannot create two results.
 - **Admin panel:** overview; papers (JSON editor, validation, preview marking, publish); PDF text extraction for transcription; passages; lessons; sources; exam-cycle rules; users and roles.
-- **Display:** light and dark themes, responsive layout. A notice tells touch-only devices that the test needs a physical keyboard.
+- **Display:**
+  - Light and dark themes; sidebar or top-bar navigation; responsive layout.
+  - Settings → Appearance sets the brightness of the light theme, the accent colour, text size, density and motion. These are stored on the device; test screens keep the exam's own sizes.
+  - A notice tells touch-only devices that the test needs a physical keyboard.
 
 ## Architecture
 
@@ -89,7 +98,7 @@ Open http://localhost:5173, create a candidate account, or sign in with the admi
 
 ### DevLys 010 font
 
-Hindi typing uses the **DevLys 010** font. Its licence for redistribution could not be confirmed, so **it is not bundled**. Candidates either install it themselves (it is offered on RSSB's official mock-test portal) or load the `.ttf` file once on the Profile page. The file stays in their browser only. Without the font, the app still accepts and marks the DevLys keystrokes and shows a Unicode reading next to each word. It never silently changes the method to Unicode or InScript typing.
+Hindi typing uses the **DevLys 010** font. Its licence for redistribution could not be confirmed, so **it is not bundled**. Candidates either install it themselves (it is offered on RSSB's official mock-test portal) or load the `.ttf` file once on the Settings page. An installed Kruti Dev 010 font also works: it draws the same keys as the same letters. Kruti Dev 010 is not bundled either. The file stays in their browser only. Without the font, the app still accepts and marks the DevLys keystrokes and shows a Unicode reading next to each word. It never silently changes the method to Unicode or InScript typing: the Mangal keyboards are a separate practice choice, named on the test screen and the result, and never used in exam mode.
 
 ## Configuration
 
@@ -133,6 +142,7 @@ With `Database__MigrateOnStartup=true`, the app applies pending migrations when 
 - **Admin → Papers → Import JSON:** paste or upload a paper. The format is described in [docs/content-format.md](docs/content-format.md). The page validates the paper, shows the result of marking a test submission, and saves it unpublished until you publish it.
 - **Admin → PDF extraction:** extracts the text from an official PDF so you can transcribe it. A transcription must be checked against the PDF before it is labelled *Verified transcription*. A transcription is never presented as the board's own PDF.
 - **Previous-year papers:** add one only if you have the genuine document and the right to use it. Label it with its real source; never relabel generated questions as a previous-year paper.
+- **Typing passages:** one JSON file per passage in `content/passages/{hi,en}/`. Exam-length passages must have exactly 400 (Hindi) or 500 (English) words; a passage named `hi-hard-03` (levels medium, hard, extreme) becomes the ranked MODEL PAPER set `model-hi-hard-03`. Check new files with `node --experimental-strip-types --no-warnings scripts/check-passages.ts <files>` in `frontend/` (read-only: word counts, ASCII English, DevLys conversion, phrases repeated from other passages), then run `npm run content:build` to add the DevLys keystrokes to Hindi files.
 - **Seed files:** files in `content/` are loaded on startup. Only records that are missing (by slug or key) are inserted; existing ones are left as they are, so edits made in the admin panel are kept. To apply a changed seed file to an existing database, import it in the admin panel with *overwrite*.
 
 ## Tests

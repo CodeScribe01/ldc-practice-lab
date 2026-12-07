@@ -2,6 +2,8 @@ import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@ta
 import { lazy, Suspense, useEffect, type ComponentType, type LazyExoticComponent } from 'react'
 import { createBrowserRouter, Link, Navigate, RouterProvider, useRouteError } from 'react-router'
 import { BareLayout, Layout } from './app/Layout.tsx'
+import { isPaperKey, LAST_PAPER_KEY } from './features/practice/levels.ts'
+import { TYPING_LANG_KEY } from './features/typing/testSettings.ts'
 import { ApiError } from './lib/api.ts'
 import { meKey, RequireAdmin, RequireAuth, useMe } from './lib/auth.tsx'
 import { setOutboxUser } from './lib/outbox.ts'
@@ -33,13 +35,13 @@ function page<T extends ComponentType<any>>(loader: () => Promise<{ default: T }
 const DashboardPage = page(() => import('./features/analytics/DashboardPage.tsx'))
 const AnalyticsPage = page(() => import('./features/analytics/AnalyticsPage.tsx'))
 const HistoryPage = page(() => import('./features/analytics/HistoryPage.tsx'))
-const ProfilePage = page(() => import('./pages/ProfilePage.tsx'))
+const SettingsPage = page(() => import('./pages/SettingsPage.tsx'))
 const AboutPage = page(() => import('./pages/AboutPage.tsx'))
+const PracticePage = page(() => import('./features/practice/PracticePage.tsx'))
 const TypingHub = page(() => import('./features/typing/TypingHub.tsx'))
 const DrillsPage = page(() => import('./features/typing/DrillsPage.tsx'))
 const TypingSessionPage = page(() => import('./features/typing/TypingSessionPage.tsx'))
 const TypingResultPage = page(() => import('./features/typing/TypingResultPage.tsx'))
-const EfficiencyHub = page(() => import('./features/efficiency/EfficiencyHub.tsx'))
 const EfficiencySessionPage = page(() => import('./features/efficiency/EfficiencySessionPage.tsx'))
 const EfficiencyResultPage = page(() => import('./features/efficiency/EfficiencyResultPage.tsx'))
 const ExamHub = page(() => import('./features/exam/ExamHub.tsx'))
@@ -68,11 +70,17 @@ function RouteError() {
           Reload
         </button>
         <Link to="/" className="rounded-lg bg-brand px-4 py-2 text-sm text-brand-ink">
-          Dashboard
+          Home
         </Link>
       </div>
     </div>
   )
+}
+
+/** /practice → the paper practised last (or Hindi typing). */
+function PracticeIndex() {
+  const last = localStorage.getItem(LAST_PAPER_KEY) ?? undefined
+  return <Navigate to={`/practice/${isPaperKey(last) ? last : 'hi'}`} replace />
 }
 
 function NotFound() {
@@ -80,7 +88,7 @@ function NotFound() {
     <div className="mx-auto max-w-lg p-10 text-center">
       <p className="text-lg font-semibold text-ink">Page not found</p>
       <Link to="/" className="mt-4 inline-block text-sm text-brand hover:underline">
-        Go to the dashboard
+        Go to the home page
       </Link>
     </div>
   )
@@ -111,12 +119,14 @@ const router = createBrowserRouter([
         ),
         children: [
           { path: '/', element: s(<DashboardPage />) },
-          { path: '/typing', element: <Navigate to="/typing/hi" replace /> },
+          { path: '/typing', element: <Navigate to={localStorage.getItem(TYPING_LANG_KEY) === 'en' ? '/typing/en' : '/typing/hi'} replace /> },
           { path: '/typing/:lang', element: s(<TypingHub />) },
           { path: '/typing/:lang/drills', element: s(<DrillsPage />) },
           { path: '/typing/result/:id', element: s(<TypingResultPage />) },
-          { path: '/word', element: s(<EfficiencyHub application="word" />) },
-          { path: '/excel', element: s(<EfficiencyHub application="excel" />) },
+          { path: '/practice', element: <PracticeIndex /> },
+          { path: '/practice/:paper', element: s(<PracticePage />) },
+          { path: '/word', element: <Navigate to="/practice/word" replace /> },
+          { path: '/excel', element: <Navigate to="/practice/excel" replace /> },
           { path: '/efficiency/:id/result', element: s(<EfficiencyResultPage />) },
           { path: '/exam', element: s(<ExamHub />) },
           { path: '/exam/:id/result', element: s(<ExamResultPage />) },
@@ -127,7 +137,8 @@ const router = createBrowserRouter([
           { path: '/learn/:track', element: s(<TrackPage />) },
           { path: '/analytics', element: s(<AnalyticsPage />) },
           { path: '/history', element: s(<HistoryPage />) },
-          { path: '/profile', element: s(<ProfilePage />) },
+          { path: '/settings', element: s(<SettingsPage />) },
+          { path: '/profile', element: <Navigate to="/settings" replace /> },
           { path: '/about', element: s(<AboutPage />) },
           { path: '/admin/*', element: <RequireAdmin>{s(<AdminApp />)}</RequireAdmin> },
           { path: '*', element: <NotFound /> },

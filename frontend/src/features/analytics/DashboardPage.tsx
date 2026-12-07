@@ -1,50 +1,40 @@
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { fmtDateTime, fmtMarks, fmtNumber, fmtPercent, fmtRelative, paperName } from '../../lib/format.ts'
-import type { Dashboard, HistoryItem, ResumeItem, TypingSummary } from '../../lib/types.ts'
-import { Badge, Button, Card, cx, Loading, PageHeader } from '../../ui/primitives.tsx'
-import { ColumnChart, DataTable, Figure, type ColumnDatum } from './charts.tsx'
+import { get } from '../../lib/api.ts'
+import { countdownText, parseExamWindow, windowLabel, windowStatus } from '../../lib/examWindow.ts'
+import { fmtDateTime, fmtMarks, fmtRelative, paperName } from '../../lib/format.ts'
+import { useExamCycle } from '../../lib/queries.ts'
+import type { Dashboard, PaperListItem, PaperState, ResumeItem } from '../../lib/types.ts'
+import { Icon } from '../../ui/icons.tsx'
+import { Alert, Badge, Button, Card, cx, Loading } from '../../ui/primitives.tsx'
+import { LevelMeter } from '../practice/LevelMeter.tsx'
+import { bestOf, groupPapers, levelLabel, MODE_KEY, nextSet, PAPER_KEYS, PAPERS, recommendedLevel, setLabel, type PaperInfo } from '../practice/levels.ts'
+import { useStartEfficiency, useStartTyping } from '../../lib/startAttempt.ts'
+import { MarksMeter } from './charts.tsx'
 import { paperScale } from './data.ts'
-import { historyTypeLabel, modeLabel, PAPER_STATUS_NOTE, resultLink, resumeLink, shortDay } from './labels.ts'
-import { LoadError, MeasureToggle, PaperCard, QualifiedBadge, RecommendationList, Section } from './parts.tsx'
+import { modeLabel, resumeLink } from './labels.ts'
+import { LoadError, QualifiedBadge, RecommendationList } from './parts.tsx'
 import { useDashboard, useOverallAnalytics } from './queries.ts'
 
-const quickActions: Array<{ to: string; label: string; sub: string }> = [
-  { to: '/typing/hi', label: 'Hindi typing', sub: 'Paper 1 · DevLys 010' },
-  { to: '/typing/en', label: 'English typing', sub: 'Paper 2' },
-  { to: '/word', label: 'Word', sub: 'Paper 3 · Hindi efficiency' },
-  { to: '/excel', label: 'Excel', sub: 'Paper 4 · English efficiency' },
-  { to: '/exam', label: 'Full exam', sub: 'All four papers in order' },
-  { to: '/papers', label: 'Papers library', sub: 'Previous, sample and model papers' },
-]
+const infoByNumber = Object.fromEntries(PAPER_KEYS.map((k) => [PAPERS[k].number, PAPERS[k]])) as Record<number, PaperInfo>
 
+/** Home: how close the user is to qualifying in each paper, and the one thing to do next. */
 export default function DashboardPage() {
   const dash = useDashboard()
   const overall = useOverallAnalytics()
+  const papers = useQuery({ queryKey: ['papers', 'all'], queryFn: ({ signal }) => get<PaperListItem[]>('/papers', signal) })
   const [params, setParams] = useSearchParams()
   const welcome = params.get('welcome') === '1'
 
-  if (dash.isPending) return <Loading label="Loading your dashboard…" />
-  if (dash.isError) return <LoadError error={dash.error} onRetry={() => dash.refetch()} what="your dashboard" />
+  if (dash.isPending) return <Loading label="Loading your home page…" />
+  if (dash.isError) return <LoadError error={dash.error} onRetry={() => dash.refetch()} what="your home page" />
   const d = dash.data
-  const nothingYet = d.totalPracticeSessions === 0 && d.completedMocks === 0
+  const byNumber = (n: number) => (papers.data ?? []).filter((p) => p.paperNumber === n && !p.slug.startsWith('lesson-'))
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        title={`Welcome${welcome ? '' : ' back'}, ${d.displayName}`}
-        subtitle="Practice for the four papers of the LDC / Junior Assistant Phase-II skill test. Each paper is qualified on its own: marks in one paper never make up for another."
-        actions={
-          <>
-            <Link to="/analytics" className="inline-flex h-10 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-surface-2">
-              Analytics
-            </Link>
-            <Link to="/history" className="inline-flex h-10 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-surface-2">
-              History
-            </Link>
-          </>
-        }
-      />
+      <Hero d={d} welcome={welcome} />
 
       {welcome && (
         <WelcomeCard
@@ -58,82 +48,223 @@ export default function DashboardPage() {
 
       {d.resume.length > 0 && <ResumeList items={d.resume} />}
 
-      {nothingYet && !welcome && (
-        <Card className="border-brand/40">
-          <h2 className="text-lg font-semibold text-ink">No attempts yet</h2>
-          <p className="mt-1 max-w-2xl text-sm text-ink-2">
-            Your marks, speed and progress appear here once you submit a practice paper. Nothing is shown until then. A good first step is a timed typing passage or one Word or Excel paper.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link to="/typing/hi" className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
-              Start practising
-            </Link>
-            <Link to="/learn" className="inline-flex h-10 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-surface-2">
-              Learning centre
-            </Link>
-          </div>
-        </Card>
-      )}
-
-      <Section id="dash-papers" title="Your four papers" description={`Latest marks against each paper's own qualifying mark. ${PAPER_STATUS_NOTE}`}>
-        {overall.isPending ? (
-          <Loading label="Loading paper status…" />
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {d.papers.map((p) => (
-              <PaperCard key={p.number} paper={p} scale={overall.data ? paperScale(p, overall.data.history) : null} />
-            ))}
-          </div>
-        )}
-      </Section>
-
-      <Section id="dash-quick" title="Quick start">
-        <nav aria-label="Quick start" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {quickActions.map((a) => (
-            <Link key={a.to} to={a.to} className="rounded-lg border border-line bg-surface px-3 py-2.5 hover:border-brand hover:bg-surface-2">
-              <span className="block text-sm font-medium text-ink">{a.label}</span>
-              <span className="block text-xs text-ink-3">{a.sub}</span>
-            </Link>
+      <section aria-labelledby="home-papers">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="home-papers" className="text-lg font-semibold text-ink">
+            Your four papers
+          </h2>
+          <p className="text-sm text-ink-3">Latest marks against the qualifying mark. One paper's marks never make up for another's.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+          {d.papers.map((p) => (
+            <PaperTile
+              key={p.number}
+              paper={p}
+              list={byNumber(p.number)}
+              latestMax={overall.data ? paperScale(p, overall.data.history).latestMax : p.maxMarks}
+            />
           ))}
-        </nav>
-      </Section>
+        </div>
+      </section>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <Card>
-          <h2 className="text-lg font-semibold text-ink">Next steps</h2>
-          {d.weakest && (
-            <div className="mt-3 rounded-lg bg-surface-2 px-3 py-2.5">
-              <p className="text-xs font-medium text-ink-3">Weakest paper</p>
-              <p className="text-sm font-semibold text-ink">
-                Paper {d.weakest.number} · {d.weakest.title}
-              </p>
-              <p className="text-xs text-ink-2">{d.weakest.reason}</p>
-            </div>
-          )}
-          <div className="mt-3">
-            <RecommendationList items={d.recommendations} />
-          </div>
-        </Card>
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <NextStep d={d} papers={papers.data} />
         <LatestMock d={d} />
       </div>
-
-      <Section id="dash-typing" title="Typing practice" description="Speed and accuracy are practice measures over all typing modes. Marks are official-style and count correct words only.">
-        <div className="grid gap-4 md:grid-cols-2">
-          <TypingSummaryCard title="Hindi typing" paper={1} lang="hi" s={d.typing.hindi} max={d.papers.find((p) => p.number === 1)?.maxMarks ?? 25} />
-          <TypingSummaryCard title="English typing" paper={2} lang="en" s={d.typing.english} max={d.papers.find((p) => p.number === 2)?.maxMarks ?? 25} />
-        </div>
-      </Section>
-
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <Card>
-          <ActivityChart activity={d.activity} />
-        </Card>
-        <Card>
-          <h2 className="text-lg font-semibold text-ink">Recent activity</h2>
-          <RecentList items={d.recent} />
-        </Card>
-      </div>
     </div>
+  )
+}
+
+function Hero({ d, welcome }: { d: Dashboard; welcome: boolean }) {
+  const cycle = useExamCycle()
+  const [now] = useState(() => new Date())
+  const text = cycle.data?.config.examDates ?? null
+  const w = parseExamWindow(text)
+  const status = w ? windowStatus(w, now) : null
+  const qualifying = d.papers.filter((p) => p.latestQualified === true).length
+  const spec = cycle.data?.config.papers[0]
+
+  return (
+    <section aria-labelledby="home-title" className="grid gap-6 rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-ink-3">
+          {welcome ? 'Welcome' : 'Welcome back'}, {d.displayName}
+        </p>
+        <h1 id="home-title" className="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          {status?.state === 'before' ? (
+            <>
+              <span className="text-brand tabular-nums">{status.days}</span> {status.days === 1 ? 'day' : 'days'} to the exam
+            </>
+          ) : status ? (
+            countdownText(status)
+          ) : (
+            'Phase-II skill test practice'
+          )}
+        </h1>
+        <p className="mt-2 max-w-2xl text-ink-2">
+          {w ? `Exam window ${windowLabel(w)}. ` : text ? `Exam dates: ${text}. ` : ''}
+          {spec
+            ? `Every paper is qualified on its own: ${fmtMarks(spec.qualifyingMarks)} of ${fmtMarks(spec.maxMarks)} marks in each.`
+            : 'Every paper is qualified on its own.'}
+        </p>
+      </div>
+      <div className="rounded-xl bg-surface-2 px-5 py-4">
+        <p className="text-xs font-semibold tracking-wider text-ink-3 uppercase">Qualifying now</p>
+        <p className="mt-1 text-3xl font-semibold text-ink tabular-nums">
+          {qualifying} <span className="text-lg font-normal text-ink-3">of {d.papers.length} papers</span>
+        </p>
+        <ul className="mt-3 flex gap-2" aria-label="Latest result in each paper">
+          {d.papers.map((p) => {
+            const state = p.latestQualified == null ? 'none' : p.latestQualified ? 'yes' : 'no'
+            return (
+              <li
+                key={p.number}
+                title={`Paper ${p.number}: ${state === 'none' ? 'not attempted' : state === 'yes' ? 'qualifying' : 'below the qualifying mark'}`}
+                className={cx(
+                  'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold',
+                  state === 'yes' ? 'bg-good-soft text-good' : state === 'no' ? 'bg-bad-soft text-bad' : 'bg-surface text-ink-3',
+                )}
+              >
+                P{p.number}
+                <span aria-hidden="true">{state === 'yes' ? '✓' : state === 'no' ? '✕' : '–'}</span>
+                <span className="sr-only">{state === 'none' ? 'not attempted' : state === 'yes' ? 'qualifying' : 'below the qualifying mark'}</span>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/** One paper: latest marks with the qualifying tick, best marks, and sets cleared per level. */
+function PaperTile({ paper, list, latestMax }: { paper: PaperState; list: PaperListItem[]; latestMax: number }) {
+  const info = infoByNumber[paper.number]
+  const attempted = paper.attempts > 0 && paper.latestMarks != null
+  const best = bestOf(list, paper.maxMarks)
+  const { levels } = groupPapers(list)
+  const sampleScale = attempted && latestMax !== paper.maxMarks
+  const gap = attempted && paper.latestMarks != null ? Math.max(0, paper.qualifyingMarks * (latestMax / paper.maxMarks) - paper.latestMarks) : null
+
+  return (
+    <article aria-labelledby={`tile-${paper.number}`} className="flex flex-col rounded-xl border border-line bg-surface p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-ink-3">Paper {paper.number}</p>
+          <h3 id={`tile-${paper.number}`} className="font-semibold text-ink">
+            {info?.name ?? paper.title}
+          </h3>
+        </div>
+        {!attempted ? (
+          <Badge>Not tried</Badge>
+        ) : paper.latestQualified ? (
+          <Badge tone="good">
+            <Icon name="check" className="h-3 w-3" /> Qualifying
+          </Badge>
+        ) : (
+          <Badge tone="warn">{gap != null && gap > 0 ? `${fmtMarks(gap)} to go` : 'Below qualifying'}</Badge>
+        )}
+      </div>
+
+      <div className="mt-4 flex items-baseline gap-1.5">
+        <span className="text-3xl font-semibold text-ink tabular-nums">{attempted ? fmtMarks(paper.latestMarks) : '—'}</span>
+        <span className="text-sm text-ink-3">/ {fmtMarks(latestMax)} latest</span>
+        <span className="ml-auto text-sm text-ink-2">
+          Best <span className="font-semibold text-ink tabular-nums">{best != null ? fmtMarks(best) : '—'}</span>
+        </span>
+      </div>
+      <div className="mt-2.5">
+        <MarksMeter marks={attempted ? paper.latestMarks : null} max={latestMax} qualifying={paper.qualifyingMarks * (latestMax / paper.maxMarks)} />
+      </div>
+      <p className="mt-1.5 text-xs text-ink-3">
+        Tick = qualifying mark{sampleScale ? ` (latest was a ${fmtMarks(latestMax)}-mark sample)` : ` ${fmtMarks(paper.qualifyingMarks)}`}. Best counts full papers only.
+      </p>
+
+      <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3">
+        {levels.map((g) => (
+          <div key={g.level} className="min-w-0">
+            <dt className="flex items-center gap-1.5 text-xs text-ink-3">
+              <LevelMeter level={g.level} />
+              {levelLabel[g.level]}
+            </dt>
+            <dd className="mt-0.5 text-sm font-medium text-ink tabular-nums">{g.sets.length ? `${g.cleared}/${g.sets.length}` : '—'}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <Link to={`/practice/${info?.key ?? ''}`} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
+        Practise {info?.short ?? `paper ${paper.number}`} <Icon name="arrow" className="h-4 w-4" />
+      </Link>
+    </article>
+  )
+}
+
+/** The single most useful next step: the weakest paper, at its recommended level, on its next set. */
+function NextStep({ d, papers }: { d: Dashboard; papers: PaperListItem[] | undefined }) {
+  const typing = useStartTyping()
+  const efficiency = useStartEfficiency()
+  const number = d.weakest?.number ?? d.papers.find((p) => p.attempts === 0)?.number ?? 1
+  const info = infoByNumber[number] ?? PAPERS.hi
+  const { levels } = groupPapers((papers ?? []).filter((p) => p.paperNumber === number))
+  const level = recommendedLevel(levels)
+  const group = levels.find((g) => g.level === level)
+  const next = group ? nextSet(group) : null
+  const mode = localStorage.getItem(MODE_KEY) === 'exam' ? 'exam' : 'practice'
+  const start = () => {
+    if (!next) return
+    if (info.kind === 'typing') typing.mutate({ paperSlug: next.set.paper.slug, mode })
+    else efficiency.mutate({ paperSlug: next.set.paper.slug, mode: mode === 'exam' ? 'exam' : 'guided' })
+  }
+  const error = (typing.error ?? efficiency.error) as Error | null
+  const others = d.recommendations.filter((r) => !r.link.includes(info.key)).slice(0, 3)
+
+  return (
+    <Card className="p-6">
+      <p className="text-xs font-semibold tracking-wider text-brand uppercase">Do this next</p>
+      <h2 className="mt-1 text-xl font-semibold text-ink">
+        {info.name}
+        {next && level && (
+          <span className="text-ink-2">
+            {' '}
+            · {levelLabel[level]} {setLabel(next.set.number).toLowerCase()}
+          </span>
+        )}
+      </h2>
+      <p className="mt-1.5 text-sm text-ink-2">
+        {d.weakest?.number === number ? d.weakest.reason : `You have not tried Paper ${number} yet.`}
+        {next && level && group && ` ${group.cleared} of ${group.sets.length} ${levelLabel[level]} sets cleared so far.`}
+      </p>
+      {error && (
+        <Alert tone="bad" className="mt-3">
+          {error.message}
+        </Alert>
+      )}
+      <div className="mt-4 flex flex-wrap gap-2">
+        {next ? (
+          <Button size="lg" busy={typing.isPending || efficiency.isPending} onClick={start}>
+            {next.reason === 'start' ? 'Start' : 'Retry'} {setLabel(next.set.number).toLowerCase()}
+            <Icon name="arrow" className="h-4 w-4" />
+          </Button>
+        ) : null}
+        <Link
+          to={`/practice/${info.key}`}
+          className={cx(
+            'inline-flex items-center rounded-lg px-5 text-sm font-medium',
+            next ? 'h-12 border border-line-strong bg-surface text-ink hover:bg-surface-2' : 'h-12 bg-brand text-brand-ink hover:brightness-110',
+          )}
+        >
+          {next ? 'See all levels' : `Practise ${info.short}`}
+        </Link>
+      </div>
+      {next && <p className="mt-2 text-xs text-ink-3">Starts in {mode === 'exam' ? 'exam conditions' : info.kind === 'typing' ? 'practice mode' : 'guided practice'} — change this on the Practice page.</p>}
+
+      {others.length > 0 && (
+        <div className="mt-6 border-t border-line pt-4">
+          <h3 className="mb-2 text-sm font-semibold text-ink">Also worth doing</h3>
+          <RecommendationList items={others} />
+        </div>
+      )}
+    </Card>
   )
 }
 
@@ -175,7 +306,10 @@ function ResumeList({ items }: { items: ResumeItem[] }) {
   // Time the list was rendered first; enough to tell whether a time limit has already passed.
   const [openedAt] = useState(() => Date.now())
   return (
-    <Section id="dash-resume" title="Continue where you left off">
+    <section aria-labelledby="dash-resume">
+      <h2 id="dash-resume" className="mb-3 text-lg font-semibold text-ink">
+        Continue where you left off
+      </h2>
       <ul className="grid gap-3 md:grid-cols-2">
         {items.map((r) => {
           const deadline = r.deadlineAt ? new Date(r.deadlineAt) : null
@@ -200,20 +334,20 @@ function ResumeList({ items }: { items: ResumeItem[] }) {
           )
         })}
       </ul>
-    </Section>
+    </section>
   )
 }
 
 function LatestMock({ d }: { d: Dashboard }) {
   const m = d.latestMock
   return (
-    <Card>
-      <h2 className="text-lg font-semibold text-ink">Latest full mock</h2>
+    <Card className="p-6">
+      <p className="text-xs font-semibold tracking-wider text-ink-3 uppercase">Last mock exam</p>
       {!m ? (
         <div className="mt-2 text-sm text-ink-2">
           <p>No full mock completed yet. A mock runs all four papers in the official order with separate timers, so it is the closest check of exam readiness.</p>
-          <Link to="/exam" className="mt-3 inline-flex text-sm font-medium text-brand hover:underline">
-            Start a full mock <span aria-hidden="true">&nbsp;→</span>
+          <Link to="/exam" className="mt-4 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
+            Start a mock exam
           </Link>
         </div>
       ) : (
@@ -274,218 +408,17 @@ function LatestMock({ d }: { d: Dashboard }) {
               </dd>
             </div>
           </dl>
-          <Link to={`/exam/${m.id}/result`} className="mt-3 inline-flex text-sm font-medium text-brand hover:underline">
-            View mock result <span aria-hidden="true">&nbsp;→</span>
-          </Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link to={`/exam/${m.id}/result`} className="inline-flex h-10 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-medium text-ink hover:bg-surface-2">
+              Result sheet
+            </Link>
+            <Link to="/exam" className="inline-flex h-10 items-center rounded-lg px-3 text-sm font-medium text-brand hover:bg-brand-soft">
+              New mock exam
+            </Link>
+          </div>
         </>
       )}
     </Card>
   )
 }
 
-function TypingSummaryCard({ title, paper, lang, s, max }: { title: string; paper: number; lang: 'hi' | 'en'; s: TypingSummary; max: number }) {
-  return (
-    <Card as="article">
-      <div className="flex items-baseline justify-between gap-2">
-        <h3 className="font-semibold text-ink">
-          {title} <span className="text-sm font-normal text-ink-3">· Paper {paper}</span>
-        </h3>
-        <span className="text-xs text-ink-3">
-          {s.attempts} {s.attempts === 1 ? 'attempt' : 'attempts'}
-        </span>
-      </div>
-      {s.attempts === 0 ? (
-        <div className="mt-2 text-sm text-ink-2">
-          <p>No {title} attempts yet.</p>
-          <Link to={`/typing/${lang}`} className="mt-2 inline-flex font-medium text-brand hover:underline">
-            Type a passage <span aria-hidden="true">&nbsp;→</span>
-          </Link>
-        </div>
-      ) : (
-        <>
-          <dl className="mt-3 grid grid-cols-3 gap-3">
-            <div>
-              <dt className="text-xs text-ink-3">Latest net speed</dt>
-              <dd className="text-lg font-semibold whitespace-nowrap text-ink sm:text-xl">
-                {fmtNumber(s.latestNetWpm)} <span className="text-sm font-normal text-ink-3">WPM</span>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-ink-3">Latest accuracy</dt>
-              <dd className="text-lg font-semibold whitespace-nowrap text-ink sm:text-xl">{fmtPercent(s.latestAccuracy)}</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-ink-3">Latest marks</dt>
-              <dd className="text-lg font-semibold whitespace-nowrap text-ink sm:text-xl">
-                {s.latestMarks != null ? (
-                  <>
-                    {fmtMarks(s.latestMarks)} <span className="text-sm font-normal text-ink-3">/ {fmtMarks(max)}</span>
-                  </>
-                ) : (
-                  <span className="text-sm font-normal text-ink-2" title="The latest attempt was a short passage; its marks are not comparable with the full paper.">
-                    Short passage
-                  </span>
-                )}
-              </dd>
-            </div>
-          </dl>
-          <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 border-t border-line pt-3 text-sm">
-            <dt className="text-ink-2">Average net speed, last 5 attempts</dt>
-            <dd className="text-right text-ink tabular-nums">{fmtNumber(s.averageNetWpm)} WPM</dd>
-            <dt className="text-ink-2">Average accuracy, last 5 attempts</dt>
-            <dd className="text-right text-ink tabular-nums">{fmtPercent(s.averageAccuracy)}</dd>
-            <dt className="text-ink-2">Best net speed</dt>
-            <dd className="text-right text-ink tabular-nums">{fmtNumber(s.bestNetWpm)} WPM</dd>
-          </dl>
-          <Link to={`/analytics?tab=${lang}`} className="mt-3 inline-flex text-sm font-medium text-brand hover:underline">
-            Mistakes and trends <span aria-hidden="true">&nbsp;→</span>
-          </Link>
-        </>
-      )}
-    </Card>
-  )
-}
-
-type Measure = 'minutes' | 'sessions'
-
-function ActivityChart({ activity }: { activity: Dashboard['activity'] }) {
-  const [measure, setMeasure] = useState<Measure>('minutes')
-  const sessions = activity.reduce((a, d) => a + d.sessions, 0)
-  const minutes = activity.reduce((a, d) => a + d.minutes, 0)
-  const days = activity.filter((d) => d.sessions > 0).length
-  const fmtMin = (v: number) => fmtNumber(v, 1)
-  const data: ColumnDatum[] = activity.map((d) => ({
-    key: d.date,
-    label: shortDay(d.date),
-    value: measure === 'minutes' ? d.minutes : d.sessions,
-    tip: {
-      title: new Date(d.date + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }),
-      value: measure === 'minutes' ? `${fmtMin(d.minutes)} active min` : `${d.sessions} ${d.sessions === 1 ? 'session' : 'sessions'}`,
-      lines: [measure === 'minutes' ? `${d.sessions} ${d.sessions === 1 ? 'session' : 'sessions'}` : `${fmtMin(d.minutes)} active min`],
-    },
-  }))
-  const first = activity[0]?.date
-  const last = activity.at(-1)?.date
-  return (
-    <Figure
-      level={2}
-      title={`Practice activity, last ${activity.length} days`}
-      description={
-        sessions > 0
-          ? `${sessions} ${sessions === 1 ? 'session' : 'sessions'} · ${fmtMin(minutes)} active minutes · practised on ${days} of ${activity.length} days`
-          : undefined
-      }
-      actions={
-        sessions > 0 ? (
-          <MeasureToggle
-            label="Measure"
-            value={measure}
-            onChange={setMeasure}
-            options={[
-              { value: 'minutes', label: 'Minutes' },
-              { value: 'sessions', label: 'Sessions' },
-            ]}
-          />
-        ) : undefined
-      }
-      table={
-        sessions > 0 ? (
-          <DataTable
-            caption="Practice activity per day"
-            rows={activity.filter((a) => a.sessions > 0)}
-            rowKey={(r) => r.date}
-            columns={[
-              { header: 'Day (UTC)', cell: (r) => shortDay(r.date) },
-              { header: 'Sessions', cell: (r) => r.sessions, numeric: true },
-              { header: 'Active minutes', cell: (r) => fmtMin(r.minutes), numeric: true },
-            ]}
-          />
-        ) : undefined
-      }
-    >
-      {sessions === 0 ? (
-        <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-sm text-ink-2">
-          No submitted attempts between {first ? shortDay(first) : '—'} and {last ? shortDay(last) : '—'}.
-        </p>
-      ) : (
-        <>
-          <ColumnChart data={data} format={(v) => (measure === 'minutes' ? fmtNumber(v, 0) : String(v))} ariaLabel={`${measure === 'minutes' ? 'Active minutes' : 'Sessions'} per day`} tickEvery={7} />
-          <p className="mt-1 text-xs text-ink-3">Submitted typing, Word and Excel attempts (including papers inside full mocks), by day of submission in UTC. Table lists days with practice only.</p>
-        </>
-      )}
-    </Figure>
-  )
-}
-
-function RecentList({ items }: { items: HistoryItem[] }) {
-  if (items.length === 0)
-    return (
-      <p className="mt-2 text-sm text-ink-2">
-        Nothing submitted yet.{' '}
-        <Link to="/typing/hi" className="font-medium text-brand hover:underline">
-          Start practising
-        </Link>
-      </p>
-    )
-  return (
-    <>
-      <ul className="mt-2 divide-y divide-line">
-        {items.map((it) => (
-          <li key={`${it.type}-${it.id}`} className="py-2.5">
-            <RecentRow it={it} />
-          </li>
-        ))}
-      </ul>
-      <Link to="/history" className="mt-2 inline-flex text-sm font-medium text-brand hover:underline">
-        Full history <span aria-hidden="true">&nbsp;→</span>
-      </Link>
-    </>
-  )
-}
-
-function RecentRow({ it }: { it: HistoryItem }) {
-  const short = it.type === 'typing' && it.fullLength === false
-  return (
-    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-      <div className="min-w-0 flex-1">
-        <p className="flex flex-wrap items-center gap-1.5 text-xs text-ink-3">
-          <span className="font-medium text-ink-2">{historyTypeLabel(it)}</span>
-          <span>· {modeLabel(it.mode)}</span>
-          <span>· {it.at ? fmtRelative(it.at) : 'not completed'}</span>
-          {short && <Badge>Short passage</Badge>}
-        </p>
-        <Link to={resultLink(it)} className="line-clamp-2 block text-sm font-medium text-ink hover:text-brand hover:underline">
-          {it.title}
-        </Link>
-        {it.type === 'typing' && it.netWpm != null && (
-          <p className="text-xs text-ink-2">
-            {fmtNumber(it.netWpm)} net WPM · {fmtPercent(it.accuracy)} accuracy
-          </p>
-        )}
-      </div>
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        {it.type !== 'exam' && (
-          <span className="text-sm font-semibold text-ink tabular-nums">
-            {fmtMarks(it.marks)}
-            <span className="font-normal text-ink-3"> / {fmtMarks(it.max)}</span>
-          </span>
-        )}
-        {it.type === 'exam' ? (
-          it.qualified == null ? (
-            <Badge>Not completed</Badge>
-          ) : it.qualified ? (
-            <Badge tone="good">
-              <span aria-hidden="true">✓</span> All four qualified
-            </Badge>
-          ) : (
-            <Badge tone="bad">
-              <span aria-hidden="true">✕</span> Not all qualified
-            </Badge>
-          )
-        ) : (
-          <QualifiedBadge qualified={it.qualified} na={short} naLabel="Not comparable" />
-        )}
-      </div>
-    </div>
-  )
-}

@@ -877,6 +877,11 @@ namespace LdcApp.Api.Data.Migrations.Sqlite
                     b.Property<double>("ActiveSeconds")
                         .HasColumnType("REAL");
 
+                    b.Property<string>("Backspace")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("BackspaceCount")
                         .HasColumnType("INTEGER");
 
@@ -910,6 +915,10 @@ namespace LdcApp.Api.Data.Migrations.Sqlite
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("LastSavedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Layout")
+                        .HasMaxLength(10)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Mode")

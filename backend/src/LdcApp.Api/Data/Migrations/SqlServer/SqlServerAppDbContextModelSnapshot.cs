@@ -905,6 +905,11 @@ namespace LdcApp.Api.Data.Migrations.SqlServer
                     b.Property<double>("ActiveSeconds")
                         .HasColumnType("float");
 
+                    b.Property<string>("Backspace")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
                     b.Property<int>("BackspaceCount")
                         .HasColumnType("int");
 
@@ -939,6 +944,10 @@ namespace LdcApp.Api.Data.Migrations.SqlServer
 
                     b.Property<DateTime>("LastSavedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Layout")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Mode")
                         .IsRequired()

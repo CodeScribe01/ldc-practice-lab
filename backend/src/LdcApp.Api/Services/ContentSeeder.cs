@@ -188,21 +188,29 @@ public sealed class ContentSeeder(
                 int number = lang == "hi" ? 1 : 2;
                 var spec = cfg?.Papers.FirstOrDefault(x => x.Number == number);
                 int examWords = spec?.PassageWords ?? (lang == "hi" ? 400 : 500);
-                string paperSlug = "practice-" + slug;
+                string name = lang == "hi" ? "Hindi typing (DevLys 010)" : "English typing";
+                // hi-hard-03 → the ranked practice set model-hi-hard-03 (MODEL PAPER); other exam-length passages → practice-<slug>.
+                var level = LevelSet.Match(slug);
+                string paperSlug = level.Success ? $"model-{lang}-{level.Groups[2].Value}-{level.Groups[3].Value}" : "practice-" + slug;
+                string levelName = level.Success ? char.ToUpperInvariant(level.Groups[2].Value[0]) + level.Groups[2].Value[1..] : "";
                 if (words >= examWords * 0.9 && !await db.ExamPapers.AnyAsync(x => x.Slug == paperSlug, ct))
                 {
                     var json = new JsonObject
                     {
                         ["slug"] = paperSlug,
-                        ["title"] = $"Practice passage · {(lang == "hi" ? "Hindi typing (DevLys 010)" : "English typing")} · {Str(p, "title")}",
+                        ["title"] = level.Success
+                            ? $"MODEL PAPER · {name} · {levelName} set {int.Parse(level.Groups[3].Value)} · {Str(p, "title")}"
+                            : $"Practice passage · {name} · {Str(p, "title")}",
                         ["examCycle"] = cfg?.Code,
                         ["paperNumber"] = number,
                         ["language"] = lang,
                         ["kind"] = "typing",
-                        ["difficulty"] = Str(p, "difficulty") ?? "advanced",
-                        ["paperType"] = PaperTypes.Practice,
-                        ["authenticity"] = Authenticity.PracticeExercise,
-                        ["authenticityNotes"] = "Original passage written for this app at the official length. Not an RSSB passage.",
+                        ["difficulty"] = level.Success ? level.Groups[2].Value : Str(p, "difficulty") ?? "advanced",
+                        ["paperType"] = level.Success ? PaperTypes.Model : PaperTypes.Practice,
+                        ["authenticity"] = level.Success ? Authenticity.ModelPaper : Authenticity.PracticeExercise,
+                        ["authenticityNotes"] = level.Success
+                            ? $"Model paper: an original passage written for this app at the official length, ranked {levelName} by how hard it is to type. Not an RSSB or previous-year paper."
+                            : "Original passage written for this app at the official length. Not an RSSB passage.",
                         ["source"] = "original-content",
                         ["durationSeconds"] = spec?.DurationSeconds ?? 600,
                         ["maxMarks"] = spec?.MaxMarks ?? 25,
@@ -281,6 +289,9 @@ public sealed class ContentSeeder(
     }
 
     /// <summary>A fixed set of public model papers (same seeds on every installation).</summary>
+    /// <summary>Passages written as ranked practice sets: hi-medium-01 … en-extreme-10.</summary>
+    private static readonly System.Text.RegularExpressions.Regex LevelSet = new(@"^(hi|en)-(medium|hard|extreme)-(\d\d)$");
+
     private async Task SeedModelPapersAsync(CancellationToken ct)
     {
         var plan = new (string Kind, int Count, int SeedBase)[] { ("typing-hi", 3, 1100), ("typing-en", 3, 2100), ("word", 4, 3100), ("excel", 4, 4100) };

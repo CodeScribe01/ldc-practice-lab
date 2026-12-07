@@ -324,6 +324,18 @@ public sealed class TypingAttempt
     public DateTime StartedAt { get; set; }
     public int? DurationLimitSeconds { get; set; }
     public DateTime? DeadlineAt { get; set; }
+    /// <summary>
+    /// What Backspace may do in this attempt: word (only inside the word being typed, the RSSB rule), free (anything), off (nothing).
+    /// Exam mode always follows the configured rule; practice and timed tests use the candidate's choice.
+    /// </summary>
+    [MaxLength(8)]
+    public string Backspace { get; set; } = "word";
+    /// <summary>
+    /// Hindi keyboard used for practice: devlys (the RSSB test), krutidev, gail (Mangal, Remington GAIL) or inscript
+    /// (Mangal, InScript). Null for English. The typed text is always stored as DevLys 010 keystrokes and marked the same way.
+    /// </summary>
+    [MaxLength(10)]
+    public string? Layout { get; set; }
     public double ActiveSeconds { get; set; }
     public string DraftText { get; set; } = "";
     public int KeystrokeCount { get; set; }
