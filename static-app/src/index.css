@@ -4,13 +4,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens. Components use the semantic names (bg-surface, text-ink, border-line, bg-brand …) so light and dark
- * themes are switched in one place.
+ * Design tokens. Components use the semantic names (bg-surface, text-ink, border-line, bg-brand …) so themes, brightness
+ * levels and accents are switched in one place. Appearance settings arrive as data attributes on <html>
+ * (lib/appearance.ts, public/theme-init.js).
  */
 @theme {
   --font-sans: 'Segoe UI', system-ui, -apple-system, 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
   --font-mono: 'Cascadia Mono', Consolas, 'Courier New', monospace;
-  --font-devlys: 'DevLys 010', 'Devlys 010', 'DevLys010', 'Devlys_010', 'LdcUserDevlys';
+  /* Kruti Dev 010 draws the same keys as the same letters (verified glyph by glyph), so either font can show DevLys text. */
+  --font-devlys: 'DevLys 010', 'Devlys 010', 'DevLys010', 'Devlys_010', 'LdcUserDevlys', 'Kruti Dev 010', 'KrutiDev010';
+  --font-krutidev: 'Kruti Dev 010', 'KrutiDev010', 'DevLys 010', 'Devlys 010', 'DevLys010', 'Devlys_010', 'LdcUserDevlys';
   --font-hindi: 'Nirmala UI', 'Mangal', 'Noto Sans Devanagari', 'Kokila', sans-serif;
 
   --color-canvas: var(--c-canvas);
@@ -24,6 +27,7 @@
   --color-brand: var(--c-brand);
   --color-brand-ink: var(--c-brand-ink);
   --color-brand-soft: var(--c-brand-soft);
+  --color-brand-bright: var(--c-brand-bright);
   --color-good: var(--c-good);
   --color-good-soft: var(--c-good-soft);
   --color-bad: var(--c-bad);
@@ -32,44 +36,146 @@
   --color-warn-soft: var(--c-warn-soft);
   --color-info: var(--c-info);
   --color-info-soft: var(--c-info-soft);
+
+  /* Practice levels */
+  --color-lv-medium: var(--c-lv-medium);
+  --color-lv-medium-soft: var(--c-lv-medium-soft);
+  --color-lv-hard: var(--c-lv-hard);
+  --color-lv-hard-soft: var(--c-lv-hard-soft);
+  --color-lv-extreme: var(--c-lv-extreme);
+  --color-lv-extreme-soft: var(--c-lv-extreme-soft);
+
+  /* Sidebar */
+  --color-side: var(--c-side);
+  --color-side-hover: var(--c-side-hover);
+  --color-side-active: var(--c-side-active);
+  --color-side-ink: var(--c-side-ink);
+  --color-side-text: var(--c-side-text);
+  --color-side-muted: var(--c-side-muted);
+  --color-side-line: var(--c-side-line);
+  --color-side-accent: var(--c-side-accent);
 }
 
+/* Light theme. The default brightness is "soft" (level 2): no pure-white surfaces. */
 :root {
   color-scheme: light;
+  --c-canvas: #e9ecef;
+  --c-surface: #f4f5f7;
+  --c-surface-2: #e4e7eb;
+  --c-ink: #161a22;
+  --c-ink-2: #3f4653;
+  --c-ink-3: #555d6a;
+  --c-line: #d6dadf;
+  --c-line-strong: #b5bdc6;
+
+  --c-brand: #2f49d1;
+  --c-brand-ink: #ffffff;
+  /* Tint of the accent on the current surface: follows both the accent and the brightness level. */
+  --c-brand-soft: color-mix(in srgb, var(--c-brand) 13%, var(--c-surface));
+  --c-brand-bright: #8b9cf5;
+
+  --c-good: #0f6e52;
+  --c-good-soft: #d5ece2;
+  --c-bad: #b42318;
+  --c-bad-soft: #f6dfdc;
+  --c-warn: #9a4a06;
+  --c-warn-soft: #f5e7cf;
+  --c-info: #1c57b0;
+  --c-info-soft: #dce6f4;
+
+  --c-lv-medium: #0e6b65;
+  --c-lv-medium-soft: #d3e9e6;
+  --c-lv-hard: #9c430b;
+  --c-lv-hard-soft: #f3ddcd;
+  --c-lv-extreme: #161a22;
+  --c-lv-extreme-soft: #d9dce2;
+
+  --c-side: #14171d;
+  --c-side-hover: #1e222b;
+  --c-side-active: #2a2f3a;
+  --c-side-ink: #ffffff;
+  --c-side-text: #c9ccd6;
+  --c-side-muted: #9298a6;
+  --c-side-line: #262a33;
+  --c-side-accent: var(--c-brand-bright);
+}
+
+/* Brightness of the light theme: 0 dimmest … 4 bright white. Level 2 is the :root default above. */
+:root:not(.dark)[data-brightness='0'] {
+  --c-canvas: #dcdfe4;
+  --c-surface: #e8ebee;
+  --c-surface-2: #d5d9df;
+  --c-line: #c5cbd3;
+  --c-line-strong: #a9b1bc;
+}
+:root:not(.dark)[data-brightness='1'] {
+  --c-canvas: #e3e6ea;
+  --c-surface: #eef0f3;
+  --c-surface-2: #dde1e6;
+  --c-line: #cdd2d9;
+  --c-line-strong: #afb7c1;
+}
+:root:not(.dark)[data-brightness='3'] {
+  --c-canvas: #f0f2f4;
+  --c-surface: #fafafb;
+  --c-surface-2: #ebeef1;
+  --c-line: #dce1e6;
+  --c-line-strong: #bac3cc;
+}
+:root:not(.dark)[data-brightness='4'] {
   --c-canvas: #f4f6f8;
   --c-surface: #ffffff;
   --c-surface-2: #eef2f5;
-  --c-ink: #14202b;
-  --c-ink-2: #44525f;
-  --c-ink-3: #6b7885;
   --c-line: #dbe2e8;
   --c-line-strong: #b9c4ce;
-  --c-brand: #0f766e;
-  --c-brand-ink: #ffffff;
-  --c-brand-soft: #d9f2ee;
-  --c-good: #15803d;
-  --c-good-soft: #dcf5e4;
-  --c-bad: #b42318;
-  --c-bad-soft: #fde4e1;
-  --c-warn: #a15c07;
-  --c-warn-soft: #fdf0d5;
-  --c-info: #1d5fa8;
-  --c-info-soft: #e0ecfa;
+}
+
+/* Accent colours, light theme (indigo is the default above). */
+:root[data-accent='teal'] {
+  --c-brand: #0b6a63;
+  --c-brand-bright: #2bb3a3;
+}
+:root[data-accent='blue'] {
+  --c-brand: #1c57b0;
+  --c-brand-bright: #6aa7f0;
+}
+:root[data-accent='violet'] {
+  --c-brand: #6d3fc4;
+  --c-brand-bright: #b497f2;
+}
+:root[data-accent='graphite'] {
+  --c-brand: #2e3440;
+  --c-brand-bright: #d3d8e0;
+}
+
+/* Light sidebar instead of the dark one. */
+:root[data-sidebar='light'] {
+  --c-side: var(--c-surface);
+  --c-side-hover: var(--c-surface-2);
+  --c-side-active: var(--c-brand-soft);
+  --c-side-ink: var(--c-ink);
+  --c-side-text: var(--c-ink-2);
+  --c-side-muted: var(--c-ink-3);
+  --c-side-line: var(--c-line);
+  --c-side-accent: var(--c-brand);
 }
 
 .dark {
   color-scheme: dark;
-  --c-canvas: #0d1419;
-  --c-surface: #151e25;
-  --c-surface-2: #1d2830;
-  --c-ink: #e6edf2;
-  --c-ink-2: #b2bec8;
-  --c-ink-3: #8593a0;
-  --c-line: #2a3641;
-  --c-line-strong: #3b4a57;
-  --c-brand: #2bb3a3;
-  --c-brand-ink: #062521;
-  --c-brand-soft: #123a36;
+  --c-canvas: #111318;
+  --c-surface: #181b22;
+  --c-surface-2: #20242c;
+  --c-ink: #e6e9ef;
+  --c-ink-2: #b8bec9;
+  --c-ink-3: #8f96a3;
+  --c-line: #2a2f38;
+  --c-line-strong: #3b414c;
+
+  --c-brand: #8b9cf5;
+  --c-brand-ink: #0e1440;
+  --c-brand-soft: color-mix(in srgb, var(--c-brand) 18%, var(--c-surface));
+  --c-brand-bright: #8b9cf5;
+
   --c-good: #4ade80;
   --c-good-soft: #133322;
   --c-bad: #f87171;
@@ -78,6 +184,73 @@
   --c-warn-soft: #3a2a0c;
   --c-info: #7cb3f0;
   --c-info-soft: #172b44;
+
+  --c-lv-medium: #3cc2b7;
+  --c-lv-medium-soft: #12312f;
+  --c-lv-hard: #f08a4b;
+  --c-lv-hard-soft: #3a2414;
+  --c-lv-extreme: #e6e9ef;
+  --c-lv-extreme-soft: #2a2f38;
+
+  --c-side: #0b0d11;
+  --c-side-hover: #161920;
+  --c-side-active: #222631;
+  --c-side-ink: #ffffff;
+  --c-side-text: #c3c8d2;
+  --c-side-muted: #8f96a3;
+  --c-side-line: #1d2028;
+  --c-side-accent: var(--c-brand);
+}
+:root.dark[data-accent='teal'] {
+  --c-brand: #2bb3a3;
+  --c-brand-ink: #062521;
+  --c-brand-bright: #2bb3a3;
+}
+:root.dark[data-accent='blue'] {
+  --c-brand: #6aa7f0;
+  --c-brand-ink: #071c36;
+  --c-brand-bright: #6aa7f0;
+}
+:root.dark[data-accent='violet'] {
+  --c-brand: #b497f2;
+  --c-brand-ink: #1e0f3d;
+  --c-brand-bright: #b497f2;
+}
+:root.dark[data-accent='graphite'] {
+  --c-brand: #d3d8e0;
+  --c-brand-ink: #111318;
+  --c-brand-bright: #d3d8e0;
+}
+:root.dark[data-sidebar='light'] {
+  --c-side: var(--c-surface);
+  --c-side-hover: var(--c-surface-2);
+  --c-side-active: var(--c-brand-soft);
+  --c-side-ink: var(--c-ink);
+  --c-side-text: var(--c-ink-2);
+  --c-side-muted: var(--c-ink-3);
+  --c-side-line: var(--c-line);
+  --c-side-accent: var(--c-brand);
+}
+
+/* Text size and density (rem and Tailwind's --spacing scale with them). Percentages keep the browser's own setting. */
+:root[data-text='small'] {
+  font-size: 93.75%;
+}
+:root[data-text='large'] {
+  font-size: 106.25%;
+}
+:root[data-text='larger'] {
+  font-size: 112.5%;
+}
+:root[data-density='compact'] {
+  --spacing: 0.21rem;
+}
+/* Test screens keep the examination's own sizes, so practice looks like the real paper. */
+:root[data-focus][data-text] {
+  font-size: 100%;
+}
+:root[data-focus][data-density] {
+  --spacing: 0.25rem;
 }
 
 html,
@@ -104,6 +277,11 @@ body {
   font-size: 1.35em;
   line-height: 1.6;
 }
+.font-krutidev {
+  font-family: var(--font-krutidev);
+  font-size: 1.35em;
+  line-height: 1.6;
+}
 
 /* Office-like surfaces of the simulators are always light, as in Word/Excel 2013. */
 .office-surface {
@@ -118,4 +296,11 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

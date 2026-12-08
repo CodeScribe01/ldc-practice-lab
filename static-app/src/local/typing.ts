@@ -4,6 +4,9 @@
  */
 import { evaluateTyping, tokenize } from '../engines/typing/index.ts'
 import type { PassageDto, SaveResult, TypingAttempt, TypingMode, TypingResult } from '../lib/types.ts'
+
+type Backspace = TypingAttempt['backspace']
+type Layout = NonNullable<TypingAttempt['layout']>
 import { addSeconds, fail, isFinal, isSpace, ms, newId, nowIso, requireClientKey, threshold } from './common.ts'
 import { content, paperPassage, paperSpec } from './content.ts'
 import { allRecords, getRecord, putRecord } from './db.ts'
@@ -41,6 +44,17 @@ export interface TypingRecord {
   startedAt: string
   deadlineAt: string | null
   durationLimitSeconds: number | null
+  /**
+   * What Backspace may do: word (only inside the word being typed, the RSSB rule), free (anything), off (nothing).
+   * Exam mode always follows the configured rule; practice and timed tests use the candidate's choice.
+   * Missing in attempts saved before this setting existed (read as 'word').
+   */
+  backspace?: Backspace
+  /**
+   * Hindi keyboard used for practice (devlys, krutidev, gail, inscript); null for English. The typed text is always
+   * stored as DevLys 010 keystrokes and marked the same way. Missing in older attempts (read as devlys for Hindi).
+   */
+  layout?: Layout | null
   activeSeconds: number
   draftText: string
   keystrokes: number
@@ -57,6 +71,10 @@ export interface TypingRecord {
 }
 
 const MODES: TypingMode[] = ['learning', 'practice', 'timed', 'exam']
+export const BACKSPACE_MODES: Backspace[] = ['word', 'free', 'off']
+export const HINDI_LAYOUTS: Layout[] = ['devlys', 'krutidev', 'gail', 'inscript']
+const backspaceOf = (a: TypingRecord): Backspace => a.backspace ?? 'word'
+const layoutOf = (a: TypingRecord): Layout | null => (a.layout !== undefined ? a.layout : a.language === 'hi' ? 'devlys' : null)
 const cfg = () => content.cycle.config
 const spec = (language: 'hi' | 'en') => paperSpec(language === 'hi' ? 1 : 2)
 
@@ -67,12 +85,26 @@ async function load(id: string): Promise<TypingRecord> {
 }
 
 export async function startTyping(
-  body: { clientKey?: string; passageSlug?: string | null; paperSlug?: string | null; mode?: string; durationSeconds?: number | null },
+  body: {
+    clientKey?: string
+    passageSlug?: string | null
+    paperSlug?: string | null
+    mode?: string
+    durationSeconds?: number | null
+    backspace?: string | null
+    layout?: string | null
+  },
   examAttemptId: string | null = null,
 ): Promise<TypingAttempt> {
   const clientKey = requireClientKey(body.clientKey)
   const mode = body.mode as TypingMode
   if (!MODES.includes(mode)) throw fail(400, `mode must be one of ${MODES.join(', ')}.`, 'validation')
+  if (body.backspace != null && !BACKSPACE_MODES.includes(body.backspace as Backspace)) {
+    throw fail(400, `backspace must be one of ${BACKSPACE_MODES.join(', ')}.`, 'validation')
+  }
+  if (body.layout != null && !HINDI_LAYOUTS.includes(body.layout as Layout)) {
+    throw fail(400, `layout must be one of ${HINDI_LAYOUTS.join(', ')}.`, 'validation')
+  }
   const existing = (await allRecords<TypingRecord>('typing')).find((a) => a.clientKey === clientKey)
   if (existing) return toDto(existing)
 
@@ -92,6 +124,9 @@ export async function startTyping(
   }
 
   const duration = mode === 'exam' ? (paperDuration ?? 600) : mode === 'timed' ? Math.min(3600, Math.max(60, body.durationSeconds ?? paperDuration ?? 600)) : null
+  const official: Backspace = cfg().rules.typing.backspaceUntilSpaceOrEnter ? 'word' : 'free'
+  const backspace: Backspace = mode === 'exam' ? official : mode === 'learning' ? 'free' : ((body.backspace as Backspace | null | undefined) ?? official)
+  const layout: Layout | null = passage.language !== 'hi' ? null : mode === 'exam' ? 'devlys' : ((body.layout as Layout | null | undefined) ?? 'devlys')
   const now = nowIso()
   const a: TypingRecord = {
     id: newId(),
@@ -102,6 +137,8 @@ export async function startTyping(
     startedAt: now,
     deadlineAt: (mode === 'exam' || mode === 'timed') && duration !== null ? addSeconds(now, duration) : null,
     durationLimitSeconds: duration,
+    backspace,
+    layout,
     activeSeconds: 0,
     draftText: '',
     keystrokes: 0,
@@ -158,8 +195,9 @@ export async function saveTypingDraft(id: string, body: { text?: string; keystro
   const seq = body.seq ?? 0
   if (seq <= a.seq) return { accepted: true, status: a.status, seq: a.seq, serverNow: now, reason: 'Stale save ignored.' }
   const text = limit(body.text ?? '')
-  if ((a.mode === 'exam' || a.mode === 'timed') && !preservesCommittedWords(a.draftText, text)) {
-    return { accepted: false, status: a.status, seq: a.seq, serverNow: now, reason: 'Committed words cannot be changed.' }
+  if (!editAllowedFor(a, text)) {
+    const reason = backspaceOf(a) === 'off' ? 'Backspace is off in this test: typed text cannot be changed.' : 'Committed words cannot be changed.'
+    return { accepted: false, status: a.status, seq: a.seq, serverNow: now, reason }
   }
   a.draftText = text
   a.keystrokes = Math.max(a.keystrokes, body.keystrokes ?? 0)
@@ -182,7 +220,8 @@ export async function submitTyping(id: string, body: { submissionKey?: string; t
   const expired = !!a.deadlineAt && ms(now) > ms(a.deadlineAt) + rules.submitGraceSeconds * 1000
   if (!expired) {
     const text = limit(body.text ?? '')
-    if (!((a.mode === 'exam' || a.mode === 'timed') && !preservesCommittedWords(a.draftText, text))) {
+    // Text that breaks the attempt's backspace setting is ignored; the last saved draft is marked instead.
+    if (editAllowedFor(a, text)) {
       a.draftText = text
       a.keystrokes = Math.max(a.keystrokes, body.keystrokes ?? 0)
       a.backspaces = Math.max(a.backspaces, body.backspaces ?? 0)
@@ -221,6 +260,9 @@ export async function typingResult(id: string): Promise<TypingResult> {
     startedAt: a.startedAt,
     submittedAt: a.submittedAt,
     examAttemptId: a.examAttemptId,
+    durationSeconds: a.durationLimitSeconds,
+    backspace: backspaceOf(a),
+    layout: layoutOf(a),
     passage: { slug: a.passage.slug, title: a.passage.title, text: a.passage.text, unicodeText: a.passage.unicodeText },
     paperSlug: a.paperSlug,
     typedText: a.draftText,
@@ -254,7 +296,7 @@ export async function typingResult(id: string): Promise<TypingResult> {
     definitions: {
       accuracy: 'Correct words ÷ (correct + incorrect + missed + extra words) × 100, counted only over the part of the passage you reached.',
       grossWpm: 'Typed words ÷ minutes of active typing.',
-      netWpm: 'Correct words ÷ minutes of active typing.',
+      netWpm: 'Correct words per minute: correct words ÷ minutes of active typing.',
       marks: `Official marks = correct words × ${s.marksPerWord} (maximum ${s.maxMarks}). Speed and accuracy are practice metrics only.`,
     },
     errorCounts: r.errorCounts,
@@ -310,6 +352,20 @@ function evaluate(a: TypingRecord): TypingResultRecord {
   }
 }
 
+/**
+ * Whether a new draft keeps to the attempt's backspace setting. Checked for timed and exam attempts, whose results are
+ * scored under test conditions; in untimed practice the browser alone applies the setting.
+ */
+function editAllowedFor(a: TypingRecord, next: string): boolean {
+  return (a.mode !== 'exam' && a.mode !== 'timed') || editAllowed(backspaceOf(a), a.draftText, next)
+}
+
+export function editAllowed(backspace: Backspace, previous: string, next: string): boolean {
+  if (backspace === 'free') return true
+  if (backspace === 'off') return next.startsWith(previous)
+  return preservesCommittedWords(previous, next)
+}
+
 /** Words committed with Space/Enter cannot be edited: everything up to the previous draft's last whitespace must remain. */
 export function preservesCommittedWords(previous: string, next: string): boolean {
   let last = -1
@@ -343,6 +399,8 @@ function toDto(a: TypingRecord): TypingAttempt {
     startedAt: a.startedAt,
     deadlineAt: a.deadlineAt,
     durationSeconds: a.durationLimitSeconds,
+    backspace: backspaceOf(a),
+    layout: layoutOf(a),
     activeSeconds: a.activeSeconds,
     serverNow: nowIso(),
     draftText: a.draftText,

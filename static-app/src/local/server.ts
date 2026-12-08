@@ -2,7 +2,7 @@
  * The in-browser replacement for the ASP.NET Core API: the same paths, request bodies and response shapes, answered
  * from the bundled content and the candidate's records in IndexedDB. lib/api.ts sends every request here.
  */
-import type { PaperDetail, PaperListItem, PassageListItem } from '../lib/types.ts'
+import type { PaperDetail, PaperListItem, PassageWithStats } from '../lib/types.ts'
 import * as analytics from './analytics.ts'
 import { fail } from './common.ts'
 import { content, type Paper } from './content.ts'
@@ -31,13 +31,33 @@ route('GET', '/exam-cycle', () => content.cycle)
 route('GET', '/skills', () => [...content.skills].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0)))
 route('GET', '/papers', async ({ query }) => listPapers(query))
 route('GET', '/papers/([^/]+)', async ({ params }) => paperDetail(decodeURIComponent(params[0])))
-route('GET', '/passages', ({ query }) => {
+route('GET', '/passages', async ({ query }) => {
   const language = query.get('language')
   const difficulty = query.get('difficulty')
+  // The candidate's own finished attempts on each passage, for the test series list.
+  const mine = new Map<string, { attempts: number; bestGrossWpm: number; bestAccuracy: number; lastAt: string | null }>()
+  for (const a of await allRecords<TypingRecord>('typing')) {
+    if (!a.result) continue
+    const s = mine.get(a.passage.slug)
+    const at = a.submittedAt
+    if (!s) mine.set(a.passage.slug, { attempts: 1, bestGrossWpm: a.result.grossWpm, bestAccuracy: a.result.accuracyPercent, lastAt: at })
+    else {
+      s.attempts++
+      s.bestGrossWpm = Math.max(s.bestGrossWpm, a.result.grossWpm)
+      s.bestAccuracy = Math.max(s.bestAccuracy, a.result.accuracyPercent)
+      if (at && (!s.lastAt || at > s.lastAt)) s.lastAt = at
+    }
+  }
   return content.passages
     .filter((p) => !p.slug.startsWith('gen-') && (!language || p.language === language) && (!difficulty || p.difficulty === difficulty))
     .sort((a, b) => (a.language === b.language ? a.wordCount - b.wordCount : a.language < b.language ? -1 : 1))
-    .map(({ slug, language, title, difficulty, topic, wordCount, authenticity }): PassageListItem => ({ slug, language, title, difficulty, topic, wordCount, authenticity }))
+    .map(({ slug, language, title, difficulty, topic, wordCount, authenticity }): PassageWithStats => {
+      const s = mine.get(slug)
+      return {
+        slug, language, title, difficulty, topic, wordCount, authenticity,
+        attempts: s?.attempts ?? 0, bestGrossWpm: s?.bestGrossWpm ?? null, bestAccuracy: s?.bestAccuracy ?? null, lastAt: s?.lastAt ?? null,
+      }
+    })
 })
 route('GET', '/passages/([^/]+)', ({ params }) => {
   const p = content.passage(decodeURIComponent(params[0]))
@@ -108,16 +128,27 @@ function protectStorage() {
 
 // ------------------------------------------------------------------------------------------ Papers
 
-/** Completed attempts per paper (the API's AttemptCountsAsync). */
-async function attemptCounts(): Promise<Map<string, number>> {
-  const counts = new Map<string, number>()
-  const add = (slug: string | null) => slug && counts.set(slug, (counts.get(slug) ?? 0) + 1)
-  for (const a of await allRecords<TypingRecord>('typing')) if (a.status !== 'in-progress') add(a.paperSlug)
-  for (const a of await allRecords<EfficiencyRecord>('efficiency')) if (a.status !== 'in-progress') add(a.paperSlug)
+interface PaperStats {
+  attempts: number
+  bestMarks: number | null
+}
+
+/** Finished attempts and best marks per paper (the API's AttemptCountsAsync); abandoned attempts are left out of the best mark. */
+async function attemptCounts(): Promise<Map<string, PaperStats>> {
+  const counts = new Map<string, PaperStats>()
+  const add = (slug: string | null, status: string, marks: number | null) => {
+    if (!slug) return
+    const s = counts.get(slug) ?? { attempts: 0, bestMarks: null }
+    s.attempts++
+    if (status !== 'abandoned' && marks !== null && (s.bestMarks === null || marks > s.bestMarks)) s.bestMarks = marks
+    counts.set(slug, s)
+  }
+  for (const a of await allRecords<TypingRecord>('typing')) if (a.status !== 'in-progress') add(a.paperSlug, a.status, a.result?.marks ?? null)
+  for (const a of await allRecords<EfficiencyRecord>('efficiency')) if (a.status !== 'in-progress') add(a.paperSlug, a.status, a.marks)
   return counts
 }
 
-function listItem(p: Paper, counts: Map<string, number>): PaperListItem {
+function listItem(p: Paper, counts: Map<string, PaperStats>): PaperListItem {
   const j = p.json
   return {
     slug: j.slug,
@@ -140,7 +171,8 @@ function listItem(p: Paper, counts: Map<string, number>): PaperListItem {
     isGenerated: p.isGenerated,
     wordCount: p.wordCount,
     source: p.source ? { title: p.source.title, url: p.source.url, kind: p.source.kind } : null,
-    attempts: counts.get(j.slug) ?? 0,
+    attempts: counts.get(j.slug)?.attempts ?? 0,
+    bestMarks: counts.get(j.slug)?.bestMarks ?? null,
   }
 }
 

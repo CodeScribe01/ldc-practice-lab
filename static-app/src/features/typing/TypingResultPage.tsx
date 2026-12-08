@@ -4,9 +4,12 @@ import { Link, useParams } from 'react-router'
 import { devlysToUnicode } from '../../engines/devlys/index.ts'
 import { get } from '../../lib/api.ts'
 import { fmtDateTime, fmtMarks, fmtMinutes, fmtNumber } from '../../lib/format.ts'
-import type { TypingOp, TypingResult } from '../../lib/types.ts'
+import type { PassageWithStats, TypingOp, TypingResult } from '../../lib/types.ts'
 import { Alert, Badge, Button, Card, cx, Loading, PageHeader, Stat, Tabs } from '../../ui/primitives.tsx'
-import { useStartTyping } from './TypingHub.tsx'
+import { useStartTyping } from '../../lib/startAttempt.ts'
+import { mistakeKinds, mistakeSheet, mistakeWeight, type MistakeSheet } from './mistakes.ts'
+import { layoutLabel, NO_DEVLYS } from './layouts.ts'
+import { backspaceLabel, durationLabel, numberTests, startOptions, useTestSettings } from './testSettings.ts'
 
 export const errorTypeLabel: Record<string, string> = {
   spelling: 'Spelling',
@@ -38,8 +41,22 @@ export function ResultView({ r, compact }: { r: TypingResult; compact?: boolean 
   const m = r.metrics
   const relaxed = o.qualifyingMarks !== o.officialQualifyingMarks
   const integrity = (r.errorCounts.integrityInsufficientKeystrokes ?? 0) > 0
-  const errors = Object.entries(r.errorCounts).filter(([k, v]) => v > 0 && k !== 'integrityInsufficientKeystrokes')
   const fullLength = m.passageWords >= (hi ? 360 : 450)
+  const sheet = useMemo(() => mistakeSheet(r.operations, m), [r.operations, m])
+  const settings = useTestSettings()
+  // The next test of the series (passage tests only), started with the current settings.
+  const series = useQuery({
+    queryKey: ['passages', r.language],
+    queryFn: ({ signal }) => get<PassageWithStats[]>(`/passages?language=${r.language}`, signal),
+    enabled: !compact && !r.paperSlug && !r.examAttemptId,
+  })
+  const tests = useMemo(() => numberTests(series.data ?? []), [series.data])
+  const index = tests.findIndex((t) => t.slug === r.passage.slug)
+  const next = index >= 0 ? (tests[index + 1] ?? null) : null
+  const keyboard = hi && r.layout && r.layout !== 'devlys' ? ` · ${layoutLabel(r.layout)} keyboard` : ''
+  const conditions =
+    (r.mode === 'exam' ? 'RSSB exam conditions' : r.mode === 'learning' ? 'Learning mode' : `${durationLabel(r.durationSeconds)} · ${backspaceLabel(r.backspace ?? 'word')}`) +
+    keyboard
 
   return (
     <div className="space-y-6">
@@ -48,7 +65,8 @@ export function ResultView({ r, compact }: { r: TypingResult; compact?: boolean 
           title={`${hi ? 'Hindi' : 'English'} typing result`}
           subtitle={
             <>
-              <span lang={r.language}>{r.passage.title}</span> · {modeLabel[r.mode] ?? r.mode} · {fmtDateTime(r.submittedAt)}
+              {index >= 0 && `Test ${tests[index].number} · `}
+              <span lang={r.language}>{r.passage.title}</span> · {modeLabel[r.mode] ?? r.mode} ({conditions}) · {fmtDateTime(r.submittedAt)}
               {r.status === 'auto-submitted' && ' · submitted automatically when the time was over'}
             </>
           }
@@ -62,13 +80,25 @@ export function ResultView({ r, compact }: { r: TypingResult; compact?: boolean 
               <Button
                 variant="secondary"
                 busy={start.isPending}
-                onClick={() => start.mutate(r.paperSlug ? { paperSlug: r.paperSlug, mode: r.mode === 'exam' ? 'exam' : r.mode } : { passageSlug: r.passage.slug, mode: r.mode === 'exam' ? 'timed' : r.mode })}
+                onClick={() =>
+                  start.mutate(
+                    r.paperSlug
+                      ? { paperSlug: r.paperSlug, mode: r.mode }
+                      : { passageSlug: r.passage.slug, mode: r.mode, durationSeconds: r.durationSeconds ?? undefined, backspace: r.backspace, layout: r.layout ?? undefined },
+                  )
+                }
               >
-                Try this passage again
+                Retake this test
               </Button>
-              <Link to={`/typing/${r.language}`}>
-                <Button>More {hi ? 'Hindi' : 'English'} typing</Button>
-              </Link>
+              {next ? (
+                <Button busy={start.isPending} onClick={() => start.mutate({ passageSlug: next.slug, ...startOptions(settings) })}>
+                  Next: test {next.number}
+                </Button>
+              ) : (
+                <Link to={r.paperSlug ? `/practice/${r.language}` : `/typing/${r.language}`}>
+                  <Button>More {hi ? 'Hindi' : 'English'} typing</Button>
+                </Link>
+              )}
             </>
           }
         />
@@ -103,11 +133,12 @@ export function ResultView({ r, compact }: { r: TypingResult; compact?: boolean 
             <p className="mt-2 text-xs text-warn">This passage is shorter than the examination passage, so these marks are not comparable with the 25-mark paper.</p>
           )}
         </Card>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat label="Net speed" value={`${fmtNumber(m.netWpm)} wpm`} sub="correct words per minute (practice metric)" />
-          <Stat label="Gross speed" value={`${fmtNumber(m.grossWpm)} wpm`} sub="typed words per minute" />
-          <Stat label="Accuracy" value={`${fmtNumber(m.accuracyPercent)}%`} sub="over the part you reached" />
-          <Stat label="Time" value={fmtMinutes(m.elapsedSeconds)} />
+        <PracticeSheet sheet={sheet} seconds={m.elapsedSeconds} />
+      </section>
+
+      <Card>
+        <h2 className="mb-3 font-semibold text-ink">Word counts</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
           <Stat label="Correct" value={m.correctWords} tone="good" />
           <Stat label="Incorrect" value={m.incorrectWords} tone={m.incorrectWords ? 'bad' : undefined} />
           <Stat label="Missed" value={m.missedWords} tone={m.missedWords ? 'bad' : undefined} />
@@ -115,24 +146,9 @@ export function ResultView({ r, compact }: { r: TypingResult; compact?: boolean 
           <Stat label="Typed words" value={m.typedWords} sub={`of ${m.passageWords} in the passage`} />
           <Stat label="Not reached" value={m.notAttemptedWords} sub="words after where you stopped" />
           <Stat label="Keystrokes" value={r.keystrokeCount} sub={`${r.backspaceCount} backspaces`} />
-          <Stat label="Spacing errors" value={m.spacingErrors} sub={m.extraSpaces ? `${m.extraSpaces} extra spaces` : undefined} />
+          <Stat label="Correct words / min" value={fmtNumber(m.netWpm)} sub={`word accuracy ${fmtNumber(m.accuracyPercent)}%`} />
         </div>
-      </section>
-
-      {errors.length > 0 && (
-        <Card>
-          <h2 className="mb-3 font-semibold text-ink">Error types</h2>
-          <ul className="flex flex-wrap gap-2">
-            {errors
-              .sort((a, b) => b[1] - a[1])
-              .map(([k, v]) => (
-                <li key={k} className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm">
-                  <span className="text-ink-2">{errorTypeLabel[k] ?? k}</span> <span className="font-semibold text-ink tabular-nums">{v}</span>
-                </li>
-              ))}
-          </ul>
-        </Card>
-      )}
+      </Card>
 
       <Comparison r={r} />
 
@@ -142,6 +158,12 @@ export function ResultView({ r, compact }: { r: TypingResult; compact?: boolean 
           {Object.entries(r.definitions).map(([k, v]) => (
             <li key={k}>{v}</li>
           ))}
+          <li>
+            Typing-test sheet (practice measure): full mistakes = {mistakeKinds.filter((k) => k.weight === 'full').map((k) => k.label.toLowerCase()).join(', ')}; half
+            mistakes = {mistakeKinds.filter((k) => k.weight === 'half').map((k) => k.label.toLowerCase()).join(', ')}. Mistakes = full + half ÷ 2. Error % = mistakes ÷ passage
+            words up to where you stopped × 100. Net speed = (typed words − mistakes) ÷ minutes. This is how many typing tests count mistakes; RSSB marks only
+            correct words.
+          </li>
           <li>
             Words are compared exactly as typed{hi ? ' — for Hindi, the DevLys 010 keystrokes are compared, as in the RSSB test (e.g. केवल = dsoy)' : ''}. Evaluator {r.engineVersion}.
           </li>
@@ -155,7 +177,8 @@ export function ResultView({ r, compact }: { r: TypingResult; compact?: boolean 
 function Comparison({ r }: { r: TypingResult }) {
   const hi = r.language === 'hi'
   const [view, setView] = useState<'all' | 'errors'>('errors')
-  const show = (w: string) => (hi ? devlysToUnicode(w) : w)
+  // A word typed on the InScript keyboard with no DevLys form carries a marker (it is marked wrong); show its letters.
+  const show = (w: string) => (hi ? devlysToUnicode(w.split(NO_DEVLYS).join('')) : w)
   const ops = r.operations
   const notAttempted = ops.filter((o) => o.k === 'notAttempted').reduce((n, o) => n + Math.max(1, o.rc), 0)
   const errorsOnly = useMemo(() => ops.filter((o) => o.k !== 'correct' && o.k !== 'notAttempted'), [ops])
@@ -173,7 +196,18 @@ function Comparison({ r }: { r: TypingResult }) {
           ]}
         />
       </div>
-      {hi && <p className="mb-3 text-xs text-ink-3">Hindi words are shown in Unicode; the DevLys keys you typed are shown in grey.</p>}
+      <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-3">
+        <span>
+          <span className="rounded bg-bad-soft px-1 text-bad">red</span> full mistake
+        </span>
+        <span>
+          <span className="rounded bg-warn-soft px-1 text-warn">amber</span> half mistake
+        </span>
+        <span>
+          <span className="text-ink-3 line-through">struck out</span> passage word you missed or mistyped
+        </span>
+        {hi && <span>Hindi words are shown in Unicode; the DevLys keys you typed are shown in grey.</span>}
+      </p>
       {view === 'errors' ? (
         errorsOnly.length === 0 ? (
           <p className="text-sm text-good">No mistakes in the part you typed.</p>
@@ -184,7 +218,8 @@ function Comparison({ r }: { r: TypingResult }) {
                 <tr>
                   <th className="py-2 pr-4 font-medium">Passage word</th>
                   <th className="py-2 pr-4 font-medium">You typed</th>
-                  <th className="py-2 font-medium">Type</th>
+                  <th className="py-2 pr-4 font-medium">Type</th>
+                  <th className="py-2 font-medium">Counts as</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -196,7 +231,10 @@ function Comparison({ r }: { r: TypingResult }) {
                     <td className="py-1.5 pr-4 text-bad">
                       <Word text={o.t} hi={hi} show={show} />
                     </td>
-                    <td className="py-1.5 text-ink-2">{opLabel(o)}</td>
+                    <td className="py-1.5 pr-4 text-ink-2">{opLabel(o)}</td>
+                    <td className="py-1.5">
+                      <WeightTag op={o} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -249,15 +287,57 @@ function OpView({ o, show }: { o: TypingOp; show: (w: string) => string }) {
       )
     case 'extra':
       return (
-        <span className="rounded bg-warn-soft px-0.5 text-warn" title="Extra word">
+        <span className={cx('rounded px-0.5', weightClass(o))} title={`${opLabel(o)} (${mistakeWeight(o)} mistake)`}>
           +{show(o.t)}
         </span>
       )
     default:
       return (
-        <span title={`${opLabel(o)}: expected "${show(o.x)}"`}>
-          <span className="text-ink-3 line-through">{show(o.x)}</span> <span className="rounded bg-bad-soft px-0.5 text-bad">{show(o.t)}</span>
+        <span title={`${opLabel(o)} (${mistakeWeight(o)} mistake): expected "${show(o.x)}"`}>
+          <span className="text-ink-3 line-through">{show(o.x)}</span> <span className={cx('rounded px-0.5', weightClass(o))}>{show(o.t)}</span>
         </span>
       )
   }
+}
+
+const weightClass = (o: TypingOp) => (mistakeWeight(o) === 'half' ? 'bg-warn-soft text-warn' : 'bg-bad-soft text-bad')
+
+function WeightTag({ op }: { op: TypingOp }) {
+  const w = mistakeWeight(op)
+  if (!w) return null
+  return <span className={cx('rounded px-1.5 py-0.5 text-xs font-medium', weightClass(op))}>{w === 'full' ? 'Full' : 'Half'}</span>
+}
+
+/** Speed and full/half mistakes, the way many typing tests report them. A practice measure, never the RSSB marks. */
+function PracticeSheet({ sheet, seconds }: { sheet: MistakeSheet; seconds: number }) {
+  const kinds = mistakeKinds.filter((k) => sheet.byKind[k.key] > 0)
+  return (
+    <Card>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-medium tracking-wide text-ink-3 uppercase">Typing-test sheet</h2>
+        <Badge title="Full/half-mistake counting used by many typing tests. RSSB marks only correct words (left).">Practice measure · not RSSB marking</Badge>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Stat label="Gross speed" value={`${fmtNumber(sheet.grossWpm)} wpm`} sub="typed words ÷ minutes" />
+        <Stat label="Net speed" value={`${fmtNumber(sheet.netWpm)} wpm`} sub="(typed − mistakes) ÷ minutes" />
+        <Stat label="Error" value={`${fmtNumber(sheet.errorPercent)}%`} sub={`over ${sheet.reachedWords} words reached`} tone={sheet.errorPercent > 5 ? 'bad' : undefined} />
+        <Stat label="Time" value={fmtMinutes(seconds)} />
+        <Stat label="Full mistakes" value={sheet.full} tone={sheet.full ? 'bad' : undefined} sub="count 1 each" />
+        <Stat label="Half mistakes" value={sheet.half} tone={sheet.half ? 'warn' : undefined} sub="count ½ each" />
+        <Stat label="Mistakes" value={fmtNumber(sheet.mistakes)} sub="full + half ÷ 2" />
+        <Stat label="Accuracy" value={`${fmtNumber(sheet.accuracyPercent)}%`} sub="100 − error %" />
+      </div>
+      {kinds.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Mistakes by type">
+          {kinds.map((k) => (
+            <li key={k.key} title={k.text} className="flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm">
+              <span className="text-ink-2">{k.label}</span>
+              <span className="font-semibold text-ink tabular-nums">{sheet.byKind[k.key]}</span>
+              <span className={cx('rounded px-1 text-[11px] font-medium', k.weight === 'half' ? 'bg-warn-soft text-warn' : 'bg-bad-soft text-bad')}>{k.weight === 'half' ? '½' : '1'}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  )
 }

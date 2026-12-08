@@ -39,7 +39,9 @@ export function Button({
 }
 
 export function Card({ className, children, as: Tag = 'section' }: { className?: string; children: ReactNode; as?: 'section' | 'div' | 'article' }) {
-  return <Tag className={cx('rounded-xl border border-line bg-surface p-5 shadow-sm', className)}>{children}</Tag>
+  // A padding class in className replaces the default (two p-* classes would depend on stylesheet order).
+  const padded = /(^|\s)p-\S+/.test(className ?? '')
+  return <Tag className={cx('rounded-xl border border-line bg-surface shadow-sm', !padded && 'p-5', className)}>{children}</Tag>
 }
 
 export function PageHeader({ title, subtitle, actions }: { title: ReactNode; subtitle?: ReactNode; actions?: ReactNode }) {
@@ -192,6 +194,41 @@ export function Tabs<T extends string>({ value, onChange, items }: { value: T; o
         >
           {it.label}
         </button>
+      ))}
+    </div>
+  )
+}
+
+/** Native radio buttons drawn as a segmented control (arrow keys move between options). */
+export function Segmented<T extends string | number>({
+  labelledBy,
+  value,
+  options,
+  onChange,
+  disabled,
+}: {
+  labelledBy: string
+  value: T
+  options: Array<{ value: T; label: ReactNode; title?: string }>
+  onChange: (v: T) => void
+  disabled?: boolean
+}) {
+  const name = useId()
+  return (
+    <div role="radiogroup" aria-labelledby={labelledBy} className={cx('inline-flex flex-wrap rounded-lg bg-surface-2 p-1', disabled && 'opacity-60')}>
+      {options.map((o) => (
+        <label key={String(o.value)} title={o.title} className="relative">
+          <input type="radio" name={name} className="peer sr-only" checked={value === o.value} disabled={disabled} onChange={() => onChange(o.value)} />
+          <span
+            className={cx(
+              'flex cursor-pointer items-center gap-2 rounded-md px-3.5 py-1.5 text-sm font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-brand',
+              value === o.value ? 'bg-surface text-ink shadow-sm' : 'text-ink-2 hover:text-ink',
+              disabled && 'cursor-not-allowed',
+            )}
+          >
+            {o.label}
+          </span>
+        </label>
       ))}
     </div>
   )

@@ -36,8 +36,15 @@ affiliated with, endorsed by or connected to the Rajasthan Staff Selection Board
 - **Full examination:** all four papers in order, each with its own 10-minute clock that keeps running through a
   refresh. Each paper is submitted automatically when its time runs out, then you see a preview and confirm it. A
   result sheet out of 100 follows.
-- **Dashboard, analytics and history:** saved attempts, marks per paper, typing speed and accuracy, weakest skills,
+- **Practice page:** one page per paper with the Medium, Hard and Extreme sets, the official sample and the other
+  papers for it.
+- **Typing tests:** numbered English and Hindi tests with a choice of time (1 to 20 minutes or no limit) and Backspace
+  rule (current word only, as in the RSSB test, free, or off), and a result sheet with mistakes. Hindi can be practised
+  on DevLys 010 (the RSSB test), Kruti Dev, Mangal (Remington GAIL) or Mangal (InScript); the text is always marked
+  as DevLys 010 keystrokes. A mock exam always uses DevLys and the RSSB Backspace rule.
+- **Home, progress and history:** saved attempts, marks per paper, typing speed and accuracy, weakest skills,
   and weekly progress. Everything is calculated from your own attempts; nothing is estimated.
+- **Appearance:** sidebar or top bar, brightness, accent colour and text size, saved in this browser.
 - **Backup:** download all your data as one JSON file, then restore it (replace or merge) on any browser or computer.
 
 ## How it differs from the full application

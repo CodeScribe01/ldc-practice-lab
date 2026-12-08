@@ -1,6 +1,8 @@
 import { memo, useEffect, useMemo, useRef } from 'react'
 import { devlysToUnicode } from '../../engines/devlys/index.ts'
 import { cx } from '../../ui/primitives.tsx'
+import type { HindiLayout } from './layouts.ts'
+import { typingTextClass, type TypingFontSize } from './testSettings.ts'
 
 export type WordState = 'correct' | 'incorrect' | 'missed' | 'pending'
 
@@ -25,7 +27,8 @@ export function passageTokens(text: string): Token[] {
 
 /**
  * The passage to copy. Hindi passages are DevLys 010 keystroke text: drawn with the DevLys font when available, otherwise
- * each word is shown in its Unicode reading. In practice modes, words are coloured by the live comparison.
+ * each word is shown in its Unicode reading (always, for the Unicode keyboards). In practice modes, words are coloured
+ * by the live comparison.
  */
 export const PassageView = memo(function PassageView({
   text,
@@ -33,6 +36,8 @@ export const PassageView = memo(function PassageView({
   devlysFont,
   currentWord,
   states,
+  fontSize = 'medium',
+  layout = 'devlys',
   className,
 }: {
   text: string
@@ -42,6 +47,9 @@ export const PassageView = memo(function PassageView({
   currentWord: number
   /** Per-word feedback (practice only); omit in timed/exam modes. */
   states?: WordState[]
+  fontSize?: TypingFontSize
+  /** Kruti Dev 010 draws the text in the Kruti Dev font; pass devlysFont=false for the Unicode keyboards. */
+  layout?: HindiLayout
   className?: string
 }) {
   const tokens = useMemo(() => passageTokens(text), [text])
@@ -62,7 +70,8 @@ export const PassageView = memo(function PassageView({
       ref={box}
       className={cx(
         'relative overflow-y-auto rounded-lg border border-line bg-white p-4 text-[#111] select-none',
-        language === 'hi' && devlysFont ? 'font-devlys text-2xl leading-loose' : language === 'hi' ? 'font-hindi text-xl leading-loose' : 'text-xl leading-loose',
+        language === 'hi' && devlysFont ? (layout === 'krutidev' ? 'font-krutidev' : 'font-devlys') + ' leading-loose' : language === 'hi' ? 'font-hindi leading-loose' : 'leading-loose',
+        typingTextClass(language, devlysFont, fontSize, 'passage'),
         className,
       )}
       style={language === 'en' ? { fontFamily: 'Calibri, Carlito, "Segoe UI", sans-serif' } : undefined}

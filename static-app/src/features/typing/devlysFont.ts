@@ -7,7 +7,8 @@
  */
 import { useSyncExternalStore } from 'react'
 
-const FAMILY_NAMES = ['DevLys 010', 'Devlys 010', 'DevLys010', 'Devlys_010']
+// Kruti Dev 010 maps every key to the same glyph as DevLys 010 (checked on all 94 printable keys), so it can draw DevLys text.
+const FAMILY_NAMES = ['DevLys 010', 'Devlys 010', 'DevLys010', 'Devlys_010', 'Kruti Dev 010', 'KrutiDev010']
 const USER_FAMILY = 'LdcUserDevlys'
 const DB = 'ldc-practice-lab-fonts'
 const STORE = 'fonts'
@@ -105,7 +106,7 @@ export async function loadUserFont(file: File): Promise<void> {
   try {
     await registerUserFont(data)
   } catch {
-    throw new Error('The file could not be read as a font. Choose the DevLys 010 .ttf file.')
+    throw new Error('The file could not be read as a font. Choose the DevLys 010 (or Kruti Dev 010) .ttf file.')
   }
   // Sanity check: DevLys draws "d" (क) much wider than a Latin "d".
   const canvas = document.createElement('canvas').getContext('2d')

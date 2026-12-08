@@ -24,8 +24,8 @@ function watchErrors(page: Page) {
 /** Types the first words of an English practice passage (the third one misspelt) and returns the expected text. */
 async function typeEnglishPractice(page: Page) {
   await page.goto('typing/en')
-  await page.locator('#passages').scrollIntoViewIfNeeded()
-  await page.getByRole('button', { name: 'Practice', exact: true }).last().click()
+  await page.getByRole('radiogroup', { name: 'Time (minutes)' }).getByText('No limit').click()
+  await page.getByRole('button', { name: 'Start', exact: true }).last().click()
   await page.waitForURL(/\/ldc-practice-lab\/typing\/session\//)
   const box = page.getByLabel('Type the passage here')
   const passage = await page.getByLabel('Passage', { exact: true }).innerText()
@@ -49,7 +49,7 @@ test('deep links and refreshes work under the repository base path, with every a
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Paper library' })).toBeVisible()
 
-  await page.getByRole('link', { name: 'Dashboard' }).first().click()
+  await page.getByRole('link', { name: 'Home', exact: true }).first().click()
   await expect(page).toHaveURL(/^http:\/\/localhost:4199\/ldc-practice-lab\/?$/)
   await expect(page.getByRole('heading', { name: 'Your four papers' })).toBeVisible()
   await page.reload() // GitHub Pages (and serve-pages.mjs) redirect /ldc-practice-lab to /ldc-practice-lab/
@@ -129,7 +129,7 @@ test('full examination: four papers, 10-minute clocks, automatic submission, con
   test.setTimeout(5 * 60_000)
   await page.clock.install()
   await page.goto('exam')
-  await expect(page.getByText(/Total 100 marks/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'All four papers, in order' })).toBeVisible()
   await page.getByRole('button', { name: 'Start the examination' }).click()
   await page.waitForURL(/\/exam\/[0-9a-f-]+$/)
   const examUrl = page.url()
@@ -189,6 +189,40 @@ test('full examination: four papers, 10-minute clocks, automatic submission, con
   await expect(rows).toHaveCount(4)
   await page.goto('')
   await expect(page.getByText(/1\s*\/\s*1|completed/i).first()).toBeVisible()
+})
+
+test('practice page: four papers, three levels; old hub addresses still work', async ({ page }) => {
+  await page.goto('')
+  await page.getByRole('link', { name: 'Practice', exact: true }).click()
+  await expect(page).toHaveURL(/\/practice\/hi$/)
+  await expect(page.getByRole('heading', { name: 'Hindi typing', level: 1 })).toBeVisible()
+  for (const level of ['Medium', 'Hard', 'Extreme']) await expect(page.getByRole('heading', { name: level, level: 3 }).first()).toBeVisible()
+  await page.getByRole('navigation', { name: 'Papers' }).getByRole('link', { name: /Excel/ }).click()
+  await expect(page).toHaveURL(/\/practice\/excel$/)
+  await page.goto('word')
+  await expect(page).toHaveURL(/\/practice\/word$/)
+})
+
+test('typing tests: chosen time and free Backspace apply to the test and show on the result', async ({ page }) => {
+  await page.goto('typing/en')
+  await page.getByRole('radiogroup', { name: 'Time (minutes)' }).getByText('1', { exact: true }).click()
+  await page.getByRole('radiogroup', { name: 'Backspace' }).getByText('Free', { exact: true }).click()
+  await expect(page.getByText(/each start uses: 1 min, backspace free/)).toBeVisible()
+
+  await page.getByRole('button', { name: 'Start', exact: true }).first().click()
+  await page.waitForURL(/\/typing\/session\//)
+  await expect(page.getByRole('timer')).toBeVisible()
+  const box = page.getByLabel('Type the passage here')
+  const words = (await page.getByLabel('Passage', { exact: true }).innerText()).split(/\s+/).filter(Boolean).slice(0, 4)
+  await box.focus()
+  await page.keyboard.type(words.join(' ') + ' zz', { delay: 10 })
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Backspace')
+  await expect(box).toHaveValue(words.join(' '))
+
+  await page.getByRole('button', { name: 'Submit now' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Submit' }).click()
+  await page.waitForURL(/\/typing\/result\//)
+  await expect(page.getByText(/1 min · Backspace free/)).toBeVisible()
 })
 
 test('backup: download, delete everything, restore', async ({ page }, testInfo) => {

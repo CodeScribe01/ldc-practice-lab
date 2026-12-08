@@ -22,7 +22,7 @@ export default function OverallTab() {
         <Card className="border-brand/40">
           <h2 className="text-lg font-semibold text-ink">Nothing to analyse yet</h2>
           <p className="mt-1 text-sm text-ink-2">Charts appear after you submit attempts. Every figure on this page is calculated from your own submitted work; nothing is estimated.</p>
-          <Link to="/typing/hi" className="mt-3 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
+          <Link to="/practice" className="mt-3 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
             Start practising
           </Link>
         </Card>

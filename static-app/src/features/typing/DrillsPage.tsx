@@ -116,7 +116,7 @@ function DrillRunner({ language, drill, seed, onNext }: { language: 'hi' | 'en';
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat label="Accuracy" value={`${fmtNumber(result.accuracy)}%`} tone={result.accuracy >= 95 ? 'good' : result.accuracy >= 85 ? 'warn' : 'bad'} />
             <Stat label="Correct words" value={`${result.correct} / ${words.length}`} />
-            <Stat label="Net speed" value={`${fmtNumber(result.netWpm)} wpm`} />
+            <Stat label="Correct words / min" value={fmtNumber(result.netWpm)} />
             <Stat label="Backspaces" value={stats.backspaces} />
           </div>
           <p className="mt-3 text-sm text-ink-2">
@@ -139,7 +139,7 @@ function DrillRunner({ language, drill, seed, onNext }: { language: 'hi' | 'en';
               }}
               stats={stats}
               language={language}
-              backspaceUntilSpace={false}
+              backspace="free"
               blockAltCtrl
               devlysFont={devlys}
               autoFocus

@@ -81,7 +81,7 @@ export function resumeLink(it: Pick<ResumeItem, 'kind' | 'id'>): string {
   return `/efficiency/${it.id}`
 }
 
-export const paperHubLink: Record<number, string> = { 1: '/typing/hi', 2: '/typing/en', 3: '/word', 4: '/excel' }
+export const paperHubLink: Record<number, string> = { 1: '/practice/hi', 2: '/practice/en', 3: '/practice/word', 4: '/practice/excel' }
 
 /** What counts towards a paper's status (AnalyticsService.PaperStatus). */
 export const paperBasis: Record<number, string> = {

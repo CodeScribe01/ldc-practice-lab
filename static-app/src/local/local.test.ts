@@ -15,13 +15,14 @@ import type {
   PaperDetail,
   PaperListItem,
   PassageListItem,
+  PassageWithStats,
   SaveResult,
   TypingAttempt,
   TypingResult,
 } from '../lib/types.ts'
 import { backupFileName, BackupError, clearAllAttempts, exportBackup, importBackup, parseBackup, recordCounts } from './backup.ts'
 import { isoWeek, missingChars, problemCode } from './analytics.ts'
-import { preservesCommittedWords } from './typing.ts'
+import { editAllowed, preservesCommittedWords } from './typing.ts'
 
 const T0 = new Date('2026-03-02T04:30:00Z').getTime()
 let now = T0
@@ -146,6 +147,66 @@ describe('typing attempts', () => {
     expect(preservesCommittedWords('one two th', 'one two three')).toBe(true)
     expect(preservesCommittedWords('one two th', 'one tw')).toBe(false)
     expect(preservesCommittedWords('one', '')).toBe(true)
+  })
+
+  it('backspace setting: word, free or off; exam mode always follows the configured rule', () => {
+    expect(editAllowed('free', 'one two', 'one')).toBe(true)
+    expect(editAllowed('off', 'one tw', 'one two')).toBe(true)
+    expect(editAllowed('off', 'one tw', 'one t')).toBe(false)
+    expect(editAllowed('word', 'one tw', 'one t')).toBe(true)
+    expect(editAllowed('word', 'one tw', 'on')).toBe(false)
+  })
+
+  it('stores the backspace and keyboard choices and applies them to timed tests', async () => {
+    const bad = await error(post('/typing-attempts', { clientKey: newKey(), passageSlug: 'en-beg-01', mode: 'timed', backspace: 'sometimes' }))
+    expect(bad?.status).toBe(400)
+    expect((await error(post('/typing-attempts', { clientKey: newKey(), passageSlug: 'hi-beg-01', mode: 'timed', layout: 'qwerty' })))?.status).toBe(400)
+
+    const en = await post<TypingAttempt>('/typing-attempts', { clientKey: newKey(), passageSlug: 'en-beg-01', mode: 'timed', durationSeconds: 60, backspace: 'off', layout: 'inscript' })
+    expect(en.backspace).toBe('off')
+    expect(en.layout).toBeNull()
+    await put(`/typing-attempts/${en.id}/draft`, { text: 'The ca', keystrokes: 6, activeSeconds: 5, seq: 1 })
+    const changed = await put<SaveResult>(`/typing-attempts/${en.id}/draft`, { text: 'The c', keystrokes: 7, activeSeconds: 6, seq: 2 })
+    expect(changed.accepted).toBe(false)
+    expect(changed.reason).toMatch(/Backspace is off/)
+
+    const hi = await post<TypingAttempt>('/typing-attempts', { clientKey: newKey(), passageSlug: 'hi-beg-01', mode: 'practice', backspace: 'free', layout: 'krutidev' })
+    expect([hi.backspace, hi.layout]).toEqual(['free', 'krutidev'])
+    const hiDefault = await post<TypingAttempt>('/typing-attempts', { clientKey: newKey(), passageSlug: 'hi-beg-01', mode: 'practice' })
+    expect([hiDefault.backspace, hiDefault.layout]).toEqual(['word', 'devlys'])
+    const learning = await post<TypingAttempt>('/typing-attempts', { clientKey: newKey(), passageSlug: 'hi-beg-01', mode: 'learning', backspace: 'off' })
+    expect(learning.backspace).toBe('free')
+
+    const exam = await post<TypingAttempt>('/typing-attempts', { clientKey: newKey(), paperSlug: 'practice-en-exam-01', mode: 'exam', backspace: 'free' })
+    expect(exam.backspace).toBe('word')
+
+    const text = 'The '
+    const r = await post<TypingResult>(`/typing-attempts/${hi.id}/submit`, { text, keystrokes: text.length, activeSeconds: 5 })
+    expect([r.backspace, r.layout, r.durationSeconds]).toEqual(['free', 'krutidev', null])
+  })
+
+  it('lists each passage with the candidate’s own attempts and best speed', async () => {
+    const before = (await get<PassageWithStats[]>('/passages?language=en')).find((p) => p.slug === 'en-beg-01')!
+    expect(before).toMatchObject({ attempts: 0, bestGrossWpm: null, bestAccuracy: null, lastAt: null })
+    const a = await post<TypingAttempt>('/typing-attempts', { clientKey: newKey(), passageSlug: 'en-beg-01', mode: 'practice' })
+    const text = words(a.passage.text, 10) + ' '
+    advance(30)
+    await post(`/typing-attempts/${a.id}/submit`, { text, keystrokes: text.length, activeSeconds: 30 })
+    const after = (await get<PassageWithStats[]>('/passages?language=en')).find((p) => p.slug === 'en-beg-01')!
+    expect(after.attempts).toBe(1)
+    expect(after.bestGrossWpm).toBeGreaterThan(0)
+    expect(after.bestAccuracy).toBe(100)
+    expect(after.lastAt).not.toBeNull()
+  })
+
+  it('shows the best marks of each paper in the library', async () => {
+    const list = async () => (await get<PaperListItem[]>('/papers')).find((p) => p.slug === 'practice-en-exam-02')!
+    expect((await list()).bestMarks).toBeNull()
+    const a = await post<TypingAttempt>('/typing-attempts', { clientKey: newKey(), paperSlug: 'practice-en-exam-02', mode: 'practice' })
+    const text = words(a.passage.text, 20) + ' '
+    advance(60)
+    const r = await post<TypingResult>(`/typing-attempts/${a.id}/submit`, { text, keystrokes: text.length, activeSeconds: 60 })
+    expect((await list())).toMatchObject({ attempts: 1, bestMarks: r.official.marks })
   })
 })
 

@@ -63,7 +63,7 @@ export default function HistoryPage() {
         <EmptyState
           title={`No ${noun} yet`}
           action={
-            <Link to={type === 'word' ? '/word' : type === 'excel' ? '/excel' : type === 'exam' ? '/exam' : '/typing/hi'} className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
+            <Link to={type === 'word' ? '/practice/word' : type === 'excel' ? '/practice/excel' : type === 'exam' ? '/exam' : '/practice'} className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
               Start practising
             </Link>
           }
@@ -226,7 +226,7 @@ function Speed({ it }: { it: HistoryItem }) {
   if (it.type !== 'typing' || it.netWpm == null) return <span className="text-ink-3">—</span>
   return (
     <>
-      {fmtNumber(it.netWpm)} net WPM · {fmtPercent(it.accuracy)}
+      {fmtNumber(it.netWpm)} correct WPM · {fmtPercent(it.accuracy)}
     </>
   )
 }

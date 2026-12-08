@@ -167,7 +167,7 @@ function recommendations(papers: PaperState[], typing: TypingRow[], eff: EffRow[
   const skillNames = new Map(content.skills.map((s) => [s.code, s.name]))
   for (const p of papers) {
     const spec = content.cycle.config.papers.find((s) => s.number === p.number)!
-    const target = spec.kind === 'typing' ? `/typing/${spec.language}` : `/${spec.application}`
+    const target = spec.kind === 'typing' ? `/practice/${spec.language}` : `/practice/${spec.application}`
     if (p.attempts === 0) {
       recs.push({ priority: 1, title: `Attempt ${spec.title} under exam conditions`, detail: 'No full-length attempt under exam conditions yet, so your qualifying status for this paper is unknown.', link: target })
     } else if (p.latestQualified === false) {

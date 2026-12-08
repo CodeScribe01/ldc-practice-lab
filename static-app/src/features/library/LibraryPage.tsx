@@ -5,8 +5,7 @@ import { get } from '../../lib/api.ts'
 import { fmtMarks } from '../../lib/format.ts'
 import type { Authenticity, PaperListItem } from '../../lib/types.ts'
 import { Alert, Button, Card, EmptyState, Input, Loading, PageHeader, Select } from '../../ui/primitives.tsx'
-import { useStartEfficiency } from '../efficiency/EfficiencyHub.tsx'
-import { useStartTyping } from '../typing/TypingHub.tsx'
+import { useStartEfficiency, useStartTyping } from '../../lib/startAttempt.ts'
 import { AuthenticityBadge, authenticityLabel, paperTypeLabel } from './AuthenticityBadge.tsx'
 
 const paperNames: Record<number, string> = { 1: 'Paper 1 · Hindi typing', 2: 'Paper 2 · English typing', 3: 'Paper 3 · Word (Hindi)', 4: 'Paper 4 · Excel (English)' }

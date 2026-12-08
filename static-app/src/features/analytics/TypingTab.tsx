@@ -28,7 +28,7 @@ export default function TypingTab({ language }: { language: 'hi' | 'en' }) {
         <h2 className="text-lg font-semibold text-ink">No {name} attempts yet</h2>
         <p className="mt-1 text-sm text-ink-2">Speed, accuracy, marks and your most frequent mistakes appear here after you submit a passage.</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link to={`/typing/${language}`} className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
+          <Link to={`/practice/${language}`} className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:brightness-110">
             Type a passage
           </Link>
           {language === 'hi' && (
@@ -48,12 +48,12 @@ export default function TypingTab({ language }: { language: 'hi' | 'en' }) {
 
   return (
     <div className="space-y-10">
-      <Section id={`ty-${language}-summary`} title={`${name}: summary`} description="Net speed (correct words per minute) and accuracy are practice measures. Marks are official-style: correct words only, for full-length passages.">
+      <Section id={`ty-${language}-summary`} title={`${name}: summary`} description="Correct-word speed (correct words per minute) and accuracy are practice measures. Marks are official-style: correct words only, for full-length passages.">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <Tile label="Attempts" value={t.attempts} sub={`${fullCount} full-length · ${t.attempts - fullCount} short passage`} />
-          <Tile label="Latest net speed" value={`${fmtNumber(latest.netWpm)} WPM`} sub={`Gross ${fmtNumber(latest.grossWpm)} WPM`} />
+          <Tile label="Latest correct-word speed" value={`${fmtNumber(latest.netWpm)} WPM`} sub={`Gross ${fmtNumber(latest.grossWpm)} WPM`} />
           <Tile label="Latest accuracy" value={fmtPercent(latest.accuracy)} sub={`${latest.correct} correct words`} />
-          <Tile label="Best net speed" value={`${fmtNumber(best)} WPM`} sub="Across all attempts" />
+          <Tile label="Best correct-word speed" value={`${fmtNumber(best)} WPM`} sub="Across all attempts" />
         </div>
         <Improvement t={t} />
       </Section>
@@ -62,7 +62,7 @@ export default function TypingTab({ language }: { language: 'hi' | 'en' }) {
         {series.length < 2 ? (
           <Card>
             <p className="text-sm text-ink-2">
-              One attempt so far ({fmtDateTime(latest.date)}): <span className="font-semibold text-ink">{fmtNumber(latest.netWpm)} net WPM</span> at{' '}
+              One attempt so far ({fmtDateTime(latest.date)}): <span className="font-semibold text-ink">{fmtNumber(latest.netWpm)} correct WPM</span> at{' '}
               <span className="font-semibold text-ink">{fmtPercent(latest.accuracy)}</span> accuracy. Trend charts appear after a second attempt.
             </p>
           </Card>
@@ -70,12 +70,12 @@ export default function TypingTab({ language }: { language: 'hi' | 'en' }) {
           <div className="grid gap-6 lg:grid-cols-2">
             <Card>
               <Figure
-                title="Net speed per attempt"
+                title="Correct-word speed per attempt"
                 description="Correct words per minute (practice measure)."
                 legend={<ShapeLegend />}
                 table={<SeriesTable rows={series} />}
               >
-                <TrendChart points={points(series, (r) => r.netWpm, (v) => `${fmtNumber(v)} net WPM`)} format={(v) => fmtNumber(v, 0)} ariaLabel="Net words per minute per attempt" />
+                <TrendChart points={points(series, (r) => r.netWpm, (v) => `${fmtNumber(v)} correct WPM`)} format={(v) => fmtNumber(v, 0)} ariaLabel="Correct words per minute per attempt" />
               </Figure>
             </Card>
             <Card>
@@ -158,7 +158,7 @@ function SeriesTable({ rows }: { rows: Row[] }) {
             </Link>
           ),
         },
-        { header: 'Net WPM', cell: (r) => fmtNumber(r.netWpm), numeric: true },
+        { header: 'Correct WPM', cell: (r) => fmtNumber(r.netWpm), numeric: true },
         { header: 'Gross WPM', cell: (r) => fmtNumber(r.grossWpm), numeric: true },
         { header: 'Accuracy', cell: (r) => fmtPercent(r.accuracy), numeric: true },
         { header: 'Marks', cell: (r) => (r.marks != null ? fmtMarks(r.marks) : 'short passage'), numeric: true },
@@ -177,15 +177,15 @@ function Improvement({ t }: { t: TypingAnalytics }) {
         <>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-2">
             <span>
-              First {k} attempts: <span className="font-semibold text-ink">{fmtNumber(i.earlierNetWpm)} net WPM</span>
+              First {k} attempts: <span className="font-semibold text-ink">{fmtNumber(i.earlierNetWpm)} correct WPM</span>
             </span>
             <span aria-hidden="true">→</span>
             <span>
-              Last {k} attempts: <span className="font-semibold text-ink">{fmtNumber(i.recentNetWpm)} net WPM</span>
+              Last {k} attempts: <span className="font-semibold text-ink">{fmtNumber(i.recentNetWpm)} correct WPM</span>
             </span>
             <Delta value={i.change} unit="WPM" digits={1} />
           </p>
-          <p className="mt-1 text-xs text-ink-3">Average net speed of your first and last attempts (up to 5 each, all modes and passage lengths).</p>
+          <p className="mt-1 text-xs text-ink-3">Average correct-word speed of your first and last attempts (up to 5 each, all modes and passage lengths).</p>
         </>
       ) : (
         <p className="mt-1 text-sm text-ink-2">Needs at least 4 attempts to compare earlier with recent speed (you have {t.attempts}).</p>
