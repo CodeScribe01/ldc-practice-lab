@@ -54,6 +54,12 @@ public sealed class RubricCheck
     public List<string>? Patterns { get; set; }
     public List<string>? Functions { get; set; }
     public List<JsonNode?>? Values { get; set; }
+
+    /// <summary>
+    /// The model answer of a formula check: the formula for the first cell of the range. Not used for marking (patterns
+    /// and functions are); shown in the result after submission.
+    /// </summary>
+    public string? Answer { get; set; }
 }
 
 public sealed class CheckTarget

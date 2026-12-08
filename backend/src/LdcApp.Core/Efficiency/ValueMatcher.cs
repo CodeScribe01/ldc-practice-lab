@@ -139,8 +139,9 @@ public static class ColorFamily
             "white" => l > 0.95,
             "grey" or "gray" => s < 0.15 && l >= 0.15 && l <= 0.95,
             "red" => chromatic && (h >= 340 || h < 12),
-            "orange" => chromatic && h >= 12 && h < 45,
-            "yellow" => chromatic && h >= 45 && h < 70,
+            // Office's standard "Orange" is #FFC000 (hue 45.2°), so orange runs to 50°.
+            "orange" => chromatic && h >= 12 && h < 50,
+            "yellow" => chromatic && h >= 50 && h < 70,
             "green" => chromatic && h >= 70 && h < 170,
             "blue" => chromatic && h >= 170 && h < 260,
             "purple" => chromatic && h >= 260 && h < 320,

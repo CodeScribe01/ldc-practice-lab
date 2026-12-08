@@ -1,6 +1,7 @@
 import { useId, useRef, type KeyboardEvent } from 'react'
 import { useSearchParams } from 'react-router'
 import { cx, PageHeader } from '../../ui/primitives.tsx'
+import { PracticeActivity } from './ActivityPanel.tsx'
 import EfficiencyTab from './EfficiencyTab.tsx'
 import OverallTab from './OverallTab.tsx'
 import TypingTab from './TypingTab.tsx'
@@ -47,7 +48,7 @@ export default function AnalyticsPage() {
   return (
     <div>
       <PageHeader
-        title="Analytics"
+        title="Progress"
         subtitle="Calculated only from attempts you have submitted. Marks follow the exam's marking; speed (WPM) and accuracy are practice measures. Each paper is qualified separately."
       />
       <div className="-mx-4 overflow-x-auto px-4 pb-1">
@@ -74,7 +75,12 @@ export default function AnalyticsPage() {
         </div>
       </div>
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${tab}`} className="mt-6">
-        {tab === 'overall' && <OverallTab />}
+        {tab === 'overall' && (
+          <div className="space-y-10">
+            <OverallTab />
+            <PracticeActivity />
+          </div>
+        )}
         {tab === 'hi' && <TypingTab key="hi" language="hi" />}
         {tab === 'en' && <TypingTab key="en" language="en" />}
         {tab === 'word' && <EfficiencyTab key="word" application="word" />}

@@ -19,7 +19,7 @@ test('full examination simulation: four papers in order, auto-submission, confir
 
   await page.goto('/exam')
   const selects = page.locator('label').filter({ has: page.locator('select') }).locator('select')
-  await expect(selects).toHaveCount(4)
+  await expect(selects).toHaveCount(4, { timeout: 60_000 }) // first page of the run: Vite compiles the app on demand
   await selects.nth(0).selectOption(papers.hindi)
   await selects.nth(1).selectOption(papers.english)
   await selects.nth(2).selectOption(papers.word)

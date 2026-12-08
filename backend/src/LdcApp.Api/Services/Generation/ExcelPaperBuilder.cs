@@ -32,7 +32,11 @@ public sealed record ExcelMaterial(
 /// <summary>
 /// Builds an English Excel-2013 efficiency paper (worksheet + 15 tasks). Model-paper marks follow the published 2025
 /// pattern (ten 1-mark tasks, then 2 + 2 + 3 + 4 + 4); the questions are written by this app. Expected results of
-/// calculation tasks are computed with the app's own formula engine, so they always agree with the evaluator.
+/// calculation tasks are computed with the app's own formula engine, so they always agree with the evaluator, and each
+/// model answer is checked against its own rubric before the paper is used.
+/// Levels (<see cref="PaperLevels"/>): medium = basic formatting with SUM, AVERAGE, MAX/MIN and a text function;
+/// hard = all formatting and page-setup tasks with ROUND, an absolute ($) reference and IF; extreme = the harder
+/// formatting tasks with an absolute SUM range, nested IF and IF with AND/OR.
 /// </summary>
 public sealed partial class ExcelPaperBuilder
 {
@@ -41,31 +45,62 @@ public sealed partial class ExcelPaperBuilder
     private readonly ConflictTracker conflicts = new();
     private readonly int n;
     private readonly int lastDataRow;
+    private readonly string level;
     private readonly int colCalc;
-    private readonly int colCase;
-    private readonly int rowTotal;
-    private readonly int rowAverage;
-    private readonly int rowStat;
+    private readonly int colCase = -1;
+    private readonly int colShare = -1;
+    private readonly int colResult = -1;
+    private readonly int colGrade = -1;
+    private readonly int colCheck = -1;
+    private readonly int lastCol;
+    private readonly int rowTotal = -1;
+    private readonly int rowAverage = -1;
+    private readonly int rowStat = -1;
+    /// <summary>Data column whose share of the column total is asked (hard/extreme).</summary>
+    private readonly int shareCol;
     private readonly string statFunction;
     private readonly string caseFunction;
     private readonly string calcKind;
     private readonly string calcHeader;
     private readonly Dictionary<string, JsonObject> cells = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, double> colWidths = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Model answers of the calculation tasks built so far (later tasks may use their results).</summary>
+    private readonly Dictionary<string, string> answers = new(StringComparer.OrdinalIgnoreCase);
 
-    private sealed record Candidate(string Skill, double Marks, Func<GenTask?> Make);
+    /// <summary>A task family. Basic tasks are one click on the Home tab; the others need a dialog, the Page Layout tab or a value.</summary>
+    private sealed record Candidate(string Skill, double Marks, Func<GenTask?> Make, bool Basic = false);
 
-    public ExcelPaperBuilder(ExcelMaterial material, Random random)
+    public ExcelPaperBuilder(ExcelMaterial material, Random random, string level = PaperLevels.Standard)
     {
         m = material;
         rng = random;
+        this.level = level;
         n = m.Rows.Count;
         lastDataRow = n + 1;
         colCalc = m.Headers.Count;
-        colCase = m.Headers.Count + 1;
-        rowTotal = n + 2;
-        rowAverage = n + 3;
-        rowStat = n + 4;
+        switch (level)
+        {
+            case "hard":
+                colShare = colCalc + 1;
+                colResult = colCalc + 2;
+                rowTotal = n + 2;
+                rowStat = n + 3;
+                break;
+            case "extreme":
+                colCase = colCalc + 1;
+                colShare = colCalc + 2;
+                colGrade = colCalc + 3;
+                colCheck = colCalc + 4;
+                break;
+            default:
+                colCase = colCalc + 1;
+                rowTotal = n + 2;
+                rowAverage = n + 3;
+                rowStat = n + 4;
+                break;
+        }
+        lastCol = new[] { colCalc, colCase, colShare, colResult, colGrade, colCheck }.Max();
+        shareCol = Summable()[0];
         statFunction = rng.Pick(new[] { "MAX", "MIN" });
         caseFunction = rng.Pick(new[] { "UPPER", "PROPER", "LOWER" });
 
@@ -101,12 +136,40 @@ public sealed partial class ExcelPaperBuilder
             }
         }
         Set(colCalc, 1, calcHeader);
-        Set(colCase, 1, $"{m.Headers[m.CaseColumn]} ({CaseName(caseFunction)})");
-        Set(0, rowTotal, "Total");
-        Set(0, rowAverage, "Average");
-        Set(0, rowStat, statFunction == "MAX" ? "Maximum" : "Minimum");
+        if (colCase >= 0)
+        {
+            Set(colCase, 1, $"{m.Headers[m.CaseColumn]} ({CaseName(caseFunction)})");
+        }
+        if (colShare >= 0)
+        {
+            Set(colShare, 1, $"{m.Headers[shareCol]} Share (%)");
+        }
+        if (colResult >= 0)
+        {
+            Set(colResult, 1, "Result");
+        }
+        if (colGrade >= 0)
+        {
+            Set(colGrade, 1, "Grade");
+        }
+        if (colCheck >= 0)
+        {
+            Set(colCheck, 1, "Check");
+        }
+        if (rowTotal >= 0)
+        {
+            Set(0, rowTotal, "Total");
+        }
+        if (rowAverage >= 0)
+        {
+            Set(0, rowAverage, "Average");
+        }
+        if (rowStat >= 0)
+        {
+            Set(0, rowStat, statFunction == "MAX" ? "Maximum" : "Minimum");
+        }
 
-        for (int c = 0; c <= colCase; c++)
+        for (int c = 0; c <= lastCol; c++)
         {
             int longest = cells.Where(kv => CellAddress.Parse(kv.Key).Col == c).Select(kv => kv.Value["v"]?.ToString().Length ?? 0).DefaultIfEmpty(0).Max();
             if (longest > 9)
@@ -162,7 +225,14 @@ public sealed partial class ExcelPaperBuilder
     public List<JsonObject> BuildModelTasks()
     {
         var list = new List<GenTask>();
-        foreach (var c in rng.Shuffled(OneMarkTasks()))
+        var pool = OneMarkTasks().ToList();
+        pool = level switch
+        {
+            "medium" => pool.Where(c => c.Basic).ToList(),
+            "extreme" => pool.Where(c => !c.Basic).ToList(),
+            _ => pool,
+        };
+        foreach (var c in rng.Shuffled(pool))
         {
             if (list.Count == 10)
             {
@@ -177,11 +247,30 @@ public sealed partial class ExcelPaperBuilder
         {
             throw new InvalidOperationException("Not enough conflict-free formatting tasks for this dataset.");
         }
-        list.Add(CaseTask(2, 1, 1));
-        list.Add(RowCalcTask(2, 1, 1));
-        list.Add(StatTask(3, 2, 1));
-        list.Add(AverageRowTask(4, 2, 2));
-        list.Add(TotalRowTask(4, 2, 2));
+        switch (level)
+        {
+            case "hard":
+                list.Add(RowCalcTask(2, 1, 1));
+                list.Add(TotalRowTask(2, 1, 1));
+                list.Add(StatTask(3, 2, 1));
+                list.Add(ShareTask(4, 2, 2));
+                list.Add(IfTask(4, 2, 2));
+                break;
+            case "extreme":
+                list.Add(CaseTask(2, 1, 1));
+                list.Add(RowCalcTask(2, 1, 1));
+                list.Add(ShareTask(3, 2, 1));
+                list.Add(GradeTask(4, 2, 2));
+                list.Add(AndOrTask(4, 2, 2));
+                break;
+            default:
+                list.Add(CaseTask(2, 1, 1));
+                list.Add(RowCalcTask(2, 1, 1));
+                list.Add(StatTask(3, 2, 1));
+                list.Add(AverageRowTask(4, 2, 2));
+                list.Add(TotalRowTask(4, 2, 2));
+                break;
+        }
         return list.Select((t, i) => t.ToJson((i + 1).ToString(CultureInfo.InvariantCulture), i + 1)).ToList();
     }
 
@@ -262,7 +351,7 @@ public sealed partial class ExcelPaperBuilder
                 var patterns = SumPatterns(cols, "2");
                 return Calc(range, patterns, marks, formulaMarks, valueMarks, "excel.function.sum", [],
                     $"In column {dst} (Total), calculate the total of {JoinNames(m.NumericColumns)} for every row ({range}) using a formula or the SUM function, and fill it down.",
-                    row => $"=SUM({cols[0]}{row}:{cols[^1]}{row})");
+                    row => SumPatterns(cols, row.ToString(CultureInfo.InvariantCulture))[0]);
             }
         }
     }
@@ -290,18 +379,170 @@ public sealed partial class ExcelPaperBuilder
 
     private GenTask TotalRowTask(double marks, double formulaMarks, double valueMarks)
     {
-        var summable = m.NumericColumns.Where(c => !NotSummableRegex().IsMatch(m.Headers[c])).ToList();
-        if (summable.Count == 0)
-        {
-            summable = [.. m.NumericColumns];
-        }
-        var (first, last) = NumericSpan(summable);
+        var (first, last) = NumericSpan(Summable());
         string range = $"{Col(first)}{rowTotal}:{Col(last)}{rowTotal}";
         string c0 = Col(first);
         var rows = Enumerable.Range(2, n).Select(r => c0 + r.ToString(CultureInfo.InvariantCulture)).ToList();
         return Calc(range, [$"=SUM({c0}2:{c0}{lastDataRow})", "=" + string.Join('+', rows)], marks, formulaMarks, valueMarks, "excel.function.sum", [],
             $"In row {rowTotal} ({range}), calculate the column total{(first == last ? "" : "s")} of {JoinNames(Enumerable.Range(first, last - first + 1).ToList())} using the SUM function.",
             null, col => $"=SUM({col}2:{col}{lastDataRow})");
+    }
+
+    /// <summary>Numeric columns whose total makes sense (not rates, prices or percentages); all numeric columns if none.</summary>
+    private List<int> Summable()
+    {
+        var summable = m.NumericColumns.Where(c => !NotSummableRegex().IsMatch(m.Headers[c])).ToList();
+        return summable.Count > 0 ? summable : [.. m.NumericColumns];
+    }
+
+    // ------------------------------------------------------------------------------------------------
+    // Hard / extreme calculation tasks
+
+    /// <summary>Each row's share of a column total, in %, with ROUND and an absolute reference (to the Total row, or to a SUM range when there is none).</summary>
+    private GenTask ShareTask(double marks, double formulaMarks, double valueMarks)
+    {
+        string c = Col(shareCol);
+        string dst = Col(colShare);
+        string range = $"{dst}2:{dst}{lastDataRow}";
+        string header = m.Headers[shareCol];
+        string sumAbs = $"SUM(${c}$2:${c}${lastDataRow})";
+        string sumMixed = $"SUM({c}$2:{c}${lastDataRow})";
+        bool totalCell = rowTotal >= 0;
+        string[] denominators = totalCell ? [$"${c}${rowTotal}", $"{c}${rowTotal}", sumAbs, sumMixed] : [sumAbs, sumMixed];
+        var patterns = (from d in denominators
+                        from num in new[] { $"{c}2", $"${c}2" }
+                        from body in new[] { $"{num}/{d}*100", $"{num}*100/{d}", $"100*{num}/{d}", $"({num}/{d})*100" }
+                        select $"=ROUND({body},2)").ToList();
+        string instruction = totalCell
+            ? $"In column {dst} ({range}), calculate each row's {header} as a percentage of the {header} total in {c}{rowTotal} ({c}2 ÷ {c}{rowTotal} × 100), rounded to 2 decimal places with the ROUND function. Use an absolute reference ($) to {c}{rowTotal} so that the formula can be filled down."
+            : $"In column {dst} ({range}), calculate each row's {header} as a percentage of the column total ({c}2 ÷ SUM({c}2:{c}{lastDataRow}) × 100), rounded to 2 decimal places with the ROUND function. Make the SUM range absolute ($) so that the formula can be filled down.";
+        return Calc(range, patterns, marks, formulaMarks, valueMarks, "excel.reference.absolute", ["ROUND", .. totalCell ? Array.Empty<string>() : ["SUM"]], instruction,
+            row => $"=ROUND({c}{row}/{denominators[0]}*100,2)");
+    }
+
+    /// <summary>A two-way IF on one numeric column.</summary>
+    private GenTask IfTask(double marks, double formulaMarks, double valueMarks)
+    {
+        int col = m.NumericColumns.Where(x => x != shareCol).DefaultIfEmpty(shareCol).OrderByDescending(x => Values(x).Distinct().Count()).First();
+        double t = TwoWayThreshold(Values(col));
+        var (yes, no) = rng.Pick(new[] { ("High", "Low"), ("Above", "Below") });
+        string c = Col(col);
+        string dst = Col(colResult);
+        string range = $"{dst}2:{dst}{lastDataRow}";
+        string tt = Check.Num(t);
+        return Calc(range, [], marks, formulaMarks, valueMarks, "excel.function.if", ["IF"],
+            $"In column {dst} (Result, {range}), use the IF function to show \"{yes}\" when {m.Headers[col]} (column {c}) is {tt} or more, and \"{no}\" otherwise. Fill the formula down.",
+            row => $"=IF({c}{row}>={tt},\"{yes}\",\"{no}\")");
+    }
+
+    /// <summary>Nested IF: grades A, B and C on one numeric column.</summary>
+    private GenTask GradeTask(double marks, double formulaMarks, double valueMarks)
+    {
+        int col = m.NumericColumns.OrderByDescending(x => Values(x).Distinct().Count()).First();
+        var (high, low) = GradeThresholds(Values(col));
+        string c = Col(col);
+        string dst = Col(colGrade);
+        string range = $"{dst}2:{dst}{lastDataRow}";
+        string th = Check.Num(high), tl = Check.Num(low);
+        return Calc(range, [], marks, formulaMarks, valueMarks, "excel.function.if", ["IF"],
+            $"In column {dst} (Grade, {range}), use nested IF functions on {m.Headers[col]} (column {c}): show \"A\" when it is {th} or more, \"B\" when it is {tl} or more (but less than {th}), and \"C\" otherwise. Fill the formula down.",
+            row => $"=IF({c}{row}>={th},\"A\",IF({c}{row}>={tl},\"B\",\"C\"))");
+    }
+
+    /// <summary>IF with AND (both conditions) or OR (either condition) on two numeric columns.</summary>
+    private GenTask AndOrTask(double marks, double formulaMarks, double valueMarks)
+    {
+        var cols = m.NumericColumns.OrderBy(x => x).Take(2).ToList();
+        if (cols.Count < 2)
+        {
+            throw new InvalidOperationException("AND/OR tasks need two numeric columns.");
+        }
+        string op = rng.Pick(new[] { "AND", "OR" });
+        var (t1, t2) = PairThresholds(Values(cols[0]), Values(cols[1]), op);
+        string c1 = Col(cols[0]), c2 = Col(cols[1]);
+        string dst = Col(colCheck);
+        string range = $"{dst}2:{dst}{lastDataRow}";
+        string a = Check.Num(t1), b = Check.Num(t2);
+        string rule = op == "AND"
+            ? $"only when {m.Headers[cols[0]]} (column {c1}) is at least {a} and {m.Headers[cols[1]]} (column {c2}) is at least {b}"
+            : $"when {m.Headers[cols[0]]} (column {c1}) is at least {a} or {m.Headers[cols[1]]} (column {c2}) is at least {b} (either one is enough)";
+        return Calc(range, [], marks, formulaMarks, valueMarks, "excel.function.if", ["IF", op],
+            $"In column {dst} (Check, {range}), use IF with {op} to show \"Yes\" {rule}; otherwise show \"No\". Fill the formula down.",
+            row => $"=IF({op}({c1}{row}>={a},{c2}{row}>={b}),\"Yes\",\"No\")");
+    }
+
+    private List<double> Values(int col) => m.Rows.Select(r => col < r.Count && r[col] is JsonValue v && v.TryGetValue<double>(out double d) ? d : double.NaN)
+        .Where(d => !double.IsNaN(d)).ToList();
+
+    /// <summary>Round-number thresholds across the range of the values (step chosen from the spread).</summary>
+    private static List<double> Grid(List<double> v)
+    {
+        if (v.Count < 3)
+        {
+            throw new InvalidOperationException("Too few values for a condition task.");
+        }
+        double spread = v.Max() - v.Min();
+        double step = spread <= 5 ? 0.5 : spread <= 20 ? 1 : spread <= 100 ? 5 : spread <= 500 ? 10 : spread <= 2000 ? 50 : spread <= 10000 ? 100 : 500;
+        var grid = new List<double>();
+        for (double t = Math.Ceiling(v.Min() / step) * step; t <= v.Max(); t += step)
+        {
+            grid.Add(Math.Round(t, 2));
+        }
+        return grid;
+    }
+
+    /// <summary>A round threshold that splits the rows as evenly as possible (at least one row on each side).</summary>
+    private static double TwoWayThreshold(List<double> v)
+    {
+        var options = Grid(v).Select(t => (T: t, Above: v.Count(x => x >= t))).Where(o => o.Above >= 1 && o.Above <= v.Count - 1).ToList();
+        if (options.Count == 0)
+        {
+            throw new InvalidOperationException("No threshold splits the rows.");
+        }
+        return options.OrderBy(o => Math.Abs(o.Above * 2 - v.Count)).ThenBy(o => o.T).First().T;
+    }
+
+    /// <summary>Two round thresholds giving three non-empty bands (A, B, C) as even as possible.</summary>
+    private static (double High, double Low) GradeThresholds(List<double> v)
+    {
+        var grid = Grid(v);
+        var options = (from hi in grid
+                       from lo in grid
+                       where lo < hi
+                       let a = v.Count(x => x >= hi)
+                       let b = v.Count(x => x >= lo && x < hi)
+                       let c = v.Count - a - b
+                       where a >= 1 && b >= 1 && c >= 1
+                       select (hi, lo, Min: Math.Min(a, Math.Min(b, c)), Spread: Math.Abs(a - b) + Math.Abs(b - c))).ToList();
+        if (options.Count == 0)
+        {
+            throw new InvalidOperationException("No thresholds give three grades.");
+        }
+        var best = options.OrderByDescending(o => o.Min).ThenBy(o => o.Spread).ThenByDescending(o => o.hi).ThenBy(o => o.lo).First();
+        return (best.hi, best.lo);
+    }
+
+    /// <summary>
+    /// Thresholds for two columns so that some rows give "Yes" and some "No", and at least one row meets exactly one
+    /// condition (so AND and OR give different results there).
+    /// </summary>
+    private static (double A, double B) PairThresholds(List<double> x, List<double> y, string op)
+    {
+        int n = Math.Min(x.Count, y.Count);
+        var options = (from a in Grid(x)
+                       from b in Grid(y)
+                       let first = Enumerable.Range(0, n).Select(i => x[i] >= a).ToList()
+                       let second = Enumerable.Range(0, n).Select(i => y[i] >= b).ToList()
+                       let yes = Enumerable.Range(0, n).Count(i => op == "AND" ? first[i] && second[i] : first[i] || second[i])
+                       let oneOnly = Enumerable.Range(0, n).Count(i => first[i] != second[i])
+                       where yes >= 1 && yes <= n - 1 && oneOnly >= 1
+                       select (a, b, Balance: Math.Abs(yes * 2 - n), oneOnly)).ToList();
+        if (options.Count == 0)
+        {
+            throw new InvalidOperationException($"No thresholds make the {op} condition meaningful.");
+        }
+        var best = options.OrderBy(o => o.Balance).ThenByDescending(o => o.oneOnly).ThenBy(o => o.a).ThenBy(o => o.b).First();
+        return (best.a, best.b);
     }
 
     /// <summary>Contiguous run of numeric columns starting at the first one.</summary>
@@ -367,12 +608,36 @@ public sealed partial class ExcelPaperBuilder
                 _ => CellInput.Value(CellValue.Empty),
             };
         }
-        foreach (string a in targets)
+        foreach (var (address, formula) in answers)
+        {
+            inputs[address] = CellInput.Formula(formula);
+        }
+        var mine = targets.ToDictionary(a => a, a =>
         {
             var p = CellAddress.Parse(a);
-            inputs[a] = CellInput.Formula(perColumn is not null ? perColumn(Col(p.Col)) : perRow!(p.Row + 1));
+            return perColumn is not null ? perColumn(Col(p.Col)) : perRow!(p.Row + 1);
+        }, StringComparer.OrdinalIgnoreCase);
+        foreach (var (address, formula) in mine)
+        {
+            inputs[address] = CellInput.Formula(formula);
+        }
+        // The model answer must pass its own formula check in every cell.
+        var accepted = patterns.Select(x => FormulaEngine.ToR1C1Pattern(x, targets[0])).ToHashSet(StringComparer.Ordinal);
+        foreach (var (address, formula) in mine)
+        {
+            bool ok = patterns.Count == 0
+                ? functions.All(f => FormulaEngine.FunctionsUsed(formula).Contains(f, StringComparer.OrdinalIgnoreCase))
+                : accepted.Contains(FormulaEngine.ToR1C1Pattern(formula, address));
+            if (!ok)
+            {
+                throw new InvalidOperationException($"The model answer {formula} in {address} does not pass its own check.");
+            }
         }
         var values = FormulaEngine.EvaluateSheet(inputs);
+        foreach (var (address, formula) in mine)
+        {
+            answers[address] = formula;
+        }
         var expected = new JsonArray(targets.Select(a => values[a] switch
         {
             { IsNumber: true } v => (JsonNode)Math.Round(v.Number, 6),
@@ -390,6 +655,7 @@ public sealed partial class ExcelPaperBuilder
                 o["functions"] = new JsonArray(functions.Select(x => (JsonNode)x).ToArray());
             }
             o["marks"] = formulaMarks;
+            o["answer"] = mine[targets[0]];
         });
         var valueCheck = Check.Make("value", $"Correct results in {range}", o =>
         {
@@ -405,7 +671,7 @@ public sealed partial class ExcelPaperBuilder
 
     private IEnumerable<Candidate> OneMarkTasks()
     {
-        string lastCol = Col(colCase);
+        string lastCol = Col(this.lastCol);
         string lastOrig = Col(m.Headers.Count - 1);
         string header = $"A1:{lastCol}1";
         string table = $"A1:{lastOrig}{lastDataRow}";
@@ -419,29 +685,29 @@ public sealed partial class ExcelPaperBuilder
         var fill = rng.Pick(ColourChoice.Fill);
         var font = rng.Pick(ColourChoice.Font);
 
-        yield return new("excel.font.bold", 1, () => Style(header, "bold", true, $"Make the heading row ({header}) bold.", "excel.font.bold"));
-        yield return new("excel.fill", 1, () => Style(header, "fill", Check.Family(fill.Family), $"Fill the heading row ({header}) with {fill.En} colour.", "excel.fill"));
-        yield return new("excel.font.color", 1, () => Style(header, "fontColor", Check.Family(font.Family), $"Change the font colour of the heading row ({header}) to {font.En}.", "excel.font.color"));
+        yield return new("excel.font.bold", 1, () => Style(header, "bold", true, $"Make the heading row ({header}) bold.", "excel.font.bold"), Basic: true);
+        yield return new("excel.fill", 1, () => Style(header, "fill", Check.Family(fill.Family), $"Fill the heading row ({header}) with {fill.En} colour.", "excel.fill"), Basic: true);
+        yield return new("excel.font.color", 1, () => Style(header, "fontColor", Check.Family(font.Family), $"Change the font colour of the heading row ({header}) to {font.En}.", "excel.font.color"), Basic: true);
         int size = rng.Pick(new[] { 12, 14 });
-        yield return new("excel.font.size", 1, () => Style(header, "fontSize", size, $"Set the font size of the heading row ({header}) to {size}.", "excel.font.size"));
-        yield return new("excel.align.horizontal", 1, () => Style(header, "hAlign", "center", $"Centre-align the heading row ({header}).", "excel.align.horizontal"));
-        yield return new("excel.align.vertical", 1, () => Style(header, "vAlign", "center", $"Middle-align the heading row ({header}) vertically.", "excel.align.vertical"));
-        yield return new("excel.font.italic", 1, () => Style(textRange, "italic", true, $"Make the {m.Headers[textCol]} entries ({textRange}) italic.", "excel.font.italic"));
-        yield return new("excel.font.underline", 1, () => Style($"A{k}", "underline", "single", $"Underline cell A{k}.", "excel.font.underline"));
+        yield return new("excel.font.size", 1, () => Style(header, "fontSize", size, $"Set the font size of the heading row ({header}) to {size}.", "excel.font.size"), Basic: true);
+        yield return new("excel.align.horizontal", 1, () => Style(header, "hAlign", "center", $"Centre-align the heading row ({header}).", "excel.align.horizontal"), Basic: true);
+        yield return new("excel.align.vertical", 1, () => Style(header, "vAlign", "center", $"Middle-align the heading row ({header}) vertically.", "excel.align.vertical"), Basic: true);
+        yield return new("excel.font.italic", 1, () => Style(textRange, "italic", true, $"Make the {m.Headers[textCol]} entries ({textRange}) italic.", "excel.font.italic"), Basic: true);
+        yield return new("excel.font.underline", 1, () => Style($"A{k}", "underline", "single", $"Underline cell A{k}.", "excel.font.underline"), Basic: true);
         yield return new("excel.font.doubleUnderline", 1, () => Style($"{Col(textCol)}{k2}", "underline", "double", $"Apply a double underline to cell {Col(textCol)}{k2}.", "excel.font.doubleUnderline"));
         yield return new("excel.font.strike", 1, () => Style($"A{k}:{lastOrig}{k}", "strike", true, $"Apply strikethrough to row {k} of the table (A{k}:{lastOrig}{k}).", "excel.font.strike"));
         yield return new("excel.numberFormat", 1, () => Style(numRange, "numFmt", "0.00", $"Show the {m.Headers[numCol]} values ({numRange}) with two decimal places (Number format).", "excel.numberFormat"));
         yield return new("excel.align.horizontal", 1, () => Style(numRange, "hAlign", "center", $"Centre-align the {m.Headers[numCol]} values ({numRange}).", "excel.align.horizontal"));
         yield return new("excel.align.indent", 1, () => Style(textRange, "indent", 1, $"Increase the indent of {textRange} by one level.", "excel.align.indent"));
-        yield return new("excel.borders", 1, () => Style(table, "borders", "thin", $"Apply All Borders to the table {table}.", "excel.borders", "borders"));
+        yield return new("excel.borders", 1, () => Style(table, "borders", "thin", $"Apply All Borders to the table {table}.", "excel.borders", "borders"), Basic: true);
         yield return new("excel.borders", 1, () => Style(table, "outsideBorder", "thick", $"Apply a Thick Box Border around the table {table}.", "excel.borders", "borders"));
         yield return new("excel.font.superscript", 1, () => Style($"{Col(m.NumericColumns[0])}1", "sup", true, $"Make the text of cell {Col(m.NumericColumns[0])}1 superscript (Format Cells > Font > Effects).", "excel.font.superscript", "script"));
         string sheetName = rng.Pick(new[] { "Report", "Data", "Summary" });
-        yield return new("excel.sheet.rename", 1, () => Sheet("name", sheetName, $"Rename the worksheet Sheet1 to \"{sheetName}\".", "excel.sheet.rename"));
+        yield return new("excel.sheet.rename", 1, () => Sheet("name", sheetName, $"Rename the worksheet Sheet1 to \"{sheetName}\".", "excel.sheet.rename"), Basic: true);
         yield return new("excel.sheet.gridlines", 1, () => Sheet("showGridlines", false, "Hide the gridlines of the worksheet.", "excel.sheet.gridlines"));
         int zoom = rng.Pick(new[] { 80, 120, 150 });
-        yield return new("excel.sheet.zoom", 1, () => Sheet("zoom", zoom, $"Set the zoom of the worksheet to {zoom}%.", "excel.sheet.zoom"));
-        yield return new("excel.page.orientation", 1, () => Sheet("orientation", "landscape", "Set the page orientation of the worksheet to Landscape.", "excel.page.orientation"));
+        yield return new("excel.sheet.zoom", 1, () => Sheet("zoom", zoom, $"Set the zoom of the worksheet to {zoom}%.", "excel.sheet.zoom"), Basic: true);
+        yield return new("excel.page.orientation", 1, () => Sheet("orientation", "landscape", "Set the page orientation of the worksheet to Landscape.", "excel.page.orientation"), Basic: true);
         yield return new("excel.page.margins", 1, () =>
             conflicts.TryReserve("sheet:margins")
                 ? new GenTask("Set the top, bottom, left and right page margins to 1 inch.", null, 1, "excel.page.margins",

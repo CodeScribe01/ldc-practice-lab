@@ -185,7 +185,7 @@ public sealed class AnalyticsService(AppDbContext db, ExamConfigService examConf
         foreach (var p in papers)
         {
             var spec = config.Paper(p.Number);
-            string target = spec.Kind == "typing" ? $"/typing/{spec.Language}" : $"/{spec.Application}";
+            string target = spec.Kind == "typing" ? $"/practice/{spec.Language}" : $"/practice/{spec.Application}";
             if (p.Attempts == 0)
             {
                 recs.Add(new { Priority = 1, Title = $"Attempt {spec.Title} under exam conditions", Detail = "No full-length attempt under exam conditions yet, so your qualifying status for this paper is unknown.", Link = target });

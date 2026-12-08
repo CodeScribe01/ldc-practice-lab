@@ -40,12 +40,13 @@ export async function adminApi(request: APIRequestContext) {
 }
 
 /**
- * Short copies of the four papers for the full-exam test (20-second clocks), imported through the admin API.
- * They are practice fixtures in the throw-away e2e database, labelled as such.
+ * Short copies of four full-length papers for the full-exam test (20-second clocks), imported through the admin API.
+ * They are practice fixtures in the throw-away e2e database, labelled as such. (The exam takes full-length papers
+ * only, so Word and Excel come from the seeded 25-mark model papers, not the 5-mark official samples.)
  */
 export async function importShortExamPapers(request: APIRequestContext, seconds = 20) {
   const admin = await adminApi(request)
-  const sources = ['practice-hi-exam-01', 'practice-en-exam-01', 'rssb-2026-official-sample-word-hi', 'rssb-2026-official-sample-excel-en']
+  const sources = ['practice-hi-exam-01', 'practice-en-exam-01', 'model-word-set-01', 'model-excel-set-01']
   const slugs: string[] = []
   for (const slug of sources) {
     const paper = await admin.get<Record<string, unknown>>(`/admin/papers/${slug}`)

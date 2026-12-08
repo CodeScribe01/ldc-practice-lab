@@ -25,6 +25,16 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
         return r.Json!;
     }
 
+    /// <summary>Full-length (25-mark) Word and Excel model papers generated for the candidate, for the full exam.</summary>
+    private static async Task<(string Word, string Excel)> FullLengthEfficiencyPapersAsync(TestClient c)
+    {
+        var word = await c.PostAsync("/api/model-papers", new { kind = "word", seed = 1 });
+        var excel = await c.PostAsync("/api/model-papers", new { kind = "excel", seed = 1 });
+        Assert.Equal(HttpStatusCode.OK, word.Status);
+        Assert.Equal(HttpStatusCode.OK, excel.Status);
+        return (word["slug"].GetValue<string>(), excel["slug"].GetValue<string>());
+    }
+
     private static string FirstWords(JsonNode attempt, int n) =>
         string.Join(' ', attempt["passage"]!["text"]!.GetValue<string>().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Take(n));
 
@@ -52,7 +62,8 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsync($"/api/efficiency-attempts/{e}/check", new { state = eff["template"]!.DeepClone() })).Status);
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/efficiency-attempts/{e}/result")).Status);
 
-        var exam = await owner.PostAsync("/api/exam-attempts", new { clientKey = Key(), wordPaper = WordSample, excelPaper = ExcelSample });
+        var (ownerWord, ownerExcel) = await FullLengthEfficiencyPapersAsync(owner);
+        var exam = await owner.PostAsync("/api/exam-attempts", new { clientKey = Key(), wordPaper = ownerWord, excelPaper = ownerExcel });
         Assert.Equal(HttpStatusCode.OK, exam.Status);
         string x = exam["id"].GetValue<string>();
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/exam-attempts/{x}")).Status);
@@ -115,6 +126,114 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
     }
 
     [Fact]
+    public async Task Timed_tests_follow_the_chosen_backspace_setting()
+    {
+        var c = await api.NewCandidateAsync();
+        async Task<JsonNode> Start(string mode, string? backspace)
+        {
+            var r = await c.PostAsync("/api/typing-attempts", new { clientKey = Key(), passageSlug = "en-beg-01", mode, durationSeconds = 120, backspace });
+            Assert.Equal(HttpStatusCode.OK, r.Status);
+            return r.Json!;
+        }
+        async Task<bool> Save(JsonNode a, string text, int seq) =>
+            (await c.PutAsync($"/api/typing-attempts/{a["id"]!.GetValue<string>()}/draft", new { text, keystrokes = 40, backspaces = 0, activeSeconds = seq, seq }))["accepted"].GetValue<bool>();
+
+        var word = await Start("timed", null);
+        Assert.Equal("word", word["backspace"]!.GetValue<string>());
+        Assert.Equal(120, word["durationSeconds"]!.GetValue<int>());
+
+        var free = await Start("timed", "free");
+        Assert.Equal("free", free["backspace"]!.GetValue<string>());
+        string committed = FirstWords(free, 2) + " ";
+        Assert.True(await Save(free, committed, 1));
+        Assert.True(await Save(free, "zzz " + committed, 2));
+
+        var off = await Start("timed", "off");
+        Assert.True(await Save(off, "Th", 1));
+        Assert.False(await Save(off, "T", 2));
+        Assert.True(await Save(off, "The", 3));
+
+        // Exam conditions always keep the configured RSSB rule.
+        Assert.Equal("word", (await Start("exam", "free"))["backspace"]!.GetValue<string>());
+        var bad = await c.PostAsync("/api/typing-attempts", new { clientKey = Key(), passageSlug = "en-beg-01", mode = "timed", backspace = "sometimes" });
+        Assert.Equal(HttpStatusCode.BadRequest, bad.Status);
+    }
+
+    [Fact]
+    public async Task Hindi_tests_keep_the_chosen_keyboard_and_are_marked_as_DevLys_keystrokes()
+    {
+        var c = await api.NewCandidateAsync();
+        async Task<JsonNode> Start(string slug, string mode, string? layout)
+        {
+            var r = await c.PostAsync("/api/typing-attempts", new { clientKey = Key(), passageSlug = slug, mode, durationSeconds = 120, layout });
+            Assert.Equal(HttpStatusCode.OK, r.Status);
+            return r.Json!;
+        }
+
+        Assert.Equal("devlys", (await Start("hi-beg-01", "timed", null))["layout"]!.GetValue<string>());
+        Assert.Equal("krutidev", (await Start("hi-beg-01", "practice", "krutidev"))["layout"]!.GetValue<string>());
+        // The examination is always typed in DevLys 010; English has no Hindi layout.
+        Assert.Equal("devlys", (await Start("hi-beg-01", "exam", "inscript"))["layout"]!.GetValue<string>());
+        Assert.Null((await Start("en-beg-01", "timed", "inscript"))["layout"]);
+        var bad = await c.PostAsync("/api/typing-attempts", new { clientKey = Key(), passageSlug = "hi-beg-01", mode = "timed", layout = "phonetic" });
+        Assert.Equal(HttpStatusCode.BadRequest, bad.Status);
+
+        // InScript: words arrive as DevLys keystrokes; a word with no DevLys form carries a marker and is never correct.
+        var a = await Start("hi-beg-01", "timed", "inscript");
+        Assert.Equal("inscript", a["layout"]!.GetValue<string>());
+        string[] words = FirstWords(a, 3).Split(' ');
+        string text = $"{words[0]} {words[1]}¿ {words[2]}";
+        var r = await c.PostAsync($"/api/typing-attempts/{a["id"]!.GetValue<string>()}/submit", new { submissionKey = Key(), text, keystrokes = text.Length, backspaces = 0, activeSeconds = 20 });
+        Assert.Equal(HttpStatusCode.OK, r.Status);
+        Assert.Equal("inscript", r["layout"]!.GetValue<string>());
+        Assert.Equal(2, r["official"]["correctWords"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public async Task Ranked_passages_are_seeded_as_model_paper_sets()
+    {
+        var c = await api.NewCandidateAsync();
+        foreach (string lang in new[] { "hi", "en" })
+        {
+            var list = (await c.GetAsync($"/api/papers?kind=typing&language={lang}")).Json!.AsArray();
+            foreach (string level in new[] { "medium", "hard", "extreme" })
+            {
+                var sets = list.Where(p => p!["slug"]!.GetValue<string>().StartsWith($"model-{lang}-{level}-")).ToList();
+                Assert.Equal(10, sets.Count);
+                foreach (var p in sets)
+                {
+                    Assert.Equal(level, p!["difficulty"]!.GetValue<string>());
+                    Assert.Equal("Model", p["paperType"]!.GetValue<string>());
+                    Assert.Equal("ModelPaper", p["authenticity"]!.GetValue<string>());
+                    Assert.False(p["isGenerated"]!.GetValue<bool>());
+                    Assert.StartsWith("MODEL PAPER", p["title"]!.GetValue<string>());
+                    Assert.Equal(lang == "hi" ? 400 : 500, p["wordCount"]!.GetValue<int>());
+                }
+            }
+            // A ranked passage is not also offered as a plain practice paper.
+            Assert.DoesNotContain(list, p => p!["slug"]!.GetValue<string>().StartsWith($"practice-{lang}-medium-"));
+        }
+    }
+
+    [Fact]
+    public async Task Passage_list_shows_each_candidate_only_their_own_results()
+    {
+        var owner = await api.NewCandidateAsync();
+        var other = await api.NewCandidateAsync();
+        var a = await StartTypingAsync(owner, "practice");
+        var r = await owner.PostAsync($"/api/typing-attempts/{a["id"]!.GetValue<string>()}/submit", new { submissionKey = Key(), text = FirstWords(a, 5), keystrokes = 30, backspaces = 0, activeSeconds = 10 });
+        Assert.Equal(HttpStatusCode.OK, r.Status);
+
+        JsonNode Find(JsonNode list) => list.AsArray().First(p => p!["slug"]!.GetValue<string>() == "en-beg-01")!;
+        var mine = Find((await owner.GetAsync("/api/passages?language=en")).Json!);
+        Assert.Equal(1, mine["attempts"]!.GetValue<int>());
+        Assert.Equal(100, mine["bestAccuracy"]!.GetValue<double>());
+        var theirs = Find((await other.GetAsync("/api/passages?language=en")).Json!);
+        Assert.Equal(0, theirs["attempts"]!.GetValue<int>());
+        Assert.Null(theirs["bestAccuracy"]);
+    }
+
+    [Fact]
     public async Task English_marks_are_correct_words_times_0_05_and_submit_is_idempotent()
     {
         var c = await api.NewCandidateAsync();
@@ -137,6 +256,32 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
 
         var late = await c.PutAsync($"/api/typing-attempts/{id}/draft", new { text = "changed", keystrokes = 1, backspaces = 0, activeSeconds = 1, seq = 50 });
         Assert.False(late["accepted"].GetValue<bool>());
+    }
+
+    [Fact]
+    public async Task Paper_list_shows_each_candidate_only_their_own_attempts_and_best_marks()
+    {
+        const string paper = "practice-en-exam-01";
+        var owner = await api.NewCandidateAsync();
+        foreach (int words in new[] { 20, 10 })
+        {
+            var a = await StartTypingAsync(owner, "practice", passage: null, paper: paper);
+            string text = FirstWords(a, words);
+            var r = await owner.PostAsync($"/api/typing-attempts/{a["id"]!.GetValue<string>()}/submit", new { submissionKey = Key(), text, keystrokes = text.Length, backspaces = 0, activeSeconds = 30 });
+            Assert.Equal(HttpStatusCode.OK, r.Status);
+        }
+        await StartTypingAsync(owner, "practice", passage: null, paper: paper); // unfinished: counts for nothing
+
+        static JsonNode Find(JsonNode list, string slug) => list.AsArray().First(p => p!["slug"]!.GetValue<string>() == slug)!;
+        var mine = Find((await owner.GetAsync("/api/papers?kind=typing&language=en")).Json!, paper);
+        Assert.Equal(2, mine["attempts"]!.GetValue<int>());
+        Assert.Equal(1.0, mine["bestMarks"]!.GetValue<double>(), 6); // 20 correct words × 0.05, the better of the two
+
+        var other = await api.NewCandidateAsync();
+        var theirs = Find((await other.GetAsync("/api/papers?kind=typing&language=en")).Json!, paper);
+        Assert.Equal(0, theirs["attempts"]!.GetValue<int>());
+        Assert.Null(theirs["bestMarks"]);
+        Assert.Equal(1.0, (await owner.GetAsync($"/api/papers/{paper}"))["paper"]["bestMarks"]!.GetValue<double>(), 6);
     }
 
     [Fact]
@@ -303,8 +448,9 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
     public async Task Exam_simulation_runs_papers_in_the_official_order()
     {
         var c = await api.NewCandidateAsync();
+        var (word, excel) = await FullLengthEfficiencyPapersAsync(c);
         string key = Key();
-        var exam = await c.PostAsync("/api/exam-attempts", new { clientKey = key, hindiTypingPaper = "practice-hi-exam-01", englishTypingPaper = "practice-en-exam-01", wordPaper = WordSample, excelPaper = ExcelSample });
+        var exam = await c.PostAsync("/api/exam-attempts", new { clientKey = key, hindiTypingPaper = "practice-hi-exam-01", englishTypingPaper = "practice-en-exam-01", wordPaper = word, excelPaper = excel });
         Assert.Equal(HttpStatusCode.OK, exam.Status);
         string id = exam["id"].GetValue<string>();
         var steps = exam["steps"].AsArray();
@@ -330,6 +476,32 @@ public sealed class AttemptTests(ApiFactory api) : IClassFixture<ApiFactory>
         Assert.Equal(HttpStatusCode.Conflict, (await c.PostAsync($"/api/exam-attempts/{id}/steps/0/confirm", new { password = c.Password })).Status);
         var list = (await c.GetAsync("/api/exam-attempts")).Json!.AsArray();
         Assert.Single(list);
+
+        var result = await c.GetAsync($"/api/exam-attempts/{id}/result");
+        Assert.Equal(100, result["maxTotal"].GetValue<double>());
+        Assert.All(result["rows"]!.AsArray(), r => Assert.Equal(25, r!["maxMarks"]!.GetValue<double>()));
+    }
+
+    [Fact]
+    public async Task Exam_simulation_uses_full_length_papers_only()
+    {
+        var c = await api.NewCandidateAsync();
+        // The 5-mark official samples are practised on their own; in the full exam they would leave the total below 100.
+        var sample = await c.PostAsync("/api/exam-attempts", new { clientKey = Key(), wordPaper = WordSample });
+        Assert.Equal(HttpStatusCode.NotFound, sample.Status);
+        Assert.Contains("full-length", sample["message"].GetValue<string>());
+
+        // With no full-length Word paper available, the exam cannot be put together (instead of falling back to a sample).
+        var none = await c.PostAsync("/api/exam-attempts", new { clientKey = Key() });
+        Assert.Equal(HttpStatusCode.Conflict, none.Status);
+
+        var (word, excel) = await FullLengthEfficiencyPapersAsync(c);
+        var exam = await c.PostAsync("/api/exam-attempts", new { clientKey = Key() });
+        Assert.Equal(HttpStatusCode.OK, exam.Status);
+        var slugs = exam["steps"].AsArray().Select(s => s!["paperSlug"]!.GetValue<string>()).ToList();
+        Assert.Equal(word, slugs[2]);
+        Assert.Equal(excel, slugs[3]);
+        Assert.DoesNotContain(slugs, s => s.StartsWith("rssb-", StringComparison.Ordinal));
     }
 
     [Fact]

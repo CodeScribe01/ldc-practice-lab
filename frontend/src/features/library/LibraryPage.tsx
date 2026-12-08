@@ -5,8 +5,7 @@ import { get, post } from '../../lib/api.ts'
 import { fmtMarks } from '../../lib/format.ts'
 import type { Authenticity, PaperListItem } from '../../lib/types.ts'
 import { Alert, Button, Card, EmptyState, Input, Loading, PageHeader, Select } from '../../ui/primitives.tsx'
-import { useStartEfficiency } from '../efficiency/EfficiencyHub.tsx'
-import { useStartTyping } from '../typing/TypingHub.tsx'
+import { useStartEfficiency, useStartTyping } from '../../lib/startAttempt.ts'
 import { AuthenticityBadge, authenticityLabel, paperTypeLabel } from './AuthenticityBadge.tsx'
 
 const paperNames: Record<number, string> = { 1: 'Paper 1 · Hindi typing', 2: 'Paper 2 · English typing', 3: 'Paper 3 · Word (Hindi)', 4: 'Paper 4 · Excel (English)' }
@@ -42,7 +41,8 @@ export default function LibraryPage() {
   const [difficulty, setDifficulty] = useState('standard')
   const [seed, setSeed] = useState('')
   const generate = useMutation({
-    mutationFn: () => post<{ slug: string }>('/model-papers', { kind, difficulty, seed: seed ? Number(seed) : null }),
+    // Typing papers have no levels here (their passages come from the paragraph bank).
+    mutationFn: () => post<{ slug: string }>('/model-papers', { kind, difficulty: kind.startsWith('typing') ? 'standard' : difficulty, seed: seed ? Number(seed) : null }),
     onSuccess: (p) => navigate(`/papers/${p.slug}`),
   })
 
@@ -170,9 +170,11 @@ export default function LibraryPage() {
             <option value="word">Paper 3 · Word (Hindi)</option>
             <option value="excel">Paper 4 · Excel (English)</option>
           </Select>
-          <Select aria-label="Difficulty" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
-            <option value="standard">Standard</option>
+          <Select aria-label="Difficulty" value={difficulty} onChange={(e) => setDifficulty(e.target.value)} disabled={kind.startsWith('typing')}>
+            <option value="standard">Mixed</option>
+            <option value="medium">Medium</option>
             <option value="hard">Hard</option>
+            <option value="extreme">Extreme</option>
           </Select>
           <Input aria-label="Seed (optional)" placeholder="Seed (optional)" inputMode="numeric" value={seed} onChange={(e) => setSeed(e.target.value.replace(/\D/g, '').slice(0, 9))} />
           <Button busy={generate.isPending} onClick={() => generate.mutate()}>

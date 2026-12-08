@@ -250,7 +250,7 @@ function PracticeTest({ seconds, onDone, onStart, starting, error }: { seconds: 
             }}
             stats={stats}
             language={lang}
-            backspaceUntilSpace
+            backspace="word"
             blockAltCtrl
             devlysFont={lang === 'hi' && font.ready}
             disabled={over}

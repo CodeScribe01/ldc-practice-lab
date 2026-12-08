@@ -108,7 +108,7 @@ An efficiency paper has a starting file and a list of tasks. Each task has one o
 
 | Kind | What it checks |
 |------|----------------|
-| `formula` | Each cell in `range` contains a formula that matches one of `patterns` (references are compared after normalisation) or uses one of `functions`. A typed constant never passes. |
+| `formula` | Each cell in `range` contains a formula that matches one of `patterns` (references are compared after normalisation, so a pattern written for the first cell also covers the cells filled down from it). With no `patterns`, the formula must use all of `functions`. A typed constant never passes. Optional `answer`: the model formula for the first cell, shown in the result; it is not used for marking. |
 | `value` | The computed values in `range` equal `values` (with `tolerance`). |
 | `cellStyle` | A style property (`bold`, `underline`, `fill`, `numFmt`, `borders`, `hAlign`, …) on every cell in `range`. |
 | `cellText` | The text of cells, for example a renamed heading. |

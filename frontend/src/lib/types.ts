@@ -126,6 +126,8 @@ export interface PaperListItem {
   wordCount: number | null
   source: { title: string; url: string | null; kind: string } | null
   attempts: number
+  /** The signed-in user's best marks on this paper (finished attempts only), or null if none. */
+  bestMarks: number | null
 }
 
 export interface TaskDto {
@@ -154,6 +156,14 @@ export interface PassageListItem {
   topic: string | null
   wordCount: number
   authenticity: Authenticity
+}
+
+/** The list item, with the caller's own finished attempts on the passage. */
+export interface PassageWithStats extends PassageListItem {
+  attempts: number
+  bestGrossWpm: number | null
+  bestAccuracy: number | null
+  lastAt: string | null
 }
 
 export interface PassageDto extends PassageListItem {
@@ -188,6 +198,10 @@ export interface TypingAttempt {
   startedAt: string
   deadlineAt: string | null
   durationSeconds: number | null
+  /** word (RSSB rule) | free | off */
+  backspace: 'word' | 'free' | 'off'
+  /** Hindi keyboard (null for English). The text is DevLys 010 keystrokes whatever the layout. */
+  layout: 'devlys' | 'krutidev' | 'gail' | 'inscript' | null
   activeSeconds: number
   serverNow: string
   draftText: string
@@ -231,6 +245,9 @@ export interface TypingResult {
   startedAt: string
   submittedAt: string | null
   examAttemptId: string | null
+  durationSeconds: number | null
+  backspace: 'word' | 'free' | 'off'
+  layout: 'devlys' | 'krutidev' | 'gail' | 'inscript' | null
   passage: { slug: string; title: string; text: string; unicodeText: string | null }
   paperSlug: string | null
   typedText: string

@@ -102,19 +102,24 @@ public sealed class ExamSimulationService(
 
     private async Task<ExamPaper> PickPaperAsync(Guid userId, PaperSpec spec, string? slug, CancellationToken ct)
     {
+        // Full-length papers only: the paper's own maximum equals the configured one (so the four papers add up to the
+        // official total) and a typing passage has (nearly) the official length. Short papers, such as the 5-mark
+        // official samples, are practised on their own.
+        double minWords = (spec.PassageWords ?? 0) * 0.9;
         var query = db.ExamPapers.AsNoTracking()
-            .Where(p => p.IsActive && (p.IsPublished || p.GeneratedForUserId == userId) && p.PaperNumber == spec.Number && p.Kind == spec.Kind);
+            .Where(p => p.IsActive && (p.IsPublished || p.GeneratedForUserId == userId) && p.PaperNumber == spec.Number && p.Kind == spec.Kind)
+            .Where(p => p.MaxMarks > spec.MaxMarks - 0.001 && p.MaxMarks < spec.MaxMarks + 0.001)
+            .Where(p => p.Kind != "typing" || p.TypingPassage!.WordCount >= minWords);
         if (!string.IsNullOrEmpty(slug))
         {
             return await query.FirstOrDefaultAsync(p => p.Slug == slug, ct)
-                ?? throw new ApiException(404, $"Paper '{slug}' is not available for paper {spec.Number}.");
+                ?? throw new ApiException(404, $"Paper '{slug}' is not a full-length paper available for paper {spec.Number}.");
         }
-        // Prefer full-length papers the candidate has attempted least.
-        var candidates = await query.Where(p => p.Kind != "typing" || p.TypingPassage!.WordCount >= (spec.PassageWords ?? 0) * 0.9)
-            .Select(p => new { p.Id, p.Slug }).ToListAsync(ct);
+        // Prefer the papers the candidate has attempted least.
+        var candidates = await query.Select(p => new { p.Id, p.Slug }).ToListAsync(ct);
         if (candidates.Count == 0)
         {
-            throw new ApiException(409, $"No published paper is available for paper {spec.Number} ({spec.Title}). Generate a model paper or ask an administrator to publish one.");
+            throw new ApiException(409, $"No full-length paper is available for paper {spec.Number} ({spec.Title}). Generate a model paper or ask an administrator to publish one.");
         }
         var ids = candidates.Select(c => c.Id).ToList();
         var typingCounts = await db.TypingAttempts.Where(a => a.UserId == userId && a.ExamPaperId != null && ids.Contains(a.ExamPaperId.Value))

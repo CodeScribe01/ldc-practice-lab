@@ -5,7 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LdcApp.Api.Services;
 
-public sealed record StartTypingRequest(string ClientKey, string? PassageSlug, string? PaperSlug, string Mode, int? DurationSeconds);
+/// <summary>
+/// Backspace: word | free | off (practice and timed tests only; exam mode follows the configured rule).
+/// Layout (Hindi only): devlys | krutidev | gail | inscript; exam mode always uses devlys, the layout of the RSSB test.
+/// </summary>
+public sealed record StartTypingRequest(string ClientKey, string? PassageSlug, string? PaperSlug, string Mode, int? DurationSeconds, string? Backspace = null, string? Layout = null);
 
 public sealed record SaveTypingDraftRequest(string Text, int Keystrokes, int Backspaces, double ActiveSeconds, int Seq);
 
@@ -21,6 +25,8 @@ public sealed record TypingAttemptDto(
     DateTime StartedAt,
     DateTime? DeadlineAt,
     int? DurationSeconds,
+    string Backspace,
+    string? Layout,
     double ActiveSeconds,
     DateTime ServerNow,
     string DraftText,
@@ -39,6 +45,8 @@ public sealed record SaveResultDto(bool Accepted, string Status, int Seq, DateTi
 public sealed class TypingAttemptService(AppDbContext db, ExamConfigService examConfig, ILogger<TypingAttemptService> logger)
 {
     public static readonly string[] Modes = ["learning", "practice", "timed", "exam"];
+    public static readonly string[] BackspaceModes = ["word", "free", "off"];
+    public static readonly string[] HindiLayouts = ["devlys", "krutidev", "gail", "inscript"];
 
     public async Task<TypingAttemptDto> StartAsync(Guid userId, StartTypingRequest req, Guid? examAttemptId = null, CancellationToken ct = default)
     {
@@ -49,6 +57,14 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
         if (!Modes.Contains(req.Mode))
         {
             throw new ApiException(400, $"mode must be one of {string.Join(", ", Modes)}.");
+        }
+        if (req.Backspace is not null && !BackspaceModes.Contains(req.Backspace))
+        {
+            throw new ApiException(400, $"backspace must be one of {string.Join(", ", BackspaceModes)}.");
+        }
+        if (req.Layout is not null && !HindiLayouts.Contains(req.Layout))
+        {
+            throw new ApiException(400, $"layout must be one of {string.Join(", ", HindiLayouts)}.");
         }
 
         var existing = await db.TypingAttempts.FirstOrDefaultAsync(a => a.UserId == userId && a.ClientKey == req.ClientKey, ct);
@@ -79,6 +95,16 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
             _ => null,
         };
 
+        var (_, config) = await examConfig.GetActiveAsync(ct);
+        string official = config.Rules.Typing.BackspaceUntilSpaceOrEnter ? "word" : "free";
+        string backspace = req.Mode switch
+        {
+            "exam" => official,
+            "learning" => "free",
+            _ => req.Backspace ?? official,
+        };
+        string? layout = passage.Language != "hi" ? null : req.Mode == "exam" ? "devlys" : req.Layout ?? "devlys";
+
         var now = DateTime.UtcNow;
         var attempt = new TypingAttempt
         {
@@ -92,6 +118,8 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
             ClientKey = req.ClientKey,
             StartedAt = now,
             DurationLimitSeconds = duration,
+            Backspace = backspace,
+            Layout = layout,
             DeadlineAt = req.Mode is "exam" or "timed" && duration is not null ? now.AddSeconds(duration.Value) : null,
             LastSavedAt = now,
         };
@@ -162,10 +190,11 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
         {
             return new SaveResultDto(true, attempt.Status, attempt.SaveSequence, now, "Stale save ignored.");
         }
-        if (attempt.Mode is "exam" or "timed" && !PreservesCommittedWords(attempt.DraftText, req.Text))
+        if (!EditAllowed(attempt, req.Text))
         {
-            logger.LogWarning("Rejected typing draft for attempt {Id}: committed words changed.", id);
-            return new SaveResultDto(false, attempt.Status, attempt.SaveSequence, now, "Committed words cannot be changed.");
+            logger.LogWarning("Rejected typing draft for attempt {Id}: typed text changed against the backspace setting.", id);
+            return new SaveResultDto(false, attempt.Status, attempt.SaveSequence, now,
+                attempt.Backspace == "off" ? "Backspace is off in this test: typed text cannot be changed." : "Committed words cannot be changed.");
         }
 
         attempt.DraftText = Limit(req.Text);
@@ -205,9 +234,9 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
         string text = attempt.DraftText;
         if (!expired)
         {
-            if (attempt.Mode is "exam" or "timed" && !PreservesCommittedWords(attempt.DraftText, req.Text))
+            if (!EditAllowed(attempt, req.Text))
             {
-                logger.LogWarning("Submitted text for attempt {Id} changes committed words; using last saved draft.", id);
+                logger.LogWarning("Submitted text for attempt {Id} changes text against the backspace setting; using last saved draft.", id);
             }
             else
             {
@@ -293,6 +322,9 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
             attempt.StartedAt,
             attempt.SubmittedAt,
             attempt.ExamAttemptId,
+            DurationSeconds = attempt.DurationLimitSeconds,
+            attempt.Backspace,
+            attempt.Layout,
             Passage = new { attempt.TypingPassage!.Slug, attempt.TypingPassage.Title, attempt.TypingPassage.Text, attempt.TypingPassage.UnicodeText },
             PaperSlug = attempt.ExamPaper?.Slug,
             TypedText = attempt.DraftText,
@@ -329,7 +361,7 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
             {
                 Accuracy = "Correct words ÷ (correct + incorrect + missed + extra words) × 100, counted only over the part of the passage you reached.",
                 GrossWpm = "Typed words ÷ minutes of active typing.",
-                NetWpm = "Correct words ÷ minutes of active typing.",
+                NetWpm = "Correct words per minute: correct words ÷ minutes of active typing.",
                 Marks = $"Official marks = correct words × {spec.MarksPerWord} (maximum {spec.MaxMarks}). Speed and accuracy are practice metrics only.",
             },
             ErrorCounts = JsonDocument.Parse(r.ErrorCountsJson).RootElement,
@@ -412,6 +444,20 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
     }
 
     /// <summary>
+    /// Whether a new draft keeps to the attempt's backspace setting. Checked for timed and exam attempts, whose results are
+    /// scored under test conditions; in untimed practice the browser alone applies the setting.
+    /// </summary>
+    public static bool EditAllowed(TypingAttempt attempt, string next) =>
+        attempt.Mode is not ("exam" or "timed") || EditAllowed(attempt.Backspace, attempt.DraftText, next);
+
+    public static bool EditAllowed(string backspace, string previous, string next) => backspace switch
+    {
+        "free" => true,
+        "off" => next.StartsWith(previous, StringComparison.Ordinal),
+        _ => PreservesCommittedWords(previous, next),
+    };
+
+    /// <summary>
     /// Server-side guard for the official rule that words committed with Space/Enter cannot be edited:
     /// everything up to the last whitespace of the previous draft must still be a prefix of the new text.
     /// </summary>
@@ -460,7 +506,7 @@ public sealed class TypingAttemptService(AppDbContext db, ExamConfigService exam
         var spec = config.Paper(a.Language == "hi" ? 1 : 2);
         var threshold = await examConfig.ThresholdAsync(a.UserId, spec.MaxMarks, spec.QualifyingMarks, ct);
         return new TypingAttemptDto(
-            a.Id, a.Mode, a.Status, a.Language, a.StartedAt, a.DeadlineAt, a.DurationLimitSeconds, a.ActiveSeconds, DateTime.UtcNow,
+            a.Id, a.Mode, a.Status, a.Language, a.StartedAt, a.DeadlineAt, a.DurationLimitSeconds, a.Backspace, a.Layout, a.ActiveSeconds, DateTime.UtcNow,
             a.DraftText, a.KeystrokeCount, a.BackspaceCount, a.SaveSequence, a.ExamAttemptId, paper?.Slug,
             new PassageDto(passage.Slug, passage.Language, passage.Title, passage.Difficulty, passage.Topic, passage.Text, passage.UnicodeText, passage.WordCount, passage.Authenticity),
             new TypingRulesDto(spec.MarksPerWord ?? 0.05, spec.MaxMarks, threshold.Applied, spec.QualifyingMarks, threshold.RelaxationApplied,

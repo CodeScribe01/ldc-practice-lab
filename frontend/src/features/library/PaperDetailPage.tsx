@@ -4,8 +4,7 @@ import { get } from '../../lib/api.ts'
 import { fmtDate, fmtMarks } from '../../lib/format.ts'
 import type { PaperDetail } from '../../lib/types.ts'
 import { Alert, Button, Card, Loading, PageHeader } from '../../ui/primitives.tsx'
-import { useStartEfficiency } from '../efficiency/EfficiencyHub.tsx'
-import { useStartTyping } from '../typing/TypingHub.tsx'
+import { useStartEfficiency, useStartTyping } from '../../lib/startAttempt.ts'
 import { AuthenticityBadge, authenticityLabel, paperTypeLabel } from './AuthenticityBadge.tsx'
 
 export default function PaperDetailPage() {

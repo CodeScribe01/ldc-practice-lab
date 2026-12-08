@@ -22,6 +22,9 @@ public class ApiFactory : WebApplicationFactory<Program>
     /// <summary>Cors:AllowedOrigins (a frontend on another site, e.g. GitHub Pages); null = same-origin mode.</summary>
     protected virtual string? CorsOrigins => null;
 
+    /// <summary>Content:SeedModelPapers. Off by default to keep start-up fast; on for the tests of the seeded sets.</summary>
+    protected virtual bool SeedModelPapers => false;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         Directory.CreateDirectory(_dir);
@@ -29,7 +32,7 @@ public class ApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("Database:Provider", "Sqlite");
         builder.UseSetting("ConnectionStrings:Sqlite", $"Data Source={Path.Combine(_dir, "test.db")}");
         builder.UseSetting("Database:MigrateOnStartup", "true");
-        builder.UseSetting("Content:SeedModelPapers", "false");
+        builder.UseSetting("Content:SeedModelPapers", SeedModelPapers ? "true" : "false");
         builder.UseSetting("Admin:Email", AdminEmail);
         builder.UseSetting("Admin:Password", AdminPassword);
         builder.UseSetting("Admin:DisplayName", "Test Admin");

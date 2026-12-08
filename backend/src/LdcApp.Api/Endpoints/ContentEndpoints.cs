@@ -62,13 +62,35 @@ public static class ContentEndpoints
             });
         });
 
-        api.MapGet("/passages", async (AppDbContext db, string? language, string? difficulty) =>
+        api.MapGet("/passages", async (HttpContext ctx, AppDbContext db, string? language, string? difficulty) =>
         {
+            Guid userId = ctx.User.UserId();
             var q = db.TypingPassages.AsNoTracking().Where(p => p.IsActive && !p.Slug.StartsWith("gen-"));
             if (!string.IsNullOrEmpty(language)) q = q.Where(p => p.Language == language);
             if (!string.IsNullOrEmpty(difficulty)) q = q.Where(p => p.Difficulty == difficulty);
             var list = await q.OrderBy(p => p.Language).ThenBy(p => p.WordCount).ToListAsync();
-            return Results.Ok(list.Select(p => new { p.Slug, p.Language, p.Title, p.Difficulty, p.Topic, p.WordCount, p.Authenticity }));
+            // The caller's own finished attempts on each passage, for the test series list.
+            var mine = (await db.TypingAttempts.AsNoTracking()
+                    .Where(a => a.UserId == userId && a.Result != null)
+                    .Select(a => new { a.TypingPassageId, a.Result!.GrossWpm, a.Result.AccuracyPercent, a.SubmittedAt })
+                    .ToListAsync())
+                .GroupBy(a => a.TypingPassageId)
+                .ToDictionary(g => g.Key, g => new
+                {
+                    Attempts = g.Count(),
+                    BestGrossWpm = g.Max(a => a.GrossWpm),
+                    BestAccuracy = g.Max(a => a.AccuracyPercent),
+                    LastAt = g.Max(a => a.SubmittedAt),
+                });
+            return Results.Ok(list.Select(p =>
+            {
+                var s = mine.GetValueOrDefault(p.Id);
+                return new
+                {
+                    p.Slug, p.Language, p.Title, p.Difficulty, p.Topic, p.WordCount, p.Authenticity,
+                    Attempts = s?.Attempts ?? 0, BestGrossWpm = s?.BestGrossWpm, BestAccuracy = s?.BestAccuracy, LastAt = s?.LastAt,
+                };
+            }));
         });
 
         api.MapGet("/passages/{slug}", async (string slug, AppDbContext db) =>
@@ -182,16 +204,21 @@ public static class ContentEndpoints
         });
     }
 
-    private static async Task<Dictionary<int, int>> AttemptCountsAsync(AppDbContext db, Guid userId)
+    /// <summary>Finished attempts and best marks per paper for one user (abandoned and unfinished attempts are left out of the best mark).</summary>
+    private static async Task<Dictionary<int, PaperStats>> AttemptCountsAsync(AppDbContext db, Guid userId)
     {
         var typing = await db.TypingAttempts.AsNoTracking().Where(a => a.UserId == userId && a.ExamPaperId != null && a.Status != AttemptStatus.InProgress)
-            .GroupBy(a => a.ExamPaperId!.Value).Select(g => new { Id = g.Key, Count = g.Count() }).ToListAsync();
+            .Select(a => new { Id = a.ExamPaperId!.Value, a.Status, Marks = a.Result != null ? (double?)a.Result.Marks : null }).ToListAsync();
         var eff = await db.EfficiencyAttempts.AsNoTracking().Where(a => a.UserId == userId && a.Status != AttemptStatus.InProgress)
-            .GroupBy(a => a.ExamPaperId).Select(g => new { Id = g.Key, Count = g.Count() }).ToListAsync();
-        return typing.Concat(eff).GroupBy(x => x.Id).ToDictionary(g => g.Key, g => g.Sum(x => x.Count));
+            .Select(a => new { Id = a.ExamPaperId, a.Status, a.Marks }).ToListAsync();
+        return typing.Concat(eff).GroupBy(x => x.Id).ToDictionary(
+            g => g.Key,
+            g => new PaperStats(g.Count(), g.Where(x => x.Status != AttemptStatus.Abandoned).Max(x => x.Marks)));
     }
 
-    internal static object PaperListItem(ExamPaper p, Dictionary<int, int> attempts) => new
+    internal sealed record PaperStats(int Attempts, double? BestMarks);
+
+    internal static object PaperListItem(ExamPaper p, Dictionary<int, PaperStats> stats) => new
     {
         p.Slug,
         p.Title,
@@ -213,6 +240,7 @@ public static class ContentEndpoints
         p.IsGenerated,
         WordCount = p.TypingPassage?.WordCount,
         Source = p.SourceReference is null ? null : new { p.SourceReference.Title, p.SourceReference.Url, p.SourceReference.Kind },
-        Attempts = attempts.GetValueOrDefault(p.Id),
+        Attempts = stats.GetValueOrDefault(p.Id)?.Attempts ?? 0,
+        BestMarks = stats.GetValueOrDefault(p.Id)?.BestMarks,
     };
 }
