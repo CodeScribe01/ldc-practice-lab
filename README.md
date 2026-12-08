@@ -42,6 +42,7 @@ You need 9 marks in **each** paper to qualify. The rules come from RSSB's own no
 - **Home, practice levels, progress and history:**
   - Home shows the days to the configured exam window, each paper's latest marks against its qualifying mark, and the next set to practise.
   - Practice groups each paper's model-paper sets into Medium, Hard and Extreme levels; a set counts as cleared at the qualifying mark.
+  - Word and Excel have 10 ranked MODEL PAPER sets per level (`model-word-medium-01` … `model-excel-extreme-10`), in the 25-mark pattern of the real papers and built on this app's own texts and datasets. Medium: one step per task (Excel: Home-tab formatting, SUM/AVERAGE/MAX/MIN and a text function). Hard: two steps per task (Excel: a percentage with ROUND and an absolute reference, and IF). Extreme: three or more steps, Word in Hindi only (Excel: nested IF, and IF with AND/OR). The levels are this app's own, not an RSSB classification. They stay within what the simulators do (no merged cells, sorting, SUMIF or VLOOKUP), and a test does every set to full marks.
   - Everything is built only from your real attempts; no chart shows invented values.
 - **Saving your work:**
   - Every change is saved to the server, and to IndexedDB in the browser when offline. It is sent again when the connection returns.
@@ -117,7 +118,7 @@ All settings can be given in `appsettings.json`, `appsettings.Local.json` (ignor
 | `DataProtection__KeysPath` | framework default | Folder for the keys that protect sign-in cookies and tokens; put it on persistent storage |
 | `Email__From`, `Email__Smtp__Host`, `__Port`, `__User`, `__Password`, `__EnableSsl` | no SMTP | Without an SMTP host, emails are written to the log and to `App_Data/outbox/` (`Email__OutboxPath` changes the folder). |
 | `Content__Path` | `content/` found automatically | Folder of seed content |
-| `Content__SeedModelPapers` | `true` | Seeds a few generated model papers, labelled MODEL PAPER |
+| `Content__SeedModelPapers` | `true` | Seeds the generated model papers (a few mixed sets and the 60 ranked Word/Excel sets), labelled MODEL PAPER |
 | `RateLimits__AuthPerMinute` | `20` | Sign-in, registration and password requests per IP per minute |
 | `Spa__RootPath` | `wwwroot` | Folder of the built frontend served by the API |
 
@@ -149,7 +150,8 @@ With `Database__MigrateOnStartup=true`, the app applies pending migrations when 
 
 ```bash
 # Backend: evaluators, shared typing vectors, and HTTP integration tests
-# (auth, CSRF, rate limits, ownership, autosave, idempotent submit, marking)
+# (auth, CSRF, rate limits, ownership, autosave, idempotent submit, marking,
+# and every ranked Word/Excel set done to full marks)
 cd backend
 dotnet test tests/LdcApp.Core.Tests
 dotnet test tests/LdcApp.Api.Tests

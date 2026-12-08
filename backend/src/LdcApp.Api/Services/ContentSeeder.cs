@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json.Nodes;
 using LdcApp.Api.Data;
 using LdcApp.Api.Infrastructure;
+using LdcApp.Api.Services.Generation;
 using Microsoft.EntityFrameworkCore;
 
 namespace LdcApp.Api.Services;
@@ -39,6 +40,7 @@ public sealed class ContentSeeder(
         if (config.GetValue("Content:SeedModelPapers", true))
         {
             await SeedModelPapersAsync(ct);
+            await SeedRankedEfficiencySetsAsync(ct);
         }
         logger.LogInformation("Content seeding finished: {Added} item(s) added from {Root}.", added, root);
     }
@@ -313,6 +315,38 @@ public sealed class ContentSeeder(
                 catch (Exception ex) when (ex is ApiException or InvalidOperationException)
                 {
                     logger.LogWarning(ex, "Could not generate model paper {Slug}.", slug);
+                }
+            }
+        }
+    }
+
+    /// <summary>Ranked Word/Excel practice sets: 10 per level (model-word-medium-01 … model-excel-extreme-10).</summary>
+    private async Task SeedRankedEfficiencySetsAsync(CancellationToken ct)
+    {
+        var existing = (await db.ExamPapers.Where(p => p.Slug.StartsWith("model-word-") || p.Slug.StartsWith("model-excel-")).Select(p => p.Slug).ToListAsync(ct)).ToHashSet();
+        foreach (string kind in new[] { "word", "excel" })
+        {
+            foreach (string level in PaperLevels.Ranked)
+            {
+                for (int i = 1; i <= 10; i++)
+                {
+                    if (existing.Contains($"model-{kind}-{level}-{i:D2}"))
+                    {
+                        continue;
+                    }
+                    // A seed can rarely leave no conflict-free task for a question: try a few others.
+                    for (int attempt = 0; attempt < 5; attempt++)
+                    {
+                        try
+                        {
+                            await ImportAsync(await generator.BuildRankedAsync(kind, level, i, attempt, ct), ct);
+                            break;
+                        }
+                        catch (Exception ex) when (ex is ApiException or InvalidOperationException)
+                        {
+                            logger.LogWarning(ex, "Could not build ranked set {Kind} {Level} {Number} (attempt {Attempt}).", kind, level, i, attempt + 1);
+                        }
+                    }
                 }
             }
         }

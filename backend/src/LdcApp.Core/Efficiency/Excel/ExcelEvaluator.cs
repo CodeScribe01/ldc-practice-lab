@@ -269,7 +269,10 @@ public static class ExcelEvaluator
                     }
                 }
                 string sample = fSheet.Cell(cells[0]).Formula ?? "(no formula)";
-                return new CheckResult(label, pass, patterns.Count > 0 ? patterns[0].Raw + " (filled down)" : "formula using " + string.Join(", ", check.Functions ?? []),
+                string expectedFormula = patterns.Count > 0 ? patterns[0].Raw + " (filled down)"
+                    : check.Answer is { } answer ? $"{answer} (filled down), or another formula using {string.Join(", ", check.Functions ?? [])} with the same results"
+                    : "formula using " + string.Join(", ", check.Functions ?? []);
+                return new CheckResult(label, pass, expectedFormula,
                     $"{ok}/{cells.Count} cells correct; {cells[0]}: {sample}", problem);
             }
             case "value":

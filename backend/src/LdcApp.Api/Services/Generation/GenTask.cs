@@ -19,6 +19,18 @@ public sealed record GenTask(string Instruction, string? InstructionEn, double M
     };
 }
 
+/// <summary>
+/// Levels of generated Word/Excel papers. "standard" is the original model-paper mix; medium, hard and extreme are the
+/// ranked practice sets (this app's own levels, not an RSSB classification).
+/// </summary>
+public static class PaperLevels
+{
+    public const string Standard = "standard";
+    public static readonly string[] Ranked = ["medium", "hard", "extreme"];
+
+    public static bool IsValid(string? level) => level is Standard or "medium" or "hard" or "extreme";
+}
+
 /// <summary>Small helpers to build rubric checks as JSON.</summary>
 internal static class Check
 {

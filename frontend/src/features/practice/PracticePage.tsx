@@ -316,7 +316,7 @@ function SetList({ g, info, busy, onStart }: { g: LevelGroup; info: PaperInfo; b
 
 /** Official samples, practice passages, older model sets and generated papers, plus a fresh generated paper. */
 function MorePapers({ info, papers, mode, busy, onStart }: { info: PaperInfo; papers: PaperListItem[]; mode: Mode; busy: boolean; onStart: (slug: string, mode: Mode) => void }) {
-  const [difficulty, setDifficulty] = useState('standard')
+  const [difficulty, setDifficulty] = useState<string>('medium')
   const generate = useMutation({
     mutationFn: () =>
       post<{ slug: string }>('/model-papers', info.kind === 'typing' ? { kind: info.key === 'hi' ? 'typing-hi' : 'typing-en' } : { kind: info.key, difficulty }),
@@ -338,8 +338,9 @@ function MorePapers({ info, papers, mode, busy, onStart }: { info: PaperInfo; pa
           {info.kind === 'efficiency' && (
             <div className="w-36">
               <Select aria-label="Difficulty of a new model paper" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
-                <option value="standard">Standard</option>
+                <option value="medium">Medium</option>
                 <option value="hard">Hard</option>
+                <option value="extreme">Extreme</option>
               </Select>
             </div>
           )}

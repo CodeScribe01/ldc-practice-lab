@@ -31,6 +31,10 @@ public sealed class ModelPaperGenerator(AppDbContext db, PaperImportService impo
         {
             throw new ApiException(400, $"kind must be one of {string.Join(", ", Kinds)}.");
         }
+        if (kind is "word" or "excel" && !PaperLevels.IsValid(difficulty ?? PaperLevels.Standard))
+        {
+            throw new ApiException(400, $"difficulty must be one of {PaperLevels.Standard}, {string.Join(", ", PaperLevels.Ranked)}.");
+        }
         int s = seed is > 0 ? seed.Value : Random.Shared.Next(1, 1_000_000);
         string slug = $"model-{kind}-{s}-{userId.ToString("N")[..8]}";
         var existing = await db.ExamPapers.FirstOrDefaultAsync(p => p.Slug == slug, ct);
@@ -121,18 +125,52 @@ public sealed class ModelPaperGenerator(AppDbContext db, PaperImportService impo
             }
             case "word":
             {
-                var builder = new WordPaperBuilder(PickWordMaterial(rng), rng);
+                var builder = new WordPaperBuilder(PickWordMaterial(rng), rng, difficulty);
                 var tasks = builder.BuildModelTasks();
                 return EfficiencyPaper(slug, $"MODEL PAPER · Hindi efficiency (Word 2013) · Set {set}", "word", "hi", 3, cfg, difficulty, seed, tasks, "document", builder.BuildDocument());
             }
             case "excel":
             {
-                var builder = new ExcelPaperBuilder(PickExcelMaterial(rng), rng);
+                var builder = new ExcelPaperBuilder(PickExcelMaterial(rng), rng, difficulty);
                 var tasks = builder.BuildModelTasks();
                 return EfficiencyPaper(slug, $"MODEL PAPER · English efficiency (Excel 2013) · Set {set}", "excel", "en", 4, cfg, difficulty, seed, tasks, "spreadsheet", builder.BuildSpreadsheet());
             }
             default:
                 throw new ApiException(400, $"Unknown kind '{kind}'.");
+        }
+    }
+
+    /// <summary>
+    /// A ranked Word/Excel practice set (model-word-hard-03 …). Within a level every set uses a different document or
+    /// worksheet, and the same set number uses different material at each level. Each answer key is checked by the builder.
+    /// </summary>
+    public async Task<JsonObject> BuildRankedAsync(string kind, string level, int number, int attempt, CancellationToken ct = default)
+    {
+        if (kind is not ("word" or "excel") || !PaperLevels.Ranked.Contains(level))
+        {
+            throw new ArgumentException($"No ranked {kind} sets at level '{level}'.");
+        }
+        int levelIndex = Array.IndexOf(PaperLevels.Ranked, level);
+        int seed = (kind == "word" ? 30_000 : 40_000) + levelIndex * 1_000 + attempt * 100 + number;
+        var rng = new Random(seed);
+        var (_, cfg) = await examConfig.GetActiveAsync(ct);
+        string slug = $"model-{kind}-{level}-{number:D2}";
+        string levelName = char.ToUpperInvariant(level[0]) + level[1..];
+        if (kind == "word")
+        {
+            var items = WordItems();
+            var material = WordMaterial.FromJson(items[(number - 1 + levelIndex * 4) % items.Count]);
+            var builder = new WordPaperBuilder(material, rng, level);
+            var tasks = builder.BuildModelTasks();
+            return EfficiencyPaper(slug, $"MODEL PAPER · Hindi efficiency (Word 2013) · {levelName} set {number} · {material.Title}", "word", "hi", 3, cfg, level, seed, tasks, "document", builder.BuildDocument());
+        }
+        else
+        {
+            var items = ExcelItems();
+            var material = ExcelMaterial.FromJson(items[(number - 1 + levelIndex * 4) % items.Count]);
+            var builder = new ExcelPaperBuilder(material, rng, level);
+            var tasks = builder.BuildModelTasks();
+            return EfficiencyPaper(slug, $"MODEL PAPER · English efficiency (Excel 2013) · {levelName} set {number} · {material.Title}", "excel", "en", 4, cfg, level, seed, tasks, "spreadsheet", builder.BuildSpreadsheet());
         }
     }
 
@@ -234,13 +272,13 @@ public sealed class ModelPaperGenerator(AppDbContext db, PaperImportService impo
     // ------------------------------------------------------------------------------------------------
     // Material
 
-    private WordMaterial PickWordMaterial(Random rng)
-    {
-        var items = (Load("efficiency-material/word-hi.json")["items"] as JsonArray ?? []).OfType<JsonObject>().ToList();
-        return WordMaterial.FromJson(rng.Pick(items));
-    }
+    private WordMaterial PickWordMaterial(Random rng) => WordMaterial.FromJson(rng.Pick(WordItems()));
 
-    private ExcelMaterial PickExcelMaterial(Random rng)
+    private ExcelMaterial PickExcelMaterial(Random rng) => ExcelMaterial.FromJson(rng.Pick(ExcelItems()));
+
+    private List<JsonObject> WordItems() => (Load("efficiency-material/word-hi.json")["items"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+
+    private List<JsonObject> ExcelItems()
     {
         var items = (Load("efficiency-material/excel-en.json")["items"] as JsonArray ?? []).OfType<JsonObject>().ToList();
         string notice = Path.Combine(ContentPaths.Resolve(config, env), "efficiency-material", "excel-notice.json");
@@ -248,7 +286,7 @@ public sealed class ModelPaperGenerator(AppDbContext db, PaperImportService impo
         {
             items.AddRange((Load("efficiency-material/excel-notice.json")["items"] as JsonArray ?? []).OfType<JsonObject>());
         }
-        return ExcelMaterial.FromJson(rng.Pick(items));
+        return items;
     }
 
     private JsonObject Load(string relative)

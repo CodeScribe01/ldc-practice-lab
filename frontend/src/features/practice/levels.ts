@@ -68,9 +68,9 @@ export const PAPERS: Record<PaperKey, PaperInfo> = {
     kind: 'efficiency',
     query: 'kind=efficiency&application=word',
     levels: {
-      medium: 'One step per task: fonts, alignment, line spacing, a simple table.',
-      hard: 'Multi-step tasks: page setup, headers and footers, table styling.',
-      extreme: 'Combined tasks worded like the real paper, in Hindi: merged table cells, numbered lists, find and replace.',
+      medium: 'One step per task: font, alignment, indents and spacing, page size, orientation, colour or border, header or footer text, a simple table.',
+      hard: 'Two steps per task: margins, header and footer with alignment, page numbers, indents with spacing, word formatting, Replace All, table borders and shading.',
+      extreme: 'Three or more steps per task, in Hindi only as in the real paper: landscape pages with margins, header with page numbers, paragraph layout in cm and pt, superscript words, table borders.',
     },
   },
   excel: {
@@ -81,9 +81,9 @@ export const PAPERS: Record<PaperKey, PaperInfo> = {
     kind: 'efficiency',
     query: 'kind=efficiency&application=excel',
     levels: {
-      medium: 'One step per task: SUM, AVERAGE, sorting, number formats.',
-      hard: 'Multi-step tasks: IF, SUMIF, VLOOKUP, conditional formatting.',
-      extreme: 'Nested IF with AND/OR, COUNTIFS and SUMIFS, absolute references, multi-key sorting.',
+      medium: 'Home-tab formatting with SUM, AVERAGE, MAX or MIN and a text function (UPPER, LOWER, PROPER).',
+      hard: 'Every formatting and page-setup task, plus column totals, a percentage with ROUND and an absolute ($) reference, and IF.',
+      extreme: 'The harder formatting and page-setup tasks, plus a percentage over an absolute SUM range, nested IF and IF with AND/OR.',
     },
   },
 }
