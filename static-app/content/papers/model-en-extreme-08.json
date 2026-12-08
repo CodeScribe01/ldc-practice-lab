@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-extreme-08",
+  "title": "MODEL PAPER · English typing · Extreme set 8 · Purchase of Computers: Specifications and Evaluation",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "extreme",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Extreme by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-extreme-08",
+    "title": "Purchase of Computers: Specifications and Evaluation",
+    "difficulty": "advanced",
+    "topic": "computer procurement",
+    "text": "Proceedings of the Purchase Committee constituted vide Order No. 58/Stores/2025 dated 04.09.2025 of the Registrar, Kesarnagar Institute of Vocational Training (KIVT), regarding the procurement of 40 desktop computers, 4 laser printers and 2 online UPS systems for the newly sanctioned computer laboratory; File No. F.7(15)/Stores/IT/2025-26. The Committee met on 17.10.2025 in the Registrar's chamber, with the Deputy Registrar (Administration) as Chairperson and the Accounts Officer, the Systems Analyst and the Store Officer as members. 1. Specifications: The minimum technical specifications approved earlier by the Technical Committee were: a processor of at least eight cores; 16 GB RAM, expandable to 64 GB; a solid-state drive of 512 GB; a 23.8-inch full-HD monitor; Gigabit Ethernet and wireless connectivity; a keyboard and an optical mouse; a pre-loaded licensed operating system; energy-efficiency certification; and an on-site comprehensive warranty of five years. These specifications were framed in a vendor-neutral manner, and no brand name was mentioned anywhere in the published bid document. 2. Bids Received: In response to e-Bid No. KIVT/IT/2025/03, five bids were received within the closing date, from Firms 'A' to 'E'. Firm 'B' did not deposit the Bid Security of Rs. 64,000 and Firm 'E' offered a warranty of three years only; both bids were therefore declared technically non-responsive. Firm 'D' had offered a smaller monitor; however, it submitted a written clarification agreeing to supply the specified monitor at no extra cost, which the Committee accepted, since the change did not alter the substance of the bid or prejudice any other bidder. 3. Financial Evaluation: The financial bids of the three technically qualified firms were opened on 14.10.2025 in the presence of their representatives. The total quoted prices, inclusive of GST at 18%, freight, installation and insurance, were: Firm 'A' Rs. 31,86,400; Firm 'C' Rs. 29,74,820; and Firm 'D' Rs. 30,12,600. Firm 'C' is thus the lowest (L-1) bidder, its rate per desktop being Rs. 62,540 against the estimated rate of Rs. 66,000, i.e. 5.24% below the estimate. 4. Reasonableness of Rates: The Systems Analyst compared the L-1 rate with the rates discovered by two other public institutions during the last six months for comparable configurations and found the variation to be within +/- 3%; the Committee is therefore satisfied that the rates are reasonable and that no negotiation is called for. 5. Recommendation: The Committee recommends that the supply order be placed on Firm 'C' for Rs. 29,74,820, with delivery and installation within 30 days, subject to (a) a Performance Security of 5% of the order value; (b) payment of 90% after satisfactory installation and certification by the Systems Analyst, and of the balance 10% after 60 days of trouble-free operation; and (c) a penalty of 0.5% per week of delay, limited to 10% of the order value. The Store Officer shall enter the equipment in the stock register, affix asset tags bearing the institute's code, and obtain the signature of the laboratory in-charge before any payment is released. The proceedings are submitted for the approval of the competent financial authority.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-medium-03",
+  "title": "MODEL PAPER · English typing · Medium set 3 · Exercise and Yoga for Good Health",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "medium",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Medium by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-medium-03",
+    "title": "Exercise and Yoga for Good Health",
+    "difficulty": "advanced",
+    "topic": "health and fitness",
+    "text": "Good health is the greatest wealth a person can have, yet many of us take it for granted until something goes wrong. In the rush of modern life, people spend long hours sitting at desks, travelling in vehicles and looking at screens. They eat at odd times, sleep too little and rarely find time to move their bodies in a proper way. Slowly, this kind of lifestyle leads to weight gain, back pain, tiredness and many other problems. The simplest way to protect our health is to make exercise a part of our daily routine. Exercise does not mean that everyone must join a costly gym. A brisk walk in the early morning or evening can do a great deal of good. Walking keeps the heart strong, helps to control weight and improves the mood after a stressful day. Those who enjoy games can play badminton, football or volleyball with friends in a nearby ground. Along with these activities, yoga offers a gentle and complete way to care for both body and mind. Yoga has been practised in India for a very long time, and today it is followed by people around the world. It includes different postures, breathing exercises and short periods of quiet meditation. The postures stretch the muscles, make the joints flexible and improve the balance of the body. Breathing exercises teach us to breathe slowly and deeply, which calms the mind and increases our energy. A few minutes of meditation at the end of the session can reduce worry and help us think clearly. One of the best things about yoga is that it can be practised by people of almost every age. Children can learn simple postures that improve their attention at school. Young adults can use yoga to stay calm during the pressure of studies and jobs. Older people can choose gentle movements that keep their joints active and help them sleep better at night. All that is needed is a clean mat, a quiet corner and a little time each morning. However, it is wise to learn yoga from a trained teacher in the beginning. Doing difficult postures in the wrong way may cause strain or injury, especially for beginners. People who have a health problem should speak to a doctor before starting any new form of exercise. It is also important to start slowly and increase the effort step by step over several weeks. Exercise works best when it is supported by good food and enough rest. A balanced diet with fresh fruits, vegetables, grains and pulses gives the body the fuel it needs. A full night of sleep allows the body to repair itself and prepare for the next day. The real secret of good health lies in regular practice rather than in short bursts of effort. Even a short session every day is better than a long and tiring one once a week. When we care for our bodies with patience and discipline, they serve us well for many years.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

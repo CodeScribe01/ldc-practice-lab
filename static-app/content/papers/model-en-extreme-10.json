@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-extreme-10",
+  "title": "MODEL PAPER · English typing · Extreme set 10 · Inspection Report of a Primary Health Centre",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "extreme",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Extreme by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-extreme-10",
+    "title": "Inspection Report of a Primary Health Centre",
+    "difficulty": "advanced",
+    "topic": "health centre inspection",
+    "text": "Inspection Report of the Primary Health Centre (PHC), Dhanpura, Block Nandpur, District Kesarnagar, inspected on 22.11.2025 between 10:05 a.m. and 2:40 p.m. by the Deputy Chief Medical and Health Officer, in pursuance of the directions contained in letter No. CMHO/Insp./2025/2764 dated 17.11.2025; File No. F.5(63)/Health/Insp./2025-26. 1. Staff Position: Against 14 sanctioned posts, 11 were filled; the posts of Pharmacist, Laboratory Technician and Auxiliary Nurse-Midwife were vacant. On the day of inspection, the Medical Officer in-charge (MOIC) and eight other staff members were present, one Nursing Officer was on sanctioned earned leave, and one Lady Health Visitor was found absent without any application; her absence has been marked as unauthorised, and an explanation has been called for vide memo No. 41 of even date. 2. OPD and IPD: The out-patient register showed an average daily attendance of 87 patients during October 2025 (a total of 2,349 in 27 working days), as against 71 in the corresponding month of the previous year, an increase of 22.5%. Six indoor beds were available, but the bed-occupancy rate for the last quarter was only 31.4%, which indicates that patients requiring admission are being referred to the Community Health Centre (CHC) without adequate justification. 3. Drugs and Diagnostics: Of the 132 drugs on the Essential Drugs List (EDL), 118 (89.4%) were available; however, stock-outs of Amoxicillin capsules, ORS sachets and Iron-Folic Acid tablets were noticed, and three cartons of Paracetamol syrup (Batch No. PS-2207) had expired on 31.08.2025 but had not been segregated from usable stock. The online drug-distribution software had not been updated for over a week. The laboratory was performing only 14 of the 16 prescribed tests, because the semi-auto analyser had been out of order since early October and the complaint lodged with the service provider (Ticket No. EQ/2025/5581) remained unresolved. 4. Maternal and Child Health: 23 institutional deliveries were conducted during October 2025; the labour room was clean and well-lit, but the newborn care corner lacked a functional radiant warmer, and the partograph had not been plotted in 9 of the case-sheets examined. 5. Infrastructure and Hygiene: Bio-medical waste was being segregated in colour-coded bins (yellow, red, white and blue) as required, but the needle-cutter was broken; the overhead tank had not been cleaned for several months, and the water purifier in the waiting hall was out of order, compelling patients and their attendants to buy bottled water. 6. Directions: The MOIC is directed (i) to remove the expired drugs immediately and send a disposal report; (ii) to place an indent for the out-of-stock drugs with the District Drug Warehouse within 3 working days; (iii) to get the analyser and the warmer repaired under the annual maintenance contract (AMC); (iv) to display the citizen's charter, the duty roster and the list of available drugs at the entrance; and (v) to submit a point-wise compliance report to this office within 15 days. The Block Chief Medical Officer (BCMO) shall personally verify compliance during the next monthly visit and report any lapse without delay.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

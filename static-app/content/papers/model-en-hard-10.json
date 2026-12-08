@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-hard-10",
+  "title": "MODEL PAPER · English typing · Hard set 10 · Immunisation and Public Health Campaigns",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "hard",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Hard by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-hard-10",
+    "title": "Immunisation and Public Health Campaigns",
+    "difficulty": "advanced",
+    "topic": "immunisation and public health",
+    "text": "Immunisation is one of the most cost-effective public health interventions ever devised, protecting children and adults against diseases that once caused widespread disability and death. A vaccine trains the body's immune system to recognise a particular infection, so that later exposure produces a quick response instead of serious illness. When a large proportion of a community is vaccinated, even those who cannot be vaccinated gain indirect protection through what is called \"herd immunity\". Diseases such as measles, diphtheria and whooping cough, which once filled children's wards, have declined sharply wherever coverage is high. The national immunisation programme provides vaccines free of cost at government health facilities, following a fixed schedule that begins at birth and continues into adolescence. For instance, a child born on 4 January receives certain doses at birth and further doses at 6, 10 and 14 weeks, as recorded on a protection card. Pregnant women are also vaccinated to protect both mother and newborn, and health workers keep careful records so that no due dose is missed. Each dose is entered in the card and the health worker's register, and parents are told the next due date. At the village level, the auxiliary nurse midwife (ANM), assisted by the ASHA worker and the anganwadi worker, organises immunisation sessions on fixed days. These frontline workers maintain due lists, visit households to remind parents, counsel hesitant families and trace children who have dropped out of the schedule. Maintaining the cold chain is a critical technical requirement, because most vaccines lose their potency if exposed to excessive heat or to freezing. Vaccines are therefore stored in ice-lined refrigerators at designated cold chain points, usually between 2 and 8 degrees Celsius, and carried to sessions in insulated boxes. Electronic monitoring systems now record storage temperatures and stock levels in real time, enabling district managers to prevent both wastage and shortages. Special campaigns, sometimes run as intensive drives over 5 to 7 days, aim to reach children in urban slums, brick kilns and remote hamlets. Communication plays a vital role in these campaigns; messages delivered through SMS, radio, wall paintings and folk performances help dispel rumours and build public trust. Respected community leaders, teachers and members of self-help groups can persuade hesitant parents far more effectively than posters or printed leaflets alone. Minor side effects, such as mild fever or soreness at the injection site, are usually temporary, but every serious adverse event must be reported promptly. As a precaution, each session site keeps an emergency kit, and children are observed for 30 minutes after vaccination before going home. Clerical and data staff enter vaccination records accurately, generate monthly coverage reports by the 5th of the following month and identify blocks that are lagging. Digital certificates, downloadable with a registered mobile number, have made it easier for families to keep proof of vaccination for school admission and travel. Public health campaigns succeed when scientific planning, efficient logistics and community confidence work together, ensuring that every child receives timely protection against preventable diseases.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

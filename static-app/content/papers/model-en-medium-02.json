@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-medium-02",
+  "title": "MODEL PAPER · English typing · Medium set 2 · Saving the Monsoon Rain",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "medium",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Medium by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-medium-02",
+    "title": "Saving the Monsoon Rain",
+    "difficulty": "advanced",
+    "topic": "rainwater harvesting",
+    "text": "In many parts of Rajasthan, water has always been more precious than gold. The rains come for only a few weeks each year, and the rest of the year is hot and dry. For this reason, the people of the desert learned long ago to save every drop that falls from the sky. Today this old wisdom has become more important than ever before. Collecting rainwater is a simple idea that can change the life of a village. When the monsoon clouds arrive, a large amount of water falls on roofs, fields, roads and open land. Most of this water quickly flows away into drains or dries up in the heat of the sun. If even a part of it is collected and stored, it can meet many needs during the long dry months. Our forefathers understood this well and built step wells, ponds and small tanks in almost every village. In many homes, a covered underground tank collected the water that ran off the flat roof. Over the years, many of these old systems were forgotten as piped water and hand pumps reached the villages. Ponds were filled with garbage, and the paths that once carried rainwater into them were blocked by buildings. At the same time, more and more water was pulled out from deep under the ground for farming. As a result, many wells that once had water throughout the year now become empty before summer begins. The good news is that a number of villages have started to bring back the habit of saving rainwater. In some places, young people have joined hands with elders to clean old ponds before the monsoon. They remove the mud and plastic, repair the walls and open the small channels that guide water into the pond. When the rains come, the pond fills up and the water slowly soaks into the ground around it. This helps to raise the water level in nearby wells and hand pumps over the following months. Farmers can also save rainwater in their own fields by building low earthen walls along the slopes. These walls slow down the flowing water and give it time to sink into the soil. Small farm ponds can store extra water that may be used to save a crop during a dry spell. Inside the village, every house with a flat roof can be connected to a simple storage tank. A few pipes, a clean filter made of sand and gravel and a covered tank are usually enough. Women and girls, who often walk long distances to fetch water, gain the most from such efforts. Saving rainwater is not the work of the government alone, nor of a few experts. It needs the patience and cooperation of every family that lives in the village. If each household and each farmer does a little, the combined result can be truly remarkable. The monsoon is a gift that comes for a short time, and it is our duty to receive it wisely.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

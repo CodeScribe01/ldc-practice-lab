@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-medium-04",
+  "title": "MODEL PAPER · English typing · Medium set 4 · The Teacher in a Child's Life",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "medium",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Medium by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-medium-04",
+    "title": "The Teacher in a Child's Life",
+    "difficulty": "advanced",
+    "topic": "education",
+    "text": "Most of us can remember at least one teacher who changed the way we looked at the world. It may have been someone who explained a hard lesson with patience or praised us at the right moment. Such teachers stay in our memory long after we have forgotten the subjects they taught. This shows that a teacher's role goes far beyond finishing the syllabus and checking answer books. When a child first walks into a classroom, everything around him or her is new and a little frightening. The teacher is often the first adult outside the family whom the child learns to trust. A warm smile and a kind word on the first day can make a child feel safe and welcome. The most visible duty of a teacher is, of course, to help children learn. A good teacher does not simply read from the textbook and ask the class to memorise answers. Instead, he or she uses stories, examples, questions and simple activities to make each lesson come alive. When children understand why something happens, they remember it longer and use it in their daily lives. Every child in a class is different, and a caring teacher notices these differences. Some children learn quickly, while others need more time and repeated practice to understand a new idea. Some are confident and talkative, while others are shy and hesitate to ask questions. A thoughtful teacher gives each child a chance to speak and never makes fun of a wrong answer. Teachers also shape the character of their students through their own behaviour. Children watch closely how their teachers speak, dress, keep time and treat other people. If a teacher is honest, punctual and respectful, the students slowly begin to follow the same example. Lessons about kindness, fairness and hard work are learned more from such examples than from any lecture. In villages and small towns, the teacher often plays an even larger role in the community. Parents who did not get a chance to study themselves look to the teacher for advice about their children. A teacher may encourage a family to keep a daughter in school or help a bright student apply for a scholarship. Such guidance can change the direction of a young life and, in time, the future of a whole family. The work of a teacher is not easy, and it is often not fully appreciated. Large classes, limited resources and long hours of checking work can make the job tiring. Teachers also have to keep learning new methods so that their teaching stays fresh. They deserve the respect and support of parents, school leaders and society as a whole. In return, the best teachers give something that cannot be measured in marks or certificates. They give children the belief that they can learn, improve and achieve their goals. That belief stays with a child long after the school years have ended. A good teacher touches the future in ways that no one can fully count.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

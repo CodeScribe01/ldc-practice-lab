@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-medium-05",
+  "title": "MODEL PAPER · English typing · Medium set 5 · Safe Habits on the Road",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "medium",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Medium by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-medium-05",
+    "title": "Safe Habits on the Road",
+    "difficulty": "advanced",
+    "topic": "road safety",
+    "text": "Roads connect our homes to schools, offices, markets and hospitals, and almost all of us use them every day. Yet the same roads can become dangerous places when people are careless or in too much of a hurry. Many families suffer the pain of losing a loved one in an accident that could have been avoided. Most of these accidents happen not because of bad luck but because of small mistakes and unsafe habits. Road safety, therefore, is not only the duty of the police but of every person who steps out of the house. The first and most basic habit is to follow traffic rules at all times. Traffic signals, road signs and lane markings are placed for our protection, not to trouble us. Stopping at a red light, even when the road looks empty, shows respect for the law and for others. Driving on the correct side of the road and giving way at crossings help traffic move smoothly and safely. Speed is one of the biggest causes of serious accidents on our roads. Many drivers think that driving fast will save time, but the few minutes gained are not worth the risk. At high speed, a driver has less time to react when a child, an animal or another vehicle suddenly appears. It is always wiser to start a little early and drive at a steady and sensible speed. Two-wheeler riders must wear a good quality helmet and fasten the strap properly on every ride. A helmet can protect the head from serious injury even in a minor fall. Similarly, people travelling in cars should always wear seat belts, whether they sit in the front or the back. Using a mobile phone while driving is another dangerous habit that has become common in recent years. Even a short glance at the screen takes the driver's attention away from the road. If a call is very important, the driver should stop the vehicle at a safe place before answering it. Driving after drinking alcohol is also a serious offence that puts everyone on the road in danger. Pedestrians too have a responsibility to keep themselves safe. They should walk on the footpath where one is available and cross the road only at zebra crossings or signals. Before crossing, they should look carefully in both directions and avoid running across between moving vehicles. At night, wearing light coloured clothes helps drivers notice people walking along the road. Parents and teachers play an important part in teaching children about road safety from an early age. Children learn quickly by watching adults, so elders must set a good example through their own behaviour. Schools can hold short lessons and activities that explain signals, signs and safe ways to cross the road. Such lessons, repeated often, slowly become lifelong habits. In the end, safety on the road depends on patience, attention and respect for others. A journey is complete only when we reach our destination safely and return home to our families.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

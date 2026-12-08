@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-extreme-05",
+  "title": "MODEL PAPER · English typing · Extreme set 5 · Budget Estimates and Expenditure Statement",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "extreme",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Extreme by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-extreme-05",
+    "title": "Budget Estimates and Expenditure Statement",
+    "difficulty": "advanced",
+    "topic": "departmental budget",
+    "text": "Explanatory statement on the Budget Estimates (BE) for 2026-27, the Revised Estimates (RE) for 2025-26 and the actual expenditure for 2024-25 of the Department of Rural Libraries, Kesarnagar Division, prepared under File No. F.3(22)/Budget/RL/2025 for submission to the Finance (Budget) Department. 1. Overview: Against a total Budget Estimate of Rs. 14,62,35,000 for the current year, the Department proposes Revised Estimates of Rs. 13,98,40,000, i.e. a net reduction of about 4.37%, mainly because 28 sanctioned posts of Library Assistant remained vacant throughout the year owing to delays in the recruitment process. The Budget Estimate proposed for the coming year is Rs. 15,87,60,000, an increase of 13.53% over the RE, of which salaries and allowances account for 71.2%, office expenses for 6.8%, grants-in-aid to village libraries for 15.4% and capital works for the remainder. 2. Salaries: The provision has been worked out on the basis of the current pay matrix, assuming Dearness Allowance (DA) at 55% and the usual annual increment in July; the provision for 42 posts likely to be filled through direct recruitment has been calculated for six months only, since the selection process is not expected to be completed before the second half of the year. 3. Office Expenses: Electricity charges have been projected at Rs. 18,40,000 after taking into account the revised tariff of Rs. 7.95 per unit, while telephone and internet charges have been restricted to Rs. 4,20,000 in line with the economy instructions issued vide circular No. FD/Bud/Eco/2025/17 dated 12.05.2025. Expenditure on vehicles, furniture and publicity has been kept at the previous year's level, and no new vehicle has been proposed. 4. Grants-in-Aid: Each recognised village library is proposed to receive a recurring grant of Rs. 1,10,000 per annum, against Rs. 95,000 at present; the additional liability has been included only after obtaining the in-principle concurrence of the Administrative Department, and the grant shall be released in two half-yearly instalments, the second being subject to receipt of a utilisation certificate for the first. 5. Capital Outlay: A sum of Rs. 1,04,75,000 is proposed for the construction of six reading-room-cum-store buildings at block headquarters, as per the approved type-design; no new work shall be started unless administrative and financial sanction has been issued and technical sanction has been accorded by the competent engineer. 6. Expenditure Trend: The actual expenditure in 2024-25 was Rs. 12,71,08,452, i.e. 93.8% of the final grant; however, as much as 38.6% of the total expenditure was incurred in the last quarter, and 17.2% in March alone, which is contrary to the standing instruction that not more than one-third of the annual provision should be spent in the last quarter and not more than 15% in the last month. All Drawing and Disbursing Officers (DDOs) are therefore advised to prepare a month-wise expenditure plan, to reconcile their figures with the Treasury every month through the online financial management system, and to surrender anticipated savings well before 15.02.2026, so that the funds may be re-appropriated in time to the sub-heads where they are genuinely needed.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

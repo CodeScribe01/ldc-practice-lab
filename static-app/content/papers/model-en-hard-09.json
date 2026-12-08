@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-hard-09",
+  "title": "MODEL PAPER · English typing · Hard set 9 · Conserving Historic Forts and Stepwells",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "hard",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Hard by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-hard-09",
+    "title": "Conserving Historic Forts and Stepwells",
+    "difficulty": "advanced",
+    "topic": "heritage conservation",
+    "text": "The historic forts, palaces and stepwells of Rajasthan are not merely tourist attractions; they are records in stone of the skill and social life of earlier generations. Hill forts guarded trade routes and settlements, while stepwells, known locally as baoris, stored water for long dry seasons behind flights of descending steps. Several hill forts of the state, with their massive ramparts and gateways, are jointly inscribed by UNESCO as a World Heritage Site. Many such structures have survived for several centuries, yet they now face threats from neglect, encroachment, vandalism, unregulated construction and the slow effects of wind and weather. Conservation is the careful process of protecting a monument so that its historical character, original materials and craftsmanship survive, as far as possible, without unnecessary alteration. Responsibility is divided between national and state agencies, and in Rajasthan the Department of Archaeology and Museums looks after sites protected under state law. Once a structure is notified as protected, a prohibited area and a regulated area are defined around it, and new construction there requires prior written permission. Under the national law, for instance, the first 100 metres around a centrally protected monument form the prohibited area, and the next 200 metres are regulated. Scientific conservation begins with documentation: measured drawings, photographs, condition reports and a study of original techniques such as lime mortar and decorative stucco. Repairs should use compatible traditional materials, because cement plaster, though cheap and quick, traps moisture and can damage old masonry more severely than neglect. Skilled masons, stone carvers and lime workers play an essential role, and their knowledge must be recorded and passed on to younger workers through apprenticeship. Stepwells require special attention, since they often fill with silt, garbage and plastic waste that block the natural flow of water into the well during the monsoon. Desilting them not only restores their beauty but can also recharge groundwater in the surrounding area, benefiting wells and handpumps several hundred metres away. Several towns have revived old stepwells through community effort, with residents volunteering on weekends and local bodies providing fencing, lighting, regular cleaning and maintenance. Tourism can generate revenue for maintenance, but it must be managed sensibly: visitor numbers should be regulated and vendors must not obstruct views or damage walls. A heritage site might, by way of illustration, open at 9 a.m., close at 5 p.m. and remain shut on 1 notified day each week. Online ticketing, multilingual signage and trained guides improve the visitor's experience, while CCTV cameras at entry points help discourage graffiti and other acts of vandalism. Digital technologies, including 3D scanning and online archives, create precise records that can guide restoration if a portion collapses during heavy rain or an earthquake. Ultimately, conservation succeeds only when local citizens feel a sense of ownership, recognising that a crumbling fort or a choked stepwell is a loss to everyone. Protecting these monuments is therefore both an administrative duty and a shared civic responsibility, linking the present generation with the achievements of its ancestors.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

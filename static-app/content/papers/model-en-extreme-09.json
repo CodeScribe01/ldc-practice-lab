@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-extreme-09",
+  "title": "MODEL PAPER · English typing · Extreme set 9 · Annual Progress of a Water-Supply Project",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "extreme",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Extreme by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-extreme-09",
+    "title": "Annual Progress of a Water-Supply Project",
+    "difficulty": "advanced",
+    "topic": "water-supply project",
+    "text": "Annual Progress Summary for the year 2024-25 of the Kesarnagar Rural Drinking Water Supply Project (Phase-II), prepared by the Project Implementation Unit (PIU) under File No. F.11(8)/PIU/WS/Prog/2025 for submission to the State Level Scheme Sanctioning Committee. 1. Scope and Cost: The project, administratively sanctioned vide order No. 2217 dated 23.11.2022 at a cost of Rs. 186.42 crore, envisages the supply of treated surface water at 55 litres per capita per day (lpcd) to 148 villages and 312 dhanis (scattered hamlets) of three tehsils, covering a projected design population of 3,84,600. The scheme comprises an intake well on the Kesari reservoir, a water treatment plant (WTP) of 24 MLD capacity, a clear-water rising main of ductile-iron and mild-steel pipes, seven pumping stations, 41 elevated service reservoirs (ESRs) and a distribution network of about 1,140 km, with a functional household tap connection for every family. 2. Physical Progress: As on 31.03.2025, cumulative physical progress was 68.4% against the target of 75%; the intake well and the civil works of the treatment plant were complete in all respects, the rising main had been laid and hydro-tested over 87.2% of its length, 25 of the 41 reservoirs were structurally complete, and the distribution network had reached 54.6% of the planned length. Household connections had been provided to 41,275 households out of the targeted 72,960, i.e. 56.57%. 3. Financial Progress: Cumulative expenditure up to the end of the year stood at Rs. 121.37 crore (65.1% of the sanctioned cost), of which Rs. 47.86 crore was incurred during the year under report against a budget provision of Rs. 55.00 crore; the shortfall was mainly due to the delayed release of the second instalment, which was received only in the last week of February. 4. Bottlenecks: (a) forest clearance for a short stretch of the rising main passing through reserved forest land has been pending with the Divisional Forest Officer for more than seven months; (b) a railway crossing at km 52/300 still awaits the permission of the railway authorities; and (c) the contractor of Package-III (distribution, Tehsil Nandpur) has been slow, attracting liquidated damages of Rs. 38,60,000 under the relevant clause of the agreement. 5. Quality and O&M: Third-party inspection by an empanelled agency covered 146 site visits; 19 non-conformities were reported, of which 16 have since been rectified and the rest are under rectification. Water samples from the eight villages already receiving trial supply were tested at the accredited district laboratory, and all parameters, namely pH, turbidity, TDS, fluoride, nitrate and residual chlorine, were found within permissible limits. 6. Targets for 2025-26: The PIU proposes to complete all civil works by 31.12.2025, to commission the scheme in full by 31.03.2026, and to hand over village-level operation and maintenance to the Village Water and Sanitation Committees (VWSCs) after a twelve-month trial run, during which the contractor shall remain responsible for repairs, leak detection and the training of pump operators. The Committee is requested to take note of the progress and to approve the revised physical targets.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

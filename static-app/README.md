@@ -29,6 +29,8 @@ affiliated with, endorsed by or connected to the Rajasthan Staff Selection Board
 - **Papers:**
   - RSSB's official sample questions, typed in from the official document and labelled as such.
   - Full-length practice papers written for the app.
+  - 120 ranked **MODEL PAPER** sets: 10 each at Medium, Hard and Extreme for Hindi typing, English typing, Word and
+    Excel. Every Word and Excel set is tested to be doable to full marks with this edition's own evaluator.
   - A fixed set of 32 **model papers**, generated in the official pattern and always labelled MODEL PAPER.
   - There are **no previous-year papers**: RSSB has not published the Phase-II passages or files.
 - **Full examination:** all four papers in order, each with its own 10-minute clock that keeps running through a
@@ -127,7 +129,9 @@ node scripts/export-content.mjs http://localhost:5330 admin@example.test 'the-ad
 ```
 
 This exports every published paper and the exam-cycle configuration. It also generates the fixed pool of model papers
-(8 of each kind, fixed seeds, so the pool is reproducible) and gives them stable names.
+(8 of each kind, fixed seeds, so the pool is reproducible) and gives them stable names. The generator changes over
+time, so a full re-run also rewrites existing model papers that candidates may already have attempted; to add new papers
+only, export into another folder and copy the new files.
 
 Rules that RSSB has not published stay marked **"Unverified"** in the app, exactly as in the full application.
 Examples: how double spaces are treated, how long the confirmation window lasts, and the SC/ST relaxation. To change a

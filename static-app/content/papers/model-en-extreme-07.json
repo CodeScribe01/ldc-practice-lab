@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-extreme-07",
+  "title": "MODEL PAPER · English typing · Extreme set 7 · Worked Example of a Pension Calculation",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "extreme",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Extreme by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-extreme-07",
+    "title": "Worked Example of a Pension Calculation",
+    "difficulty": "advanced",
+    "topic": "pension calculation",
+    "text": "Illustrative worked example prepared by the Pension Cell of the Municipal Board, Kesarnagar, for the guidance of dealing assistants who process retirement cases; all figures are hypothetical, and the rules applied are assumed only for the purpose of this exercise, so that the method, rather than any particular rate, is clearly understood. The case: a Senior Assistant (Employee ID KMB/0487), born on 15.06.1965, retires on superannuation on the afternoon of 30.06.2025, having joined service on 03.08.1991. First, the qualifying service must be determined. The gross service from the date of joining to the date of retirement works out to 33 years, 10 months and 28 days; from this, a spell of extraordinary leave (EOL) of 2 months and 10 days, availed without a medical certificate, is deducted as non-qualifying. The net qualifying service is therefore 33 years, 8 months and 18 days, which, under the rounding-off rule adopted here, is reckoned as 67 completed six-monthly periods. Secondly, the emoluments are worked out. The last basic pay drawn in Level L-10 of the pay matrix was Rs. 81,200 per month, and Dearness Allowance (DA) was admissible at 55%; hence the emoluments for gratuity and leave encashment are Rs. 81,200 + Rs. 44,660 = Rs. 1,25,860. Thirdly, since the qualifying service comfortably exceeds the minimum required for full pension, the basic pension is one-half of the last pay, that is, Rs. 40,600 per month. Fourthly, the pensioner has opted to commute one-third of the pension, which, ignoring fractions of a rupee, comes to Rs. 13,533. With age next birthday 61 and an assumed commutation factor of 8.194, the lump-sum commuted value is Rs. 13,533 x 12 x 8.194 = Rs. 13,30,673, rounded to the nearest rupee. The reduced pension thus becomes Rs. 27,067, and the commuted portion shall be restored automatically after fifteen years. Fifthly, Dearness Relief (DR) at the same rate is calculated on the full pension and not on the reduced amount, a point frequently missed by beginners; it comes to Rs. 22,330, and the net monthly payment is therefore Rs. 49,397. Sixthly, retirement gratuity is one-fourth of the emoluments for each completed six-monthly period, subject to a maximum of 66 periods; hence Rs. 1,25,860 / 4 x 66 = Rs. 20,76,690, which is within the assumed ceiling. Seventhly, for 300 days of earned leave at credit, the cash equivalent is Rs. 1,25,860 / 30 x 300 = Rs. 12,58,600. Lastly, in the unfortunate event of the pensioner's death, the normal family pension would be thirty per cent of the last pay, i.e. Rs. 24,360 per month, together with relief as admissible. Dealing assistants should note that the Pension Payment Order (PPO), the Gratuity Payment Order and the Commutation Payment Order ought to be issued before the date of retirement, and that the complete set of pension papers, duly verified by the Head of Office, must reach the Pension Department at least six months in advance, so that no retiring employee is left without income even for a single month.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

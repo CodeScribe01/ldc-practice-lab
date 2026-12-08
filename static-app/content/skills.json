@@ -28,7 +28,7 @@
     "nameHi": "सेल बॉर्डर"
   },
   {
-    "id": 66,
+    "id": 69,
     "code": "excel.dimensions",
     "application": "excel",
     "name": "Column width / row height",
@@ -126,6 +126,13 @@
     "nameHi": "AVERAGE फंक्शन"
   },
   {
+    "id": 61,
+    "code": "excel.function.if",
+    "application": "excel",
+    "name": "IF / AND / OR",
+    "nameHi": "IF / AND / OR"
+  },
+  {
     "id": 55,
     "code": "excel.function.max",
     "application": "excel",
@@ -138,6 +145,13 @@
     "application": "excel",
     "name": "MIN function",
     "nameHi": "MIN फंक्शन"
+  },
+  {
+    "id": 60,
+    "code": "excel.function.round",
+    "application": "excel",
+    "name": "ROUND",
+    "nameHi": "ROUND"
   },
   {
     "id": 53,
@@ -161,32 +175,39 @@
     "nameHi": "नंबर फॉर्मेट"
   },
   {
-    "id": 64,
+    "id": 67,
     "code": "excel.page.headerFooter",
     "application": "excel",
     "name": "Header and footer",
     "nameHi": "हेडर एवं फुटर"
   },
   {
-    "id": 63,
+    "id": 66,
     "code": "excel.page.margins",
     "application": "excel",
     "name": "Page margins",
     "nameHi": "पेज मार्जिन"
   },
   {
-    "id": 62,
+    "id": 65,
     "code": "excel.page.orientation",
     "application": "excel",
     "name": "Page orientation",
     "nameHi": "पेज ओरिएंटेशन"
   },
   {
-    "id": 65,
+    "id": 68,
     "code": "excel.page.pageNumber",
     "application": "excel",
     "name": "Page number",
     "nameHi": "पेज नंबर"
+  },
+  {
+    "id": 59,
+    "code": "excel.reference.absolute",
+    "application": "excel",
+    "name": "Absolute references ($)",
+    "nameHi": "निरपेक्ष संदर्भ ($)"
   },
   {
     "id": 36,
@@ -196,21 +217,21 @@
     "nameHi": "सेल एवं रेंज चयन"
   },
   {
-    "id": 60,
+    "id": 63,
     "code": "excel.sheet.gridlines",
     "application": "excel",
     "name": "Gridlines",
     "nameHi": "ग्रिडलाइन्स"
   },
   {
-    "id": 59,
+    "id": 62,
     "code": "excel.sheet.rename",
     "application": "excel",
     "name": "Rename worksheet",
     "nameHi": "वर्कशीट का नाम बदलना"
   },
   {
-    "id": 61,
+    "id": 64,
     "code": "excel.sheet.zoom",
     "application": "excel",
     "name": "Zoom",

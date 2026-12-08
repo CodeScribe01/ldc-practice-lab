@@ -156,10 +156,11 @@ export function colorFamilyIs(hex: string, family: string): boolean {
       return s < 0.15 && l >= 0.15 && l <= 0.95
     case 'red':
       return chromatic && (h >= 340 || h < 12)
+    // Office's standard "Orange" is #FFC000 (hue 45.2°), so orange runs to 50°.
     case 'orange':
-      return chromatic && h >= 12 && h < 45
+      return chromatic && h >= 12 && h < 50
     case 'yellow':
-      return chromatic && h >= 45 && h < 70
+      return chromatic && h >= 50 && h < 70
     case 'green':
       return chromatic && h >= 70 && h < 170
     case 'blue':

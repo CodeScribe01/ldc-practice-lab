@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-hard-01",
+  "title": "MODEL PAPER · English typing · Hard set 1 · The Journey of a Government File",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "hard",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Hard by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-hard-01",
+    "title": "The Journey of a Government File",
+    "difficulty": "advanced",
+    "topic": "file movement in government offices",
+    "text": "In every government office, the file remains the basic unit of work, and a new clerk must understand how it travels from receipt to final decision. When a letter or application arrives, it is first entered in the central receipt register, which records the date, the sender's name and the subject. Suppose a petition reaching the office on 9 August is given the diary number 1257; that number then follows the paper through every stage. After diarisation, the section officer examines the paper and marks it to the concerned dealing hand, who either opens a fresh file or uses an existing one. A new file receives a unique number built from the department code, the subject head and the year, for example \"Rev/Land/2026/48\". Inside the file, papers are arranged in two parts: the correspondence portion, holding letters received and issued, and the noting portion for official observations. The dealing assistant prepares the first note, summarising the facts, quoting the relevant rules and pointing out deficiencies, such as a missing affidavit or signature. Good noting is brief, objective and self-contained; it avoids personal remarks and needless praise, and it always cites page numbers for quick verification. Once the note is ready, the file moves upward through the prescribed channel, normally from the assistant to the section officer and then to the under secretary. Each officer either agrees, adds a comment or seeks clarification, and initials the note with the date, so that responsibility for every decision is clearly fixed. Where a case involves financial implications above, say, Rs. 50,000, the file must also be routed through the accounts branch for concurrence before final approval is granted. When the competent authority approves the proposal, the file returns downward, and the assistant prepares a draft reply, an office order or a sanction letter. The approved draft is fair-typed, compared with the original, signed and dispatched by post or e-mail, receiving its own outgoing number in the dispatch register. Many departments in Rajasthan now use an electronic office system, in which files are created, noted and forwarded digitally from one desk to another. Each movement is logged automatically with the time and the user ID, and an applicant may even receive an SMS alert when the file changes hands. Such alerts reduce anxiety, repeated visits and needless enquiries at the counter, while also helping supervisors to identify files that remain pending beyond 7 days. Electronic files reduce the risk of loss, damage by termites or misplacement, although officers must still guard their passwords and never share a PIN. Closed files are not destroyed at once; they are classified by importance into categories A, B or C and then kept in the record room. Depending on the category, a closed file may, for example, be retained for 3 years, 10 years or permanently, after which a formal review decides its fate. A clerk who follows these steps carefully ensures that citizens receive timely decisions, that officers rely on accurate records, and that administration remains accountable.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

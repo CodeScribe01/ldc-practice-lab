@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-medium-07",
+  "title": "MODEL PAPER · English typing · Medium set 7 · Saving Electricity at Home",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "medium",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Medium by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-medium-07",
+    "title": "Saving Electricity at Home",
+    "difficulty": "advanced",
+    "topic": "energy saving",
+    "text": "Electricity has become so much a part of daily life that we hardly think about it. It lights our homes, runs our fans and coolers, keeps food fresh in the refrigerator and charges our mobile phones. Yet much of the electricity we use is produced by burning coal, which harms the environment. Every unit that we waste adds to pollution and to the monthly bill of the family. Saving electricity at home is therefore good for both our pocket and our planet. The easiest habit to develop is to switch off lights and fans when we leave a room. Many people leave them running out of habit, even when nobody is there to use them. Children can be taught to check every room before going to school, and elders can set the same example. Such a small effort, repeated every day in every home, can save a large amount of power. Another useful step is to make the best use of natural light during the day. Opening curtains and windows in the morning often provides enough light for reading and household work. Light coloured walls reflect sunlight and make rooms brighter without the need for extra bulbs. In the evening, the family can sit together in one room instead of lighting up every corner of the house. The type of bulb we use also makes a big difference. Old style bulbs produce more heat than light and use much more power for the same brightness. Modern energy saving bulbs give bright light, last longer and use only a small share of the electricity. Although they cost a little more at first, they soon pay for themselves through lower bills. Large appliances deserve special attention because they use a lot of power. A refrigerator should be kept away from the wall and away from direct heat so that it works smoothly. Its door should not be opened again and again, and hot food should be cooled down first. A washing machine should be run with a full load rather than for a few clothes at a time. During summer, coolers and air conditioners are often the biggest users of electricity in the house. Keeping doors and windows closed while they run helps the room stay cool for longer. Setting the air conditioner at a moderate temperature, rather than very low, saves power without much loss of comfort. Many devices continue to use a little power even when they appear to be switched off. Televisions, set top boxes, computers and chargers left plugged in can quietly waste electricity all day. Switching them off at the plug, or using a power strip with a single switch, can stop this hidden waste. When buying new appliances, families should look for products with a good energy rating. Saving electricity does not mean living in darkness or discomfort. It simply means using power wisely and avoiding waste wherever we can. If every household makes a few small changes, the combined savings can help the whole country.",
+    "unicodeText": null
+  },
+  "tasks": []
+}

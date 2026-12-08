@@ -1,0 +1,32 @@
+{
+  "slug": "model-en-extreme-04",
+  "title": "MODEL PAPER · English typing · Extreme set 4 · Office Order on Adopting e-Office",
+  "examCycle": "RSSB-LDC-2026-P2",
+  "year": null,
+  "setCode": null,
+  "shift": null,
+  "examDate": null,
+  "paperNumber": 2,
+  "language": "en",
+  "kind": "typing",
+  "application": "none",
+  "difficulty": "extreme",
+  "paperType": "Model",
+  "authenticity": "ModelPaper",
+  "authenticityNotes": "Model paper: an original passage written for this app at the official length, ranked Extreme by how hard it is to type. Not an RSSB or previous-year paper.",
+  "durationSeconds": 600,
+  "maxMarks": 25,
+  "qualifyingMarks": 9,
+  "source": "original-content",
+  "published": true,
+  "active": true,
+  "passage": {
+    "slug": "en-extreme-04",
+    "title": "Office Order on Adopting e-Office",
+    "difficulty": "advanced",
+    "topic": "e-office adoption",
+    "text": "Office of the Director, Directorate of Rural Crafts, Amarpura Campus, Kesarnagar; Office Order No. 112/Admin/2025, File No. F.9(46)/RC/IT-Cell/2025-26, dated 02.07.2025. Subject: Implementation of e-Office (electronic file management system) in all sections of the Directorate with effect from 01.08.2025. In pursuance of the decision taken in the meeting of the Departmental Standing Committee held on 19.06.2025, and with a view to bringing transparency, speed and accountability into the disposal of official business, the undersigned is pleased to order as follows: (1) With effect from 01.08.2025, no new physical file shall be opened in any section; all fresh receipts (dak), whether received by hand, post, fax or e-mail, shall be scanned at the Central Registry Unit (CRU), diarised in e-Office and forwarded electronically to the section concerned within 24 hours of receipt. (2) Each officer and official shall use the Digital Signature Certificate (DSC) or e-Sign issued in his or her own name; the sharing of DSC tokens, passwords or OTPs is strictly prohibited and shall invite disciplinary action under the Conduct Rules. (3) Existing physical files that are 'live' shall be converted into electronic files in a phased manner: Phase-I (Establishment, Accounts and Legal sections) by 31.08.2025; Phase-II (Planning, Schemes and Stores sections) by 30.09.2025; and Phase-III (all remaining sections) by 31.10.2025. Closed files older than 5 years shall be weeded out or retained as per the Record Retention Schedule, and shall not be digitised unless specifically required, for instance in pending court cases. (4) The Joint Director (Administration) shall act as the Nodal Officer, and the Programmer in charge of the IT-Cell shall act as the Master Trainer; a 3-day hands-on training programme for batches of 25 employees each shall be held in the computer lab (Room No. 14) from 15.07.2025 onwards. (5) Every note-sheet in e-Office shall be concise, page-numbered and self-explanatory; earlier correspondence shall be linked as 'attachments' rather than reproduced in full, and the movement of files shall ordinarily not exceed three levels (Section Officer - Deputy Director - Joint Director) before reaching the decision-making authority. (6) The Assistant Programmer shall ensure that the server, the UPS (5 kVA) and broadband connectivity (minimum 100 Mbps) remain functional on all working days; any breakdown lasting more than 2 hours shall be reported immediately to the State Data Centre helpdesk. (7) A weekly MIS report showing the pendency of e-files beyond 7, 15 and 30 days shall be generated every Friday and placed before the undersigned. (8) Officers proceeding on leave or tour shall delegate their e-Office access to the next officer in the hierarchy through the 'leave delegation' feature, so that no file remains unattended in their absence. Expenditure on scanners, DSC tokens and training, estimated at Rs. 6,48,500, shall be met from the sanctioned budget head 'Direction and Administration (Office Expenses)' for the year 2025-26. This order issues with the prior approval of the competent authority and shall come into force immediately. Sd/- Director; No. F.9(46)/RC/IT-Cell/2025-26/4471-4530 dated 02.07.2025; copy to all Heads of Sections for strict compliance.",
+    "unicodeText": null
+  },
+  "tasks": []
+}
