@@ -225,40 +225,71 @@ test('typing tests: chosen time and free Backspace apply to the test and show on
   await expect(page.getByText(/1 min · Backspace free/)).toBeVisible()
 })
 
-test('typing test: the passage scrolls with the word being typed, which stays in view', async ({ page }) => {
-  test.setTimeout(3 * 60_000)
-  await page.goto('typing/en')
-  await page.getByRole('radiogroup', { name: 'Time (minutes)' }).getByText('No limit').click()
-  await page.getByRole('button', { name: 'Start', exact: true }).last().click()
-  await page.waitForURL(/\/typing\/session\//)
-  const passage = page.getByLabel('Passage', { exact: true })
-  const words = (await passage.innerText()).split(/\s+/).filter(Boolean)
-  const box = page.getByLabel('Type the passage here')
-  await box.focus()
-  // Type until the passage has scrolled three times.
-  let scrolls = 0
-  let last = 0
-  for (const word of words.slice(0, 260)) {
-    await page.keyboard.type(word + ' ')
-    // The highlighted word, and the line after it, are inside the passage box once any scrolling has finished.
-    await expect
-      .poll(() =>
-        passage.evaluate((view) => {
-          const w = view.querySelector('[aria-current="true"]')
-          if (!w) return 'no word highlighted'
-          const v = view.getBoundingClientRect()
-          const r = w.getBoundingClientRect()
-          return r.top >= v.top && r.bottom + r.height <= v.bottom ? 'in view' : `out of view: word ${Math.round(r.top - v.top)}..${Math.round(r.bottom - v.top)} px, box ${Math.round(v.height)} px`
-        }),
-      )
-      .toBe('in view')
-    const top = await passage.evaluate((v) => v.scrollTop)
-    if (top > last) scrolls++
-    last = top
-    if (scrolls >= 3) break
-  }
-  expect(scrolls).toBeGreaterThanOrEqual(2)
-})
+/** The DevLys 010 keystroke text of the typing attempt in progress (the page shows its Unicode reading without the font). */
+const devlysKeystrokes = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<string>((resolve, reject) => {
+        const open = indexedDB.open('ldc-static')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => {
+          const all = open.result.transaction('typing').objectStore('typing').getAll()
+          all.onsuccess = () => resolve((all.result as { status: string; passage: { text: string } }[]).find((a) => a.status === 'in-progress')!.passage.text)
+        }
+      }),
+  )
+
+for (const [language, font] of [['en', ''], ['hi', 'DevLys font'], ['hi', 'no DevLys font']] as const) {
+  test(`typing test (${language === 'en' ? 'English' : `Hindi, ${font}`}): the passage scrolls with the word being typed, which stays in view`, async ({ page }) => {
+    test.setTimeout(3 * 60_000)
+    if (font === 'no DevLys font') {
+      // The app finds the font by measuring text with it; measuring every font alike makes it look not installed,
+      // so the passage is shown in its Unicode reading.
+      await page.addInitScript(() => {
+        const measure = CanvasRenderingContext2D.prototype.measureText
+        CanvasRenderingContext2D.prototype.measureText = function (text: string) {
+          const font = this.font
+          this.font = '16px monospace'
+          const m = measure.call(this, text)
+          this.font = font
+          return m
+        }
+      })
+    }
+    await page.goto(`typing/${language}`)
+    await page.getByRole('radiogroup', { name: 'Time (minutes)' }).getByText('No limit').click()
+    await page.getByRole('button', { name: 'Start', exact: true }).last().click()
+    await page.waitForURL(/\/typing\/session\//)
+    const passage = page.getByLabel('Passage', { exact: true })
+    const text = language === 'en' ? await passage.innerText() : await devlysKeystrokes(page)
+    const words = text.split(/\s+/).filter(Boolean)
+    const box = page.getByLabel(language === 'en' ? 'Type the passage here' : 'Type the Hindi passage here (DevLys 010)')
+    await box.focus()
+    // Type until the passage has scrolled by more than its own height (or to the end). One scroll moves it by less than
+    // two thirds of its height, so more than three quarters means the word stayed in view through at least two scrolls.
+    const height = await passage.evaluate((v) => v.clientHeight)
+    for (const word of words) {
+      await page.keyboard.type(word + ' ')
+      // The highlighted word, and the line after it, are inside the passage box once any scrolling has finished.
+      await expect
+        .poll(() =>
+          passage.evaluate((view) => {
+            const w = view.querySelector('[aria-current="true"]')
+            if (!w) return 'no word highlighted'
+            const v = view.getBoundingClientRect()
+            const r = w.getBoundingClientRect()
+            return r.top >= v.top && r.bottom + r.height <= v.bottom ? 'in view' : `out of view: word ${Math.round(r.top - v.top)}..${Math.round(r.bottom - v.top)} px, box ${Math.round(v.height)} px`
+          }),
+        )
+        .toBe('in view')
+      if ((await passage.evaluate((v) => v.scrollTop)) > height) break
+    }
+    expect(await passage.evaluate((v) => v.scrollTop)).toBeGreaterThan(0.75 * height)
+    if (font === 'no DevLys font') await expect(page.getByText('Your typing (Unicode view)')).toBeVisible()
+    if (font === 'DevLys font') await expect(page.getByText('DevLys 010 installed')).toBeVisible()
+    await page.screenshot({ path: test.info().outputPath('scrolled.png') })
+  })
+}
 
 test('backup: download, delete everything, restore', async ({ page }, testInfo) => {
   await typeEnglishPractice(page)
