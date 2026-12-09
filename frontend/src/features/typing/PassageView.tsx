@@ -57,12 +57,18 @@ export const PassageView = memo(function PassageView({
   const shown = useMemo(() => (unicode ? tokens.map((t) => devlysToUnicode(t.word)) : null), [tokens, unicode])
   const box = useRef<HTMLDivElement>(null)
 
+  // Keep the word being typed, and the line after it, in view: when it gets near either edge, scroll it to a third of the
+  // way down. Positions come from the screen, not offsetTop (the box is position: relative, so offsetTop is already
+  // measured from the box; subtracting the box's own offset scrolled too little and left the word below the edge).
   useEffect(() => {
-    const el = box.current?.querySelector<HTMLElement>(`[data-w="${currentWord}"]`)
-    if (!el || !box.current) return
-    const top = el.offsetTop - box.current.offsetTop
     const view = box.current
-    if (top < view.scrollTop + 8 || top > view.scrollTop + view.clientHeight - 48) view.scrollTo({ top: Math.max(0, top - view.clientHeight / 3), behavior: 'smooth' })
+    const el = view?.querySelector<HTMLElement>(`[data-w="${currentWord}"]`)
+    if (!view || !el) return
+    const top = el.getBoundingClientRect().top - view.getBoundingClientRect().top - view.clientTop
+    const line = el.offsetHeight
+    if (top < 8 || top + 2 * line > view.clientHeight) {
+      view.scrollTo({ top: Math.max(0, view.scrollTop + top - view.clientHeight / 3), behavior: 'smooth' })
+    }
   }, [currentWord])
 
   return (
@@ -88,6 +94,7 @@ export const PassageView = memo(function PassageView({
             ))}
             <span
               data-w={i}
+              aria-current={i === currentWord ? 'true' : undefined}
               className={cx(
                 'rounded px-0.5',
                 i === currentWord && 'bg-[#fff3b0] outline outline-1 outline-[#e0b400]',

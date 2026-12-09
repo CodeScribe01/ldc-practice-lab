@@ -225,6 +225,41 @@ test('typing tests: chosen time and free Backspace apply to the test and show on
   await expect(page.getByText(/1 min · Backspace free/)).toBeVisible()
 })
 
+test('typing test: the passage scrolls with the word being typed, which stays in view', async ({ page }) => {
+  test.setTimeout(3 * 60_000)
+  await page.goto('typing/en')
+  await page.getByRole('radiogroup', { name: 'Time (minutes)' }).getByText('No limit').click()
+  await page.getByRole('button', { name: 'Start', exact: true }).last().click()
+  await page.waitForURL(/\/typing\/session\//)
+  const passage = page.getByLabel('Passage', { exact: true })
+  const words = (await passage.innerText()).split(/\s+/).filter(Boolean)
+  const box = page.getByLabel('Type the passage here')
+  await box.focus()
+  // Type until the passage has scrolled three times.
+  let scrolls = 0
+  let last = 0
+  for (const word of words.slice(0, 260)) {
+    await page.keyboard.type(word + ' ')
+    // The highlighted word, and the line after it, are inside the passage box once any scrolling has finished.
+    await expect
+      .poll(() =>
+        passage.evaluate((view) => {
+          const w = view.querySelector('[aria-current="true"]')
+          if (!w) return 'no word highlighted'
+          const v = view.getBoundingClientRect()
+          const r = w.getBoundingClientRect()
+          return r.top >= v.top && r.bottom + r.height <= v.bottom ? 'in view' : `out of view: word ${Math.round(r.top - v.top)}..${Math.round(r.bottom - v.top)} px, box ${Math.round(v.height)} px`
+        }),
+      )
+      .toBe('in view')
+    const top = await passage.evaluate((v) => v.scrollTop)
+    if (top > last) scrolls++
+    last = top
+    if (scrolls >= 3) break
+  }
+  expect(scrolls).toBeGreaterThanOrEqual(2)
+})
+
 test('backup: download, delete everything, restore', async ({ page }, testInfo) => {
   await typeEnglishPractice(page)
   await page.getByRole('button', { name: 'Finish and see result' }).click()
